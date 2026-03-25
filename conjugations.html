@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BeConjugations – Spanish Verb Conjugations Made Easy</title>
+<meta name="description" content="Master every Spanish verb tense with clear conjugation tables, audio, and irregular verb highlights. 19 tenses covered. 2 free tenses. Perfect for BeVocab users." />
+<meta name="keywords" content="Spanish verb conjugations, Spanish tenses, conjugar verbos español, irregular verbs Spanish, Spanish grammar, learn Spanish verbs, bebob" />
+<meta name="author" content="Isabel Roman" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mybebob.com/conjugations.html" />
+<!-- Open Graph -->
+<meta property="og:title" content="BeConjugations – Spanish Verb Conjugations Made Easy" />
+<meta property="og:description" content="Master every Spanish verb tense. Clear conjugation tables, audio, and irregular highlights. 19 tenses. 2 free." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mybebob.com/conjugations.html" />
+<meta property="og:image" content="https://mybebob.com/bebob.png" />
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="BeConjugations – Spanish Verb Conjugations Made Easy" />
+<meta name="twitter:description" content="Master every Spanish verb tense. Clear conjugation tables, audio, and irregular highlights." />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --red:       #E8635A;
+  --red-light: #FEF0EF;
+  --red-mid:   #F4A9A5;
+  --bg:        #ffffff;
+  --white:     #ffffff;
+  --text:      #1a1a1a;
+  --soft:      #6b6b6b;
+  --border:    rgba(0,0,0,.08);
+  --shadow:    0 6px 32px rgba(232,99,90,.10);
+  --radius:    20px;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+/* Header styles live in nav.css */
+
+/* ── MENU OVERLAY ── */
+.menu-overlay{
+  position:fixed; inset:0; z-index:500;
+  background:rgba(0,0,0,.45);
+  opacity:0; pointer-events:none;
+  transition:opacity .25s;
+  backdrop-filter:blur(3px);
+}
+.menu-overlay.open{ opacity:1; pointer-events:all; }
+.menu-panel{
+  position:absolute; top:0; right:0;
+  width:min(300px, 85vw); height:100%;
+  background:var(--white);
+  box-shadow:-8px 0 40px rgba(0,0,0,.12);
+  display:flex; flex-direction:column;
+  padding:24px 0 32px;
+  transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;
+}
+.menu-overlay.open .menu-panel{ transform:translateX(0); }
+.menu-close{
+  align-self:flex-end; margin-right:18px; margin-bottom:12px;
+  background:var(--red-light); border:none; border-radius:8px;
+  padding:7px 12px; font-size:14px; font-weight:900; color:var(--red); cursor:pointer;
+}
+.menu-logo-header{
+  padding:20px 20px 18px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:6px;
+}
+.menu-logo-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s ease;
+}
+.menu-logo-link:hover{ transform:scale(1.03); }
+.menu-logo-link img{
+  height:30px;
+  width:auto;
+  display:block;
+  mix-blend-mode:multiply;
+}
+.menu-section{
+  font-size:10px; font-weight:900; letter-spacing:1px;
+  text-transform:uppercase; color:var(--soft);
+  padding:10px 20px 4px;
+}
+.menu-item{
+  display:flex; align-items:center; gap:10px; padding:12px 20px;
+  font-family:'Nunito',sans-serif; font-size:15px; font-weight:700;
+  color:var(--text); text-decoration:none;
+  background:none; border:none; width:100%; text-align:left; cursor:pointer;
+  transition:background .15s;
+}
+.menu-item:hover{ background:var(--red-light); color:var(--red); }
+.item-lock{ font-size:11px; color:var(--soft); margin-left:auto; }
+.menu-divider{ height:1px; background:var(--border); margin:10px 20px; }
+.menu-user{ padding:10px 20px; font-size:13px; font-weight:700; color:var(--soft); }
+.menu-footer-link{
+  display:block; margin-top:auto; padding:10px 20px;
+  font-size:12px; font-weight:700; color:var(--soft);
+  text-decoration:underline; text-underline-offset:3px;
+}
+
+/* AUTH MODAL */
+.auth-modal-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.5);
+  display:none; align-items:center; justify-content:center;
+  padding:20px; z-index:9999; backdrop-filter:blur(4px);
+}
+.auth-modal-overlay.open{ display:flex; }
+.auth-panel-c{
+  width:min(400px,92vw); background:#fff;
+  border-radius:20px; padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18); position:relative;
+}
+.auth-close-c{
+  position:absolute; top:12px; right:12px;
+  border:none; border-radius:8px; padding:7px 10px;
+  background:var(--red-light); color:var(--red);
+  cursor:pointer; font-weight:900; font-size:13px;
+}
+.auth-tabs-c{ display:flex; border-bottom:2px solid rgba(0,0,0,.08); margin-bottom:4px; }
+.auth-tab-c{ flex:1; background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-2px; padding:10px; font-size:14px; font-weight:700; color:#999; cursor:pointer; font-family:'Nunito',sans-serif; }
+.auth-tab-c.active{ color:var(--red); border-bottom-color:var(--red); }
+.auth-form-c{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+.auth-form-c input{ padding:11px 14px; border:1px solid rgba(0,0,0,.12); border-radius:10px; font-size:15px; width:100%; box-sizing:border-box; font-family:'Nunito',sans-serif; }
+.auth-form-c input:focus{ outline:none; border-color:var(--red); }
+.auth-form-c button[type=submit]{ width:100%; padding:12px; font-size:15px; font-family:'Nunito',sans-serif; background:var(--red); color:#fff; border:none; border-radius:12px; font-weight:800; cursor:pointer; }
+.auth-msg-c{ font-size:13px; padding:9px 13px; border-radius:8px; margin-top:4px; display:none; }
+.auth-msg-c.error{ background:#fff0f0; color:#c0392b; border:1px solid #ffcdd2; }
+.auth-msg-c.success{ background:#f0fff4; color:#27ae60; border:1px solid #b2dfdb; }
+.auth-link-c{ background:none; border:none; color:#999; font-size:12px; text-decoration:underline; cursor:pointer; padding:2px 0; font-family:'Nunito',sans-serif; margin-top:2px; }
+
+/* ── MAIN ── */
+.app-main{
+  padding-top:70px; padding-bottom:40px;
+  min-height:100dvh;
+  display:flex; flex-direction:column; align-items:center;
+}
+
+/* ── SELECT ── */
+select{
+  display:block;
+  width:min(440px, 90vw);
+  margin:20px auto 14px;
+  padding:14px 44px 14px 18px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--white);
+  font-family:'Nunito', sans-serif;
+  font-size:15px; font-weight:800; color:var(--text);
+  cursor:pointer; outline:none;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  transition:border-color .2s;
+  -webkit-appearance:none; appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+}
+select:focus{ border-color:var(--red); }
+
+/* ── CARD ── */
+.card{
+  background:var(--white); border-radius:var(--radius);
+  padding:36px 28px 32px; width:min(440px, 92vw);
+  box-shadow:var(--shadow); border:1px solid rgba(232,99,90,.05);
+  display:flex; flex-direction:column; align-items:center;
+}
+.conj-top{
+  display:flex; align-items:center; gap:14px;
+  margin-bottom:16px; width:100%;
+}
+.conj-emoji{ font-size:36px; flex-shrink:0; }
+.conj-info{ flex:1; text-align:left; }
+.word{
+  font-size:clamp(28px, 8vw, 44px); font-weight:900;
+  color:var(--red); letter-spacing:-0.5px; line-height:1.1;
+}
+.conj-en{ font-size:15px; font-weight:700; color:var(--soft); margin-top:2px; }
+.speak-btn{
+  background:none; border:2px solid var(--red-mid); color:var(--red);
+  font-size:14px; padding:7px 16px; border-radius:999px; flex-shrink:0;
+  cursor:pointer; font-family:'Nunito',sans-serif; font-weight:800;
+  transition:background .15s;
+}
+.speak-btn:hover{ background:var(--red-light); }
+.tense-chip{
+  font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.6px;
+  color:var(--soft); background:#f5f5f5;
+  display:inline-block; padding:4px 12px; border-radius:999px; margin-bottom:16px;
+}
+.conj-table{ width:100%; border-collapse:collapse; }
+.conj-table tr:not(:last-child) td{ border-bottom:1px solid var(--border); }
+.conj-table td{ padding:10px 8px; font-size:16px; font-weight:700; }
+.conj-table td:first-child{ color:var(--soft); width:45%; }
+.conj-table td:last-child{ color:var(--text); font-weight:800; }
+.conj-table td.irreg{ color:var(--red) !important; }
+
+/* ── CONTROLS ── */
+.controls{
+  margin-top:22px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+}
+.btn{
+  padding:12px 22px; border:none; border-radius:14px;
+  font-family:'Nunito',sans-serif; font-size:14px; font-weight:800;
+  cursor:pointer; letter-spacing:.2px; transition:transform .12s, opacity .15s;
+}
+.btn:active{ transform:scale(.96); }
+.btn-primary{ background:var(--red); color:#fff; }
+.btn-primary:hover{ opacity:.88; }
+.btn-secondary{ background:var(--red-light); color:var(--red); }
+.btn-secondary:hover{ opacity:.8; }
+.btn-saved{ background:#fff8e1; color:#f59e0b; }
+.small{
+  margin-top:14px; font-size:13px; font-weight:700; color:var(--soft);
+  background:var(--red-light); display:inline-block;
+  padding:4px 14px; border-radius:999px;
+}
+
+/* ── LOCK / PAYWALL ── */
+.lock-box{
+  background:var(--white); border-radius:var(--radius);
+  padding:44px 32px; width:min(440px, 92vw);
+  box-shadow:var(--shadow); border:1px solid rgba(232,99,90,.05); text-align:center;
+}
+.lock-box h2{ margin:0 0 10px; font-size:22px; }
+.lock-box p{ margin:0 0 14px; color:var(--soft); font-size:15px; font-weight:600; }
+.unlock-btn{
+  display:block; width:100%; padding:14px 20px; margin-top:16px;
+  background:var(--red); color:#fff; border:none; border-radius:14px;
+  font-family:'Nunito',sans-serif; font-size:15px; font-weight:900;
+  cursor:pointer; transition:opacity .15s;
+}
+.unlock-btn:hover{ opacity:.88; }
+
+/* ── ROOT / ENDING COLOR SYSTEM ── */
+.root-part{ color:#111; font-weight:900; }
+.end-part{ color:var(--red); font-weight:900; }
+.irreg-full{ color:var(--red); font-weight:900; }
+
+/* ── PATTERN BAR ── */
+.pattern-bar{
+  margin-top:20px; width:100%;
+  padding:12px 16px;
+  background:#f8f8f8;
+  border-radius:12px;
+  display:flex; align-items:center; gap:10px;
+  font-size:14px;
+}
+.pattern-label{
+  font-size:11px; font-weight:900;
+  text-transform:uppercase; letter-spacing:.6px;
+  color:var(--soft); white-space:nowrap; flex-shrink:0;
+}
+.pattern-divider{ color:var(--soft); font-size:15px; font-weight:400; flex-shrink:0; }
+.pattern-word{ font-size:16px; font-weight:900; letter-spacing:-.3px; }
+
+/* ── SEARCH MODAL ── */
+.search-modal{
+  position:fixed; inset:0; z-index:600;
+  background:rgba(0,0,0,.5); display:none;
+  align-items:flex-start; justify-content:center;
+  padding:80px 20px 20px; backdrop-filter:blur(3px);
+}
+.search-modal.open{ display:flex; }
+.search-box{
+  background:var(--white); border-radius:20px;
+  padding:24px; width:min(480px, 100%);
+  box-shadow:0 20px 60px rgba(0,0,0,.18);
+}
+.search-row{ display:flex; gap:10px; margin-bottom:10px; }
+.verb-input{
+  flex:1; padding:13px 16px; border:2px solid var(--border);
+  border-radius:12px; font-family:'Nunito',sans-serif;
+  font-size:16px; font-weight:700; background:var(--white); color:var(--text);
+  outline:none; transition:border-color .15s;
+}
+.verb-input:focus{ border-color:var(--red); }
+.search-go{
+  background:var(--red); color:#fff; font-family:'Nunito',sans-serif;
+  font-size:15px; font-weight:800; padding:13px 20px;
+  border-radius:12px; border:none; cursor:pointer; white-space:nowrap;
+}
+.search-close{
+  display:block; width:100%; background:none; border:none;
+  font-family:'Nunito',sans-serif; font-size:13px; font-weight:700;
+  color:var(--soft); cursor:pointer; padding:8px; text-align:center;
+}
+#search-results{ max-height:60vh; overflow-y:auto; }
+.results-header{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  margin-bottom:14px; padding-top:6px;
+}
+.results-verb{ font-size:28px; font-weight:900; color:var(--red); }
+.results-en{ font-size:15px; font-weight:700; color:var(--soft); }
+.results-speak{
+  background:var(--red-light); border:none; border-radius:999px;
+  padding:6px 12px; cursor:pointer; font-family:'Nunito',sans-serif;
+  font-size:13px; font-weight:800; color:var(--red); transition:opacity .15s;
+}
+.results-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px;
+}
+.tense-card{
+  background:#fafafa; border-radius:12px; padding:14px;
+  border:1px solid var(--border);
+}
+.tense-card-title{
+  font-size:11px; font-weight:900; color:var(--red);
+  text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px;
+}
+.tense-card table{ width:100%; border-collapse:collapse; }
+.tense-card table td{ padding:5px 4px; font-size:13px; font-weight:700; }
+.tense-card table td:first-child{ color:var(--soft); width:44%; }
+.tense-card table td.irr{ color:var(--red) !important; font-weight:900; }
+.search-error{ text-align:center; color:var(--soft); font-size:15px; font-weight:700; padding:20px 0; }
+.pro-lock-card{
+  background:var(--red-light); border-radius:12px; padding:16px; text-align:center;
+  grid-column:1 / -1; border:1px solid var(--red-mid);
+}
+.pro-lock-card .lock-icon{ font-size:28px; margin-bottom:8px; }
+.pro-lock-card p{ font-size:14px; font-weight:800; color:var(--red); margin-bottom:12px; }
+.pro-lock-card a{
+  background:var(--red); color:#fff; font-family:'Nunito',sans-serif;
+  font-size:13px; font-weight:800; padding:9px 18px;
+  border-radius:10px; text-decoration:none; display:inline-block; transition:opacity .15s;
+}
+.pro-lock-card a:hover{ opacity:.88; }
+
+/* ── INLINE VERB SEARCH BAR ── */
+.verb-search-wrapper{
+  width:min(480px,92vw);
+  margin-bottom:10px;
+}
+.verb-search-row{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.verb-search-icon{
+  position:absolute;
+  left:13px;
+  color:var(--soft);
+  pointer-events:none;
+  flex-shrink:0;
+}
+.verb-search-input{
+  width:100%;
+  padding:11px 36px 11px 40px;
+  border:1.5px solid rgba(0,0,0,.11);
+  border-radius:14px;
+  font-family:'Nunito',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:var(--text);
+  background:var(--white);
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+  box-shadow:0 1px 4px rgba(0,0,0,.04);
+  -webkit-appearance:none;
+}
+.verb-search-input::placeholder{ color:#aaa; font-weight:600; }
+.verb-search-input:focus{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(232,99,90,.10);
+}
+.verb-search-clear{
+  position:absolute;
+  right:10px;
+  background:none;
+  border:none;
+  color:#bbb;
+  cursor:pointer;
+  width:24px; height:24px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:6px;
+  font-size:13px;
+  font-weight:800;
+  font-family:'Nunito',sans-serif;
+  transition:background .12s, color .12s;
+}
+.verb-search-clear:hover{ background:var(--red-light); color:var(--red); }
+
+/* ── INLINE SEARCH RESULTS ── */
+.isearch-card{
+  width:min(480px,92vw);
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:22px 20px 20px;
+  border:1px solid rgba(0,0,0,.04);
+}
+.isearch-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:16px;
+}
+.isearch-verb-info{ flex:1; min-width:0; }
+.isearch-verb{
+  font-size:26px;
+  font-weight:900;
+  line-height:1.1;
+  letter-spacing:-.3px;
+}
+.isearch-en{
+  font-size:13px;
+  font-weight:700;
+  color:var(--soft);
+  margin-top:3px;
+}
+.isearch-speak{
+  background:none;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+  padding:7px 9px;
+  border-radius:10px;
+  transition:background .14s;
+  flex-shrink:0;
+}
+.isearch-speak:hover{ background:var(--red-light); }
+.isearch-tense-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(195px,1fr));
+  gap:10px;
+}
+.itense-card{
+  background:#f9f9f9;
+  border-radius:12px;
+  padding:12px 14px;
+  border:1px solid rgba(0,0,0,.05);
+}
+.itense-title{
+  font-size:10px;
+  font-weight:900;
+  color:var(--red);
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  margin-bottom:8px;
+}
+.itense-card table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+.itense-card td{ padding:2.5px 0; }
+.itense-card td:first-child{
+  color:var(--soft);
+  font-weight:700;
+  width:42%;
+}
+.itense-card td:last-child{
+  font-weight:800;
+  color:var(--text);
+}
+.isearch-no-result{
+  width:min(480px,92vw);
+  text-align:center;
+  padding:40px 20px;
+  color:var(--soft);
+}
+.isearch-no-result .no-res-emoji{ font-size:36px; margin-bottom:10px; }
+.isearch-no-result p{ font-size:14px; font-weight:700; margin:4px 0; line-height:1.5; }
+.isearch-no-result em{ color:var(--red); font-style:normal; font-weight:800; }
+.isearch-pro-lock{
+  grid-column:1 / -1;
+  background:var(--red-light);
+  border:1px solid var(--red-mid);
+  border-radius:12px;
+  padding:16px;
+  text-align:center;
+  margin-top:2px;
+}
+.isearch-pro-lock .lock-icon{ font-size:24px; margin-bottom:6px; }
+.isearch-pro-lock p{ font-size:13px; font-weight:800; color:var(--red); margin-bottom:10px; }
+.isearch-pro-lock a{
+  background:var(--red); color:#fff;
+  font-family:'Nunito',sans-serif;
+  font-size:13px; font-weight:800;
+  padding:9px 18px; border-radius:10px;
+  text-decoration:none; display:inline-block; transition:opacity .15s;
+}
+.isearch-pro-lock a:hover{ opacity:.88; }
+
+/* ── TOAST ── */
+#toast{
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+  background:var(--text); color:#fff; padding:12px 24px;
+  border-radius:14px; font-size:14px; font-weight:800;
+  opacity:0; transition:opacity .3s; pointer-events:none; z-index:999;
+}
+#toast.show{ opacity:1; }
+
+@media(max-width:500px){
+  .card{ padding:28px 18px 24px; }
+  .word{ font-size:clamp(24px, 8vw, 36px); }
+  .conj-top{ gap:10px; }
+  .controls{ gap:8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- GLOBAL HEADER -->
+<header class="app-header" data-back="index.html">
+  <div class="nav-left">
+    <button class="nav-back" type="button" aria-label="Volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 5 5 12 12 19"/></svg>
+    </button>
+  </div>
+  <div class="nav-center">
+    <a class="nav-logo-link" href="index.html">
+      <img class="header-logo" src="bebob.png" alt="bebob" />
+    </a>
+  </div>
+  <div class="nav-right">
+    <div class="streak-chip" id="streakChip" style="display:none">🔥 <span id="streakCount">1</span></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-panel" id="menuPanel">
+    <button class="menu-close" id="menuClose">✕</button>
+    <div class="menu-logo-header">
+      <a class="menu-logo-link" href="index.html">
+        <img src="bebob.png" alt="bebob" />
+      </a>
+    </div>
+    <div class="menu-section">Navegar</div>
+    <a class="menu-item" href="index.html">🏠 Inicio</a>
+    <a class="menu-item" href="spanish.html">🇨🇴 BeVocab</a>
+    <a class="menu-item" href="english.html">🇺🇸 BeEnglish</a>
+    <div class="menu-divider"></div>
+    <div class="menu-section">Aprender</div>
+    <button class="menu-item" id="menuFavs">⭐ Mis favoritos</button>
+    <button class="menu-item" id="menuSearch">🔍 Buscar verbo</button>
+    <div class="menu-divider"></div>
+    <div class="menu-section">Cuenta</div>
+    <div id="menuUser" class="menu-user" style="display:none"></div>
+    <button class="menu-item" id="menuSignIn">Iniciar sesión</button>
+    <button class="menu-item" id="menuSignOut" style="display:none">Cerrar sesión</button>
+    <div class="menu-divider"></div>
+    <a class="menu-footer-link" href="https://billing.stripe.com/p/login/dRm6oH7Ak8ce71F8KXdUY00" target="_blank">Gestionar suscripción</a>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="authModalC" class="auth-modal-overlay" aria-hidden="true">
+  <div class="auth-panel-c">
+    <button id="authCloseBtnC" class="auth-close-c" type="button">✕</button>
+    <div class="auth-tabs-c">
+      <button class="auth-tab-c active" data-tab="signin">Iniciar sesión</button>
+      <button class="auth-tab-c" data-tab="signup">Crear cuenta</button>
+    </div>
+    <div id="authMsgC" class="auth-msg-c"></div>
+    <form id="authFormC" class="auth-form-c" novalidate>
+      <input type="email" id="authEmailC" placeholder="Correo electrónico" autocomplete="email" required />
+      <input type="password" id="authPasswordC" placeholder="Contraseña (mín. 6 caracteres)" autocomplete="current-password" required />
+      <button type="submit" id="authSubmitBtnC">Iniciar sesión</button>
+    </form>
+    <button id="authForgotBtnC" class="auth-link-c">¿Olvidaste tu contraseña?</button>
+  </div>
+</div>
+
+<!-- SEARCH MODAL -->
+<div class="search-modal" id="searchModal">
+  <div class="search-box">
+    <div class="search-row">
+      <input type="text" id="verb-input" class="verb-input"
+        placeholder="hablar, ser, querer…"
+        autocomplete="off" autocorrect="off" autocapitalize="off"
+        onkeydown="if(event.key==='Enter') searchVerb()" />
+      <button class="search-go" onclick="searchVerb()">Conjugar</button>
+    </div>
+    <div id="search-results"></div>
+    <button class="search-close" onclick="closeSearch()">Cerrar</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="app-main">
+  <select id="categorySelect"></select>
+  <div class="verb-search-wrapper">
+    <div class="verb-search-row">
+      <svg class="verb-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="verbSearchInput" class="verb-search-input"
+        placeholder="Buscar verbo (ej: tener, ir, venir)"
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      <button class="verb-search-clear" id="verbSearchClear" type="button" style="display:none">✕</button>
+    </div>
+  </div>
+  <div id="content"></div>
+</main>
+
+<script>
+// ── CONSTANTS ──
+const STRIPE_LINK  = "https://buy.stripe.com/9B66oH2g078aclZbX9dUY02"; // bebob PRO bundle
+
+const PRONOUNS = ["yo","tú","él/ella","nosotros","vosotros","ellos/ellas"];
+const NS = "beconjugations_";
+
+// ── DATA ──
+const categories = [
+  // ══ FREE ══
+  {
+    key:"presenteAR", label:"Presente — -AR regulares", emoji:"🟢", pro:false,
+    tense:"Presente de Indicativo",
+    items:[
+      {verb:"hablar",  en:"to speak",   emoji:"🗣️",  conj:["hablo","hablas","habla","hablamos","habláis","hablan"],         irreg:[]},
+      {verb:"trabajar",en:"to work",    emoji:"💼",  conj:["trabajo","trabajas","trabaja","trabajamos","trabajáis","trabajan"],irreg:[]},
+      {verb:"caminar", en:"to walk",    emoji:"🚶",  conj:["camino","caminas","camina","caminamos","camináis","caminan"],     irreg:[]},
+      {verb:"escuchar",en:"to listen",  emoji:"👂",  conj:["escucho","escuchas","escucha","escuchamos","escucháis","escuchan"],irreg:[]},
+      {verb:"llegar",  en:"to arrive",  emoji:"🏁",  conj:["llego","llegas","llega","llegamos","llegáis","llegan"],          irreg:[]},
+      {verb:"mirar",   en:"to look at", emoji:"👀",  conj:["miro","miras","mira","miramos","miráis","miran"],                irreg:[]},
+      {verb:"comprar", en:"to buy",     emoji:"🛒",  conj:["compro","compras","compra","compramos","compráis","compran"],    irreg:[]},
+      {verb:"estudiar",en:"to study",   emoji:"📖",  conj:["estudio","estudias","estudia","estudiamos","estudiáis","estudian"],irreg:[]},
+      {verb:"necesitar",en:"to need",   emoji:"🙏",  conj:["necesito","necesitas","necesita","necesitamos","necesitáis","necesitan"],irreg:[]},
+      {verb:"usar",    en:"to use",     emoji:"🔧",  conj:["uso","usas","usa","usamos","usáis","usan"],                      irreg:[]},
+    ]
+  },
+  {
+    key:"presenteERIR", label:"Presente — -ER/-IR regulares", emoji:"🟡", pro:false,
+    tense:"Presente de Indicativo",
+    items:[
+      {verb:"comer",   en:"to eat",     emoji:"🍽️",  conj:["como","comes","come","comemos","coméis","comen"],               irreg:[]},
+      {verb:"beber",   en:"to drink",   emoji:"🥤",  conj:["bebo","bebes","bebe","bebemos","bebéis","beben"],               irreg:[]},
+      {verb:"leer",    en:"to read",    emoji:"📚",  conj:["leo","lees","lee","leemos","leéis","leen"],                     irreg:[]},
+      {verb:"correr",  en:"to run",     emoji:"🏃",  conj:["corro","corres","corre","corremos","corréis","corren"],         irreg:[]},
+      {verb:"aprender",en:"to learn",   emoji:"🧠",  conj:["aprendo","aprendes","aprende","aprendemos","aprendéis","aprenden"],irreg:[]},
+      {verb:"vivir",   en:"to live",    emoji:"🏠",  conj:["vivo","vives","vive","vivimos","vivís","viven"],                irreg:[]},
+      {verb:"escribir",en:"to write",   emoji:"✍️",  conj:["escribo","escribes","escribe","escribimos","escribís","escriben"],irreg:[]},
+      {verb:"abrir",   en:"to open",    emoji:"🚪",  conj:["abro","abres","abre","abrimos","abrís","abren"],               irreg:[]},
+      {verb:"subir",   en:"to go up",   emoji:"⬆️",  conj:["subo","subes","sube","subimos","subís","suben"],               irreg:[]},
+      {verb:"recibir", en:"to receive", emoji:"📬",  conj:["recibo","recibes","recibe","recibimos","recibís","reciben"],    irreg:[]},
+    ]
+  },
+
+  // ══ PRO ══
+  {
+    key:"presenteIrreg", label:"Presente — irregulares frecuentes", emoji:"🔴", pro:true,
+    tense:"Presente de Indicativo",
+    items:[
+      {verb:"ser",   en:"to be (permanent)", emoji:"✨", conj:["soy","eres","es","somos","sois","son"],              irreg:[0,1,2,3,4,5]},
+      {verb:"estar", en:"to be (temporary)", emoji:"📍", conj:["estoy","estás","está","estamos","estáis","están"],   irreg:[0,1,2,4,5]},
+      {verb:"tener", en:"to have",           emoji:"✋", conj:["tengo","tienes","tiene","tenemos","tenéis","tienen"],irreg:[0,1,2,5]},
+      {verb:"ir",    en:"to go",             emoji:"🚀", conj:["voy","vas","va","vamos","vais","van"],               irreg:[0,1,2,3,4,5]},
+      {verb:"hacer", en:"to do / make",      emoji:"🔨", conj:["hago","haces","hace","hacemos","hacéis","hacen"],    irreg:[0]},
+      {verb:"poder", en:"can / to be able",  emoji:"💪", conj:["puedo","puedes","puede","podemos","podéis","pueden"],irreg:[0,1,2,5]},
+      {verb:"querer",en:"to want / to love", emoji:"❤️", conj:["quiero","quieres","quiere","queremos","queréis","quieren"],irreg:[0,1,2,5]},
+      {verb:"saber", en:"to know (fact)",    emoji:"🧩", conj:["sé","sabes","sabe","sabemos","sabéis","saben"],      irreg:[0]},
+      {verb:"venir", en:"to come",           emoji:"🚶‍♂️",conj:["vengo","vienes","viene","venimos","venís","vienen"], irreg:[0,1,2,5]},
+      {verb:"decir", en:"to say / tell",     emoji:"💬", conj:["digo","dices","dice","decimos","decís","dicen"],     irreg:[0,2,5]},
+    ]
+  },
+  {
+    key:"preteritoAR", label:"Pretérito indefinido — -AR", emoji:"⏮️", pro:true,
+    tense:"Pretérito Indefinido",
+    items:[
+      {verb:"hablar",  en:"to speak",   emoji:"🗣️",  conj:["hablé","hablaste","habló","hablamos","hablasteis","hablaron"],    irreg:[]},
+      {verb:"trabajar",en:"to work",    emoji:"💼",  conj:["trabajé","trabajaste","trabajó","trabajamos","trabajasteis","trabajaron"],irreg:[]},
+      {verb:"caminar", en:"to walk",    emoji:"🚶",  conj:["caminé","caminaste","caminó","caminamos","caminasteis","caminaron"],irreg:[]},
+      {verb:"llegar",  en:"to arrive",  emoji:"🏁",  conj:["llegué","llegaste","llegó","llegamos","llegasteis","llegaron"],    irreg:[]},
+      {verb:"escuchar",en:"to listen",  emoji:"👂",  conj:["escuché","escuchaste","escuchó","escuchamos","escuchasteis","escucharon"],irreg:[]},
+      {verb:"mirar",   en:"to look at", emoji:"👀",  conj:["miré","miraste","miró","miramos","mirasteis","miraron"],          irreg:[]},
+      {verb:"comprar", en:"to buy",     emoji:"🛒",  conj:["compré","compraste","compró","compramos","comprasteis","compraron"],irreg:[]},
+      {verb:"usar",    en:"to use",     emoji:"🔧",  conj:["usé","usaste","usó","usamos","usasteis","usaron"],                irreg:[]},
+      {verb:"estudiar",en:"to study",   emoji:"📖",  conj:["estudié","estudiaste","estudió","estudiamos","estudiasteis","estudiaron"],irreg:[]},
+      {verb:"cantar",  en:"to sing",    emoji:"🎵",  conj:["canté","cantaste","cantó","cantamos","cantasteis","cantaron"],    irreg:[]},
+    ]
+  },
+  {
+    key:"preteritoERIR", label:"Pretérito indefinido — -ER/-IR", emoji:"⏮️", pro:true,
+    tense:"Pretérito Indefinido",
+    items:[
+      {verb:"comer",   en:"to eat",     emoji:"🍽️",  conj:["comí","comiste","comió","comimos","comisteis","comieron"],       irreg:[]},
+      {verb:"beber",   en:"to drink",   emoji:"🥤",  conj:["bebí","bebiste","bebió","bebimos","bebisteis","bebieron"],       irreg:[]},
+      {verb:"vivir",   en:"to live",    emoji:"🏠",  conj:["viví","viviste","vivió","vivimos","vivisteis","vivieron"],       irreg:[]},
+      {verb:"escribir",en:"to write",   emoji:"✍️",  conj:["escribí","escribiste","escribió","escribimos","escribisteis","escribieron"],irreg:[]},
+      {verb:"aprender",en:"to learn",   emoji:"🧠",  conj:["aprendí","aprendiste","aprendió","aprendimos","aprendisteis","aprendieron"],irreg:[]},
+      {verb:"correr",  en:"to run",     emoji:"🏃",  conj:["corrí","corriste","corrió","corrimos","corristeis","corrieron"],irreg:[]},
+      {verb:"subir",   en:"to go up",   emoji:"⬆️",  conj:["subí","subiste","subió","subimos","subisteis","subieron"],      irreg:[]},
+      {verb:"abrir",   en:"to open",    emoji:"🚪",  conj:["abrí","abriste","abrió","abrimos","abristeis","abrieron"],      irreg:[]},
+      {verb:"recibir", en:"to receive", emoji:"📬",  conj:["recibí","recibiste","recibió","recibimos","recibisteis","recibieron"],irreg:[]},
+      {verb:"leer",    en:"to read",    emoji:"📚",  conj:["leí","leíste","leyó","leímos","leísteis","leyeron"],            irreg:[2,5]},
+    ]
+  },
+  {
+    key:"preteritoIrreg", label:"Pretérito indefinido — irregulares", emoji:"🔴", pro:true,
+    tense:"Pretérito Indefinido",
+    items:[
+      {verb:"ser/ir", en:"to be / to go",   emoji:"✨", conj:["fui","fuiste","fue","fuimos","fuisteis","fueron"],           irreg:[0,1,2,3,4,5]},
+      {verb:"tener",  en:"to have",          emoji:"✋", conj:["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"],   irreg:[0,1,2,3,4,5]},
+      {verb:"hacer",  en:"to do / make",     emoji:"🔨", conj:["hice","hiciste","hizo","hicimos","hicisteis","hicieron"],  irreg:[0,1,2,3,4,5]},
+      {verb:"estar",  en:"to be (temp)",     emoji:"📍", conj:["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"],irreg:[0,1,2,3,4,5]},
+      {verb:"poder",  en:"can",              emoji:"💪", conj:["pude","pudiste","pudo","pudimos","pudisteis","pudieron"],   irreg:[0,1,2,3,4,5]},
+      {verb:"querer", en:"to want",          emoji:"❤️", conj:["quise","quisiste","quiso","quisimos","quisisteis","quisieron"],irreg:[0,1,2,3,4,5]},
+      {verb:"decir",  en:"to say",           emoji:"💬", conj:["dije","dijiste","dijo","dijimos","dijisteis","dijeron"],   irreg:[0,1,2,3,4,5]},
+      {verb:"venir",  en:"to come",          emoji:"🚶‍♂️",conj:["vine","viniste","vino","vinimos","vinisteis","vinieron"],  irreg:[0,1,2,3,4,5]},
+      {verb:"dar",    en:"to give",          emoji:"🎁", conj:["di","diste","dio","dimos","disteis","dieron"],             irreg:[0,1,2,3,4,5]},
+      {verb:"ver",    en:"to see",           emoji:"👁️", conj:["vi","viste","vio","vimos","visteis","vieron"],             irreg:[0,1,2,3,4,5]},
+    ]
+  },
+  {
+    key:"imperfectoAR", label:"Pretérito imperfecto — -AR", emoji:"🕰️", pro:true,
+    tense:"Pretérito Imperfecto",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablaba","hablabas","hablaba","hablábamos","hablabais","hablaban"],irreg:[]},
+      {verb:"trabajar",en:"to work",   emoji:"💼", conj:["trabajaba","trabajabas","trabajaba","trabajábamos","trabajabais","trabajaban"],irreg:[]},
+      {verb:"caminar", en:"to walk",   emoji:"🚶", conj:["caminaba","caminabas","caminaba","caminábamos","caminabais","caminaban"],irreg:[]},
+      {verb:"escuchar",en:"to listen", emoji:"👂", conj:["escuchaba","escuchabas","escuchaba","escuchábamos","escuchabais","escuchaban"],irreg:[]},
+      {verb:"mirar",   en:"to look",   emoji:"👀", conj:["miraba","mirabas","miraba","mirábamos","mirabais","miraban"],irreg:[]},
+      {verb:"comprar", en:"to buy",    emoji:"🛒", conj:["compraba","comprabas","compraba","comprábamos","comprabais","compraban"],irreg:[]},
+      {verb:"estudiar",en:"to study",  emoji:"📖", conj:["estudiaba","estudiabas","estudiaba","estudiábamos","estudiabais","estudiaban"],irreg:[]},
+      {verb:"llegar",  en:"to arrive", emoji:"🏁", conj:["llegaba","llegabas","llegaba","llegábamos","llegabais","llegaban"],irreg:[]},
+      {verb:"usar",    en:"to use",    emoji:"🔧", conj:["usaba","usabas","usaba","usábamos","usabais","usaban"],irreg:[]},
+      {verb:"cantar",  en:"to sing",   emoji:"🎵", conj:["cantaba","cantabas","cantaba","cantábamos","cantabais","cantaban"],irreg:[]},
+    ]
+  },
+  {
+    key:"imperfectoERIR", label:"Pretérito imperfecto — -ER/-IR", emoji:"🕰️", pro:true,
+    tense:"Pretérito Imperfecto",
+    items:[
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["comía","comías","comía","comíamos","comíais","comían"],irreg:[]},
+      {verb:"beber",   en:"to drink",  emoji:"🥤", conj:["bebía","bebías","bebía","bebíamos","bebíais","bebían"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["vivía","vivías","vivía","vivíamos","vivíais","vivían"],irreg:[]},
+      {verb:"escribir",en:"to write",  emoji:"✍️", conj:["escribía","escribías","escribía","escribíamos","escribíais","escribían"],irreg:[]},
+      {verb:"aprender",en:"to learn",  emoji:"🧠", conj:["aprendía","aprendías","aprendía","aprendíamos","aprendíais","aprendían"],irreg:[]},
+      {verb:"leer",    en:"to read",   emoji:"📚", conj:["leía","leías","leía","leíamos","leíais","leían"],irreg:[]},
+      {verb:"abrir",   en:"to open",   emoji:"🚪", conj:["abría","abrías","abría","abríamos","abríais","abrían"],irreg:[]},
+      {verb:"subir",   en:"to go up",  emoji:"⬆️", conj:["subía","subías","subía","subíamos","subíais","subían"],irreg:[]},
+      {verb:"correr",  en:"to run",    emoji:"🏃", conj:["corría","corrías","corría","corríamos","corríais","corrían"],irreg:[]},
+      {verb:"recibir", en:"to receive",emoji:"📬", conj:["recibía","recibías","recibía","recibíamos","recibíais","recibían"],irreg:[]},
+    ]
+  },
+  {
+    key:"imperfectoIrreg", label:"Pretérito imperfecto — irregulares", emoji:"🔴", pro:true,
+    tense:"Pretérito Imperfecto",
+    items:[
+      {verb:"ser",  en:"to be",  emoji:"✨", conj:["era","eras","era","éramos","erais","eran"],    irreg:[0,1,2,3,4,5]},
+      {verb:"ir",   en:"to go",  emoji:"🚀", conj:["iba","ibas","iba","íbamos","ibais","iban"],    irreg:[0,1,2,3,4,5]},
+      {verb:"ver",  en:"to see", emoji:"👁️", conj:["veía","veías","veía","veíamos","veíais","veían"],irreg:[0,1,2,3,4,5]},
+    ]
+  },
+  {
+    key:"futuro", label:"Futuro simple", emoji:"🔮", pro:true,
+    tense:"Futuro Simple de Indicativo",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablaré","hablarás","hablará","hablaremos","hablaréis","hablarán"],irreg:[]},
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["comeré","comerás","comerá","comeremos","comeréis","comerán"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["viviré","vivirás","vivirá","viviremos","viviréis","vivirán"],irreg:[]},
+      {verb:"tener",   en:"to have",   emoji:"✋", conj:["tendré","tendrás","tendrá","tendremos","tendréis","tendrán"],irreg:[0,1,2,3,4,5]},
+      {verb:"poder",   en:"can",       emoji:"💪", conj:["podré","podrás","podrá","podremos","podréis","podrán"],irreg:[0,1,2,3,4,5]},
+      {verb:"hacer",   en:"to do",     emoji:"🔨", conj:["haré","harás","hará","haremos","haréis","harán"],irreg:[0,1,2,3,4,5]},
+      {verb:"querer",  en:"to want",   emoji:"❤️", conj:["querré","querrás","querrá","querremos","querréis","querrán"],irreg:[0,1,2,3,4,5]},
+      {verb:"decir",   en:"to say",    emoji:"💬", conj:["diré","dirás","dirá","diremos","diréis","dirán"],irreg:[0,1,2,3,4,5]},
+      {verb:"venir",   en:"to come",   emoji:"🚶‍♂️",conj:["vendré","vendrás","vendrá","vendremos","vendréis","vendrán"],irreg:[0,1,2,3,4,5]},
+      {verb:"salir",   en:"to leave",  emoji:"🚪", conj:["saldré","saldrás","saldrá","saldremos","saldréis","saldrán"],irreg:[0,1,2,3,4,5]},
+    ]
+  },
+  {
+    key:"condicional", label:"Condicional simple", emoji:"🤔", pro:true,
+    tense:"Condicional Simple",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablaría","hablarías","hablaría","hablaríamos","hablaríais","hablarían"],irreg:[]},
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["comería","comerías","comería","comeríamos","comeríais","comerían"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["viviría","vivirías","viviría","viviríamos","viviríais","vivirían"],irreg:[]},
+      {verb:"tener",   en:"to have",   emoji:"✋", conj:["tendría","tendrías","tendría","tendríamos","tendríais","tendrían"],irreg:[0,1,2,3,4,5]},
+      {verb:"poder",   en:"can",       emoji:"💪", conj:["podría","podrías","podría","podríamos","podríais","podrían"],irreg:[0,1,2,3,4,5]},
+      {verb:"hacer",   en:"to do",     emoji:"🔨", conj:["haría","harías","haría","haríamos","haríais","harían"],irreg:[0,1,2,3,4,5]},
+      {verb:"querer",  en:"to want",   emoji:"❤️", conj:["querría","querrías","querría","querríamos","querríais","querrían"],irreg:[0,1,2,3,4,5]},
+      {verb:"decir",   en:"to say",    emoji:"💬", conj:["diría","dirías","diría","diríamos","diríais","dirían"],irreg:[0,1,2,3,4,5]},
+      {verb:"venir",   en:"to come",   emoji:"🚶‍♂️",conj:["vendría","vendrías","vendría","vendríamos","vendríais","vendrían"],irreg:[0,1,2,3,4,5]},
+      {verb:"salir",   en:"to leave",  emoji:"🚪", conj:["saldría","saldrías","saldría","saldríamos","saldríais","saldrían"],irreg:[0,1,2,3,4,5]},
+    ]
+  },
+  {
+    key:"presentePerf", label:"Pretérito perfecto compuesto", emoji:"✅", pro:true,
+    tense:"Pretérito Perfecto Compuesto (haber + participio)",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["he hablado","has hablado","ha hablado","hemos hablado","habéis hablado","han hablado"],irreg:[]},
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["he comido","has comido","ha comido","hemos comido","habéis comido","han comido"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["he vivido","has vivido","ha vivido","hemos vivido","habéis vivido","han vivido"],irreg:[]},
+      {verb:"hacer",   en:"to do",     emoji:"🔨", conj:["he hecho","has hecho","ha hecho","hemos hecho","habéis hecho","han hecho"],irreg:[0,1,2,3,4,5]},
+      {verb:"ver",     en:"to see",    emoji:"👁️", conj:["he visto","has visto","ha visto","hemos visto","habéis visto","han visto"],irreg:[0,1,2,3,4,5]},
+      {verb:"decir",   en:"to say",    emoji:"💬", conj:["he dicho","has dicho","ha dicho","hemos dicho","habéis dicho","han dicho"],irreg:[0,1,2,3,4,5]},
+      {verb:"escribir",en:"to write",  emoji:"✍️", conj:["he escrito","has escrito","ha escrito","hemos escrito","habéis escrito","han escrito"],irreg:[0,1,2,3,4,5]},
+      {verb:"abrir",   en:"to open",   emoji:"🚪", conj:["he abierto","has abierto","ha abierto","hemos abierto","habéis abierto","han abierto"],irreg:[0,1,2,3,4,5]},
+      {verb:"poner",   en:"to put",    emoji:"📦", conj:["he puesto","has puesto","ha puesto","hemos puesto","habéis puesto","han puesto"],irreg:[0,1,2,3,4,5]},
+      {verb:"romper",  en:"to break",  emoji:"💥", conj:["he roto","has roto","ha roto","hemos roto","habéis roto","han roto"],irreg:[0,1,2,3,4,5]},
+    ]
+  },
+  {
+    key:"pluscuamperf", label:"Pretérito pluscuamperfecto", emoji:"⏪", pro:true,
+    tense:"Pretérito Pluscuamperfecto",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["había hablado","habías hablado","había hablado","habíamos hablado","habíais hablado","habían hablado"],irreg:[]},
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["había comido","habías comido","había comido","habíamos comido","habíais comido","habían comido"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["había vivido","habías vivido","había vivido","habíamos vivido","habíais vivido","habían vivido"],irreg:[]},
+      {verb:"hacer",   en:"to do",     emoji:"🔨", conj:["había hecho","habías hecho","había hecho","habíamos hecho","habíais hecho","habían hecho"],irreg:[0,1,2,3,4,5]},
+      {verb:"ver",     en:"to see",    emoji:"👁️", conj:["había visto","habías visto","había visto","habíamos visto","habíais visto","habían visto"],irreg:[0,1,2,3,4,5]},
+      {verb:"decir",   en:"to say",    emoji:"💬", conj:["había dicho","habías dicho","había dicho","habíamos dicho","habíais dicho","habían dicho"],irreg:[0,1,2,3,4,5]},
+      {verb:"ir",      en:"to go",     emoji:"🚀", conj:["había ido","habías ido","había ido","habíamos ido","habíais ido","habían ido"],irreg:[0,1,2,3,4,5]},
+      {verb:"ser",     en:"to be",     emoji:"✨", conj:["había sido","habías sido","había sido","habíamos sido","habíais sido","habían sido"],irreg:[0,1,2,3,4,5]},
+    ]
+  },
+  {
+    key:"subjuntivoPresente", label:"Subjuntivo presente", emoji:"🌀", pro:true,
+    tense:"Presente de Subjuntivo",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hable","hables","hable","hablemos","habléis","hablen"],irreg:[]},
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["coma","comas","coma","comamos","comáis","coman"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["viva","vivas","viva","vivamos","viváis","vivan"],irreg:[]},
+      {verb:"ser",     en:"to be",     emoji:"✨", conj:["sea","seas","sea","seamos","seáis","sean"],irreg:[0,1,2,3,4,5]},
+      {verb:"estar",   en:"to be",     emoji:"📍", conj:["esté","estés","esté","estemos","estéis","estén"],irreg:[0,1,2,3,4,5]},
+      {verb:"tener",   en:"to have",   emoji:"✋", conj:["tenga","tengas","tenga","tengamos","tengáis","tengan"],irreg:[0,1,2,3,4,5]},
+      {verb:"ir",      en:"to go",     emoji:"🚀", conj:["vaya","vayas","vaya","vayamos","vayáis","vayan"],irreg:[0,1,2,3,4,5]},
+      {verb:"hacer",   en:"to do",     emoji:"🔨", conj:["haga","hagas","haga","hagamos","hagáis","hagan"],irreg:[0,1,2,3,4,5]},
+      {verb:"poder",   en:"can",       emoji:"💪", conj:["pueda","puedas","pueda","podamos","podáis","puedan"],irreg:[0,1,2,5]},
+      {verb:"querer",  en:"to want",   emoji:"❤️", conj:["quiera","quieras","quiera","queramos","queráis","quieran"],irreg:[0,1,2,5]},
+    ]
+  },
+  {
+    key:"subjuntivoImperfecto", label:"Subjuntivo imperfecto", emoji:"🌀", pro:true,
+    tense:"Pretérito Imperfecto de Subjuntivo",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablara","hablaras","hablara","habláramos","hablarais","hablaran"],irreg:[]},
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["comiera","comieras","comiera","comiéramos","comierais","comieran"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["viviera","vivieras","viviera","viviéramos","vivierais","vivieran"],irreg:[]},
+      {verb:"ser/ir",  en:"to be/go",  emoji:"✨", conj:["fuera","fueras","fuera","fuéramos","fuerais","fueran"],irreg:[0,1,2,3,4,5]},
+      {verb:"tener",   en:"to have",   emoji:"✋", conj:["tuviera","tuvieras","tuviera","tuviéramos","tuvierais","tuvieran"],irreg:[0,1,2,3,4,5]},
+      {verb:"hacer",   en:"to do",     emoji:"🔨", conj:["hiciera","hicieras","hiciera","hiciéramos","hicierais","hicieran"],irreg:[0,1,2,3,4,5]},
+      {verb:"poder",   en:"can",       emoji:"💪", conj:["pudiera","pudieras","pudiera","pudiéramos","pudierais","pudieran"],irreg:[0,1,2,3,4,5]},
+      {verb:"decir",   en:"to say",    emoji:"💬", conj:["dijera","dijeras","dijera","dijéramos","dijerais","dijeran"],irreg:[0,1,2,3,4,5]},
+    ]
+  },
+  {
+    key:"imperativo", label:"Imperativo (comandos)", emoji:"⚡", pro:true,
+    tense:"Imperativo",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["—","habla","hable","hablemos","hablad","hablen"],irreg:[]},
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["—","come","coma","comamos","comed","coman"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["—","vive","viva","vivamos","vivid","vivan"],irreg:[]},
+      {verb:"ser",     en:"to be",     emoji:"✨", conj:["—","sé","sea","seamos","sed","sean"],irreg:[1,2,3,4,5]},
+      {verb:"estar",   en:"to be",     emoji:"📍", conj:["—","está","esté","estemos","estad","estén"],irreg:[1,2,5]},
+      {verb:"tener",   en:"to have",   emoji:"✋", conj:["—","ten","tenga","tengamos","tened","tengan"],irreg:[1,2,3,5]},
+      {verb:"ir",      en:"to go",     emoji:"🚀", conj:["—","ve","vaya","vayamos","id","vayan"],irreg:[1,2,3,4,5]},
+      {verb:"hacer",   en:"to do",     emoji:"🔨", conj:["—","haz","haga","hagamos","haced","hagan"],irreg:[1,2,3,5]},
+      {verb:"venir",   en:"to come",   emoji:"🚶‍♂️",conj:["—","ven","venga","vengamos","venid","vengan"],irreg:[1,2,3,5]},
+      {verb:"decir",   en:"to say",    emoji:"💬", conj:["—","di","diga","digamos","decid","digan"],irreg:[1,2,3,5]},
+    ]
+  },
+  {
+    key:"gerundioParti", label:"Gerundio y participio", emoji:"🔤", pro:true,
+    tense:"Gerundio · Participio",
+    items:[
+      {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablando","hablado","—","—","—","—"],irreg:[]},
+      {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["comiendo","comido","—","—","—","—"],irreg:[]},
+      {verb:"vivir",   en:"to live",   emoji:"🏠", conj:["viviendo","vivido","—","—","—","—"],irreg:[]},
+      {verb:"ser",     en:"to be",     emoji:"✨", conj:["siendo","sido","—","—","—","—"],irreg:[]},
+      {verb:"ir",      en:"to go",     emoji:"🚀", conj:["yendo","ido","—","—","—","—"],irreg:[0]},
+      {verb:"hacer",   en:"to do",     emoji:"🔨", conj:["haciendo","hecho","—","—","—","—"],irreg:[1]},
+      {verb:"decir",   en:"to say",    emoji:"💬", conj:["diciendo","dicho","—","—","—","—"],irreg:[0,1]},
+      {verb:"ver",     en:"to see",    emoji:"👁️", conj:["viendo","visto","—","—","—","—"],irreg:[1]},
+      {verb:"escribir",en:"to write",  emoji:"✍️", conj:["escribiendo","escrito","—","—","—","—"],irreg:[1]},
+      {verb:"poner",   en:"to put",    emoji:"📦", conj:["poniendo","puesto","—","—","—","—"],irreg:[1]},
+    ]
+  },
+  {
+    key:"reflexivos", label:"Verbos reflexivos", emoji:"🪞", pro:true,
+    tense:"Presente de Indicativo (reflexivo)",
+    items:[
+      {verb:"levantarse",en:"to get up",     emoji:"🌅", conj:["me levanto","te levantas","se levanta","nos levantamos","os levantáis","se levantan"],irreg:[]},
+      {verb:"llamarse",  en:"to be called",  emoji:"📛", conj:["me llamo","te llamas","se llama","nos llamamos","os llamáis","se llaman"],irreg:[]},
+      {verb:"sentirse",  en:"to feel",       emoji:"💭", conj:["me siento","te sientes","se siente","nos sentimos","os sentís","se sienten"],irreg:[0,1,2,5]},
+      {verb:"ponerse",   en:"to put on / become",emoji:"👕", conj:["me pongo","te pones","se pone","nos ponemos","os ponéis","se ponen"],irreg:[0]},
+      {verb:"irse",      en:"to leave / go away",emoji:"👋", conj:["me voy","te vas","se va","nos vamos","os vais","se van"],irreg:[0,1,2,3,4,5]},
+      {verb:"quedarse",  en:"to stay",       emoji:"🏠", conj:["me quedo","te quedas","se queda","nos quedamos","os quedáis","se quedan"],irreg:[]},
+      {verb:"despertarse",en:"to wake up",   emoji:"⏰", conj:["me despierto","te despiertas","se despierta","nos despertamos","os despertáis","se despiertan"],irreg:[0,1,2,5]},
+      {verb:"bañarse",   en:"to bathe",      emoji:"🛁", conj:["me baño","te bañas","se baña","nos bañamos","os bañáis","se bañan"],irreg:[]},
+      {verb:"acostarse", en:"to go to bed",  emoji:"😴", conj:["me acuesto","te acuestas","se acuesta","nos acostamos","os acostáis","se acuestan"],irreg:[0,1,2,5]},
+      {verb:"olvidarse", en:"to forget",     emoji:"🤔", conj:["me olvido","te olvidas","se olvida","nos olvidamos","os olvidáis","se olvidan"],irreg:[]},
+    ]
+  },
+  {
+    key:"gustarVerbs", label:"Verbos tipo 'gustar'", emoji:"❤️", pro:true,
+    tense:"Presente de Indicativo",
+    items:[
+      {verb:"gustar",   en:"to like",        emoji:"👍", conj:["me gusta(n)","te gusta(n)","le gusta(n)","nos gusta(n)","os gusta(n)","les gusta(n)"],irreg:[0,1,2,3,4,5]},
+      {verb:"encantar", en:"to love (thing)", emoji:"😍", conj:["me encanta(n)","te encanta(n)","le encanta(n)","nos encanta(n)","os encanta(n)","les encanta(n)"],irreg:[0,1,2,3,4,5]},
+      {verb:"molestar", en:"to bother",       emoji:"😤", conj:["me molesta(n)","te molesta(n)","le molesta(n)","nos molesta(n)","os molesta(n)","les molesta(n)"],irreg:[0,1,2,3,4,5]},
+      {verb:"importar", en:"to matter",       emoji:"⚠️", conj:["me importa(n)","te importa(n)","le importa(n)","nos importa(n)","os importa(n)","les importa(n)"],irreg:[0,1,2,3,4,5]},
+      {verb:"parecer",  en:"to seem",         emoji:"🤷", conj:["me parece(n)","te parece(n)","le parece(n)","nos parece(n)","os parece(n)","les parece(n)"],irreg:[0,1,2,3,4,5]},
+      {verb:"doler",    en:"to hurt",         emoji:"🤕", conj:["me duele(n)","te duele(n)","le duele(n)","nos duele(n)","os duele(n)","les duele(n)"],irreg:[0,1,2,3,4,5]},
+      {verb:"faltar",   en:"to be missing",   emoji:"🔍", conj:["me falta(n)","te falta(n)","le falta(n)","nos falta(n)","os falta(n)","les falta(n)"],irreg:[0,1,2,3,4,5]},
+      {verb:"quedar",   en:"to have left",    emoji:"🧮", conj:["me queda(n)","te queda(n)","le queda(n)","nos queda(n)","os queda(n)","les queda(n)"],irreg:[0,1,2,3,4,5]},
+    ]
+  },
+];
+
+// ── PRONOUN LABELS FOR GERUNDIO/PARTICIPIO ──
+const GERUNDIO_PRONOUNS = ["Gerundio","Participio","—","—","—","—"];
+
+// ── STATE ──
+let isPro = localStorage.getItem("bebob_pro") === "true";
+let currentCat = null;
+let currentIdx = 0;
+let favs = JSON.parse(localStorage.getItem(NS+"favs") || "[]");
+let showingFavs = false;
+
+// ── STREAK ──
+function updateStreak(){
+  const today = new Date().toDateString();
+  const last  = localStorage.getItem(NS+"lastVisit");
+  let streak  = parseInt(localStorage.getItem(NS+"streak") || "0");
+  if (last !== today){
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    streak = (last === yesterday) ? streak + 1 : 1;
+    localStorage.setItem(NS+"streak", streak);
+    localStorage.setItem(NS+"lastVisit", today);
+  }
+  if (streak > 0){
+    const chip = document.getElementById("streakChip");
+    const cnt  = document.getElementById("streakCount");
+    if (chip){ chip.style.display = "flex"; }
+    if (cnt)  { cnt.textContent = streak; }
+  }
+}
+
+// ── TOAST ──
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2000);
+}
+
+// ── MENU ──
+function openMenu(){ document.getElementById("menuOverlay").classList.add("open"); }
+function closeMenu(){ document.getElementById("menuOverlay").classList.remove("open"); }
+
+// ── SEARCH MODAL ──
+function openSearch(){
+  document.getElementById("searchModal").classList.add("open");
+  setTimeout(()=>document.getElementById("verb-input").focus(), 80);
+}
+function closeSearch(){
+  document.getElementById("searchModal").classList.remove("open");
+  document.getElementById("search-results").innerHTML = "";
+  document.getElementById("verb-input").value = "";
+}
+
+// ── SUPABASE ──
+const SUPABASE_URL = "https://fqintwwhxpgdvefjyxnk.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxaW50d3doeHBnZHZlZmp5eG5rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxNzk1NDQsImV4cCI6MjA4ODc1NTU0NH0.FxMTbEUdvQ8BzGrZ1lY_aTgB1EUTbxMuYtgapiu5WQI";
+const supabaseClient = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+async function syncProfile(user){
+  if (!user) return;
+  const email = user.email;
+  try {
+    let { data: existing } = await supabaseClient
+      .from("profiles")
+      .select("id, user_id, email, pro_conjugations, pro_unlocked, pro_english")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (!existing && email) {
+      const { data: byEmail } = await supabaseClient
+        .from("profiles")
+        .select("id, user_id, email, pro_conjugations, pro_unlocked, pro_english")
+        .eq("email", email)
+        .maybeSingle();
+      if (byEmail) {
+        await supabaseClient.from("profiles").update({ user_id: user.id }).eq("id", byEmail.id);
+        existing = { ...byEmail, user_id: user.id };
+      }
+    }
+
+    if (!existing) {
+      await supabaseClient.from("profiles").insert({
+        user_id: user.id, email,
+        pro_conjugations: isPro, pro_unlocked: isPro, pro_english: isPro
+      });
+      return;
+    }
+
+    // Restore from any pro column — bundle means all or none
+    if (!isPro && (existing.pro_conjugations || existing.pro_unlocked || existing.pro_english)) {
+      isPro = true;
+      localStorage.setItem("bebob_pro", "true");
+      localStorage.setItem("bevocab_proUnlocked", "true");
+      refreshDropdown();
+      render();
+      showToast("✅ ¡Acceso PRO restaurado!");
+    }
+
+    // Write all 3 columns when pro
+    if (isPro && !existing.pro_conjugations) {
+      await supabaseClient.from("profiles")
+        .update({ pro_conjugations: true, pro_unlocked: true, pro_english: true })
+        .eq("user_id", user.id);
+    }
+  } catch (err) {
+    console.error("Supabase sync error:", err);
+  }
+}
+
+// ── STRIPE / PAID ──
+function handlePaidParam(){
+  const p = new URLSearchParams(location.search);
+  if (p.get("paid") === "1"){
+    isPro = true;
+    localStorage.setItem("bebob_pro", "true");
+    localStorage.setItem("bevocab_proUnlocked", "true");
+    refreshDropdown();
+    render();
+    showToast("🎉 PRO activado! BeVocab + BeConjugations + BeEnglish desbloqueados.");
+    history.replaceState({},"",location.pathname);
+  }
+}
+
+// ── DROPDOWN ──
+function refreshDropdown(){
+  const sel = document.getElementById("categorySelect");
+  if (!sel) return;
+  sel.innerHTML = "";
+  categories.forEach(cat => {
+    const opt = document.createElement("option");
+    opt.value = cat.key;
+    const lock = cat.pro && !isPro ? " 🔒" : "";
+    opt.textContent = cat.emoji + " " + cat.label + lock;
+    sel.appendChild(opt);
+  });
+  if (currentCat) sel.value = currentCat.key;
+  sel.onchange = () => {
+    const cat = categories.find(c => c.key === sel.value);
+    if (!cat) return;
+    currentCat = cat;
+    currentIdx = 0;
+    render();
+  };
+}
+
+// ── COLOR SYSTEM HELPERS ──
+function getVerbBase(verb) {
+  // Strip reflexive suffix, then -ar/-er/-ir
+  return verb.replace(/se$/, "").replace(/[aei]r$/, "");
+}
+
+function colorizeInfinitive(verb) {
+  // Split infinitive: root (black) + ending (red)
+  const m = verb.match(/^(.+?)(arse|erse|irse|ar|er|ir)$/);
+  if (m) return `<span class="root-part">${m[1]}</span><span class="end-part">${m[2]}</span>`;
+  return `<span class="root-part">${verb}</span>`;
+}
+
+function colorizeForm(verb, form, isIrreg) {
+  if (form === "—") return `<span style="opacity:.35;font-weight:700">—</span>`;
+  if (isIrreg) return `<span class="irreg-full">${form}</span>`;
+
+  const base = getVerbBase(verb);
+
+  // Handle reflexive pronoun prefix (me/te/se/nos/os)
+  const reflexRE = /^(me |te |se |nos |os )/;
+  const pm = form.match(reflexRE);
+  const prefix = pm ? pm[1] : "";
+  const rest   = pm ? form.slice(prefix.length) : form;
+
+  if (rest.startsWith(base)) {
+    const ending = rest.slice(base.length);
+    return `${prefix}<span class="root-part">${base}</span><span class="end-part">${ending}</span>`;
+  }
+  // Root changed (irregular stem) — show whole form in red
+  return `<span class="irreg-full">${form}</span>`;
+}
+
+function patternBar(verb, forms, irregs, pronouns, showRows) {
+  const base = getVerbBase(verb);
+  // Find the best example: prefer a regular nosotros or first regular form
+  let exampleIdx = 3; // nosotros
+  if (exampleIdx >= showRows || irregs.includes(exampleIdx)) {
+    exampleIdx = Array.from({length: showRows}, (_, i) => i).find(i => !irregs.includes(i)) ?? 0;
+  }
+  const form = forms[exampleIdx];
+  if (!form || form === "—") return "";
+  const reflexRE = /^(me |te |se |nos |os )/;
+  const pm = form.match(reflexRE);
+  const prefix = pm ? pm[1] : "";
+  const rest   = pm ? form.slice(prefix.length) : form;
+  if (!rest.startsWith(base)) return ""; // all irregular, skip pattern bar
+  const ending = rest.slice(base.length);
+  return `
+    <div class="pattern-bar">
+      <span class="pattern-label">Raíz</span>
+      <span class="pattern-word"><span class="root-part">${base}</span></span>
+      <span class="pattern-divider">→</span>
+      <span class="pattern-word">${prefix}<span class="root-part">${base}</span><span class="end-part">${ending}</span></span>
+    </div>`;
+}
+
+// ── RENDER ──
+function render(){
+  const content = document.getElementById("content");
+  if (showingFavs){ renderFavs(); return; }
+  if (searchActive){ renderInlineSearch(); return; }
+  const cat = currentCat;
+  if (!cat) return;
+
+  if (cat.pro && !isPro){
+    content.innerHTML = `
+      <div class="lock-box">
+        <h2>🔒 Categoría PRO</h2>
+        <p>Desbloquea <b>BeVocab + BeConjugations + BeEnglish</b> por <b>$9.99/año</b>.</p>
+        <button class="unlock-btn" id="unlockBtn" type="button">Desbloquear todo – $9.99/año</button>
+        <p style="font-size:12px;color:var(--soft);margin-top:10px">Un pago. Las tres apps. Se activa automáticamente.</p>
+      </div>`;
+    document.getElementById("unlockBtn")?.addEventListener("click", unlock);
+    return;
+  }
+
+  if (currentIdx >= cat.items.length) currentIdx = 0;
+  const item = cat.items[currentIdx];
+  const key = cat.key+"|"+item.verb;
+  const saved = favs.includes(key);
+  const isGerundio = cat.key === "gerundioParti";
+  const pronouns = isGerundio ? GERUNDIO_PRONOUNS : PRONOUNS;
+  const showRows = isGerundio ? 2 : 6;
+
+  const rows = Array.from({length: showRows}, (_, i) => {
+    const isIrreg = item.irreg.includes(i);
+    return `<tr>
+      <td>${pronouns[i]}</td>
+      <td>${colorizeForm(item.verb, item.conj[i], isIrreg)}</td>
+    </tr>`;
+  }).join("");
+
+  const pattern = patternBar(item.verb, item.conj, item.irreg, pronouns, showRows);
+
+  content.innerHTML = `
+    <div class="card">
+      <div class="conj-top">
+        <span class="conj-emoji">${item.emoji}</span>
+        <div class="conj-info">
+          <div class="word">${colorizeInfinitive(item.verb)}</div>
+          <div class="conj-en">${item.en}</div>
+        </div>
+        <button class="speak-btn" id="speakBtn" type="button">🔊 Escuchar</button>
+      </div>
+      <div class="tense-chip">${cat.tense}</div>
+      <table class="conj-table">${rows}</table>
+      ${pattern}
+      <div class="controls">
+        <button class="btn btn-secondary" id="prevBtn" type="button">← Anterior</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">Siguiente →</button>
+        <button class="btn ${saved ? "btn-saved" : "btn-secondary"}" id="saveBtn" type="button">${saved ? "Guardado ⭐" : "Guardar ⭐"}</button>
+      </div>
+      <div class="small">${currentIdx+1} / ${cat.items.length}</div>
+    </div>`;
+
+  document.getElementById("speakBtn")?.addEventListener("click", speakVerb);
+  document.getElementById("prevBtn")?.addEventListener("click", prev);
+  document.getElementById("nextBtn")?.addEventListener("click", next);
+  document.getElementById("saveBtn")?.addEventListener("click", () => toggleFav(key));
+}
+
+// ── NAV ──
+function next(){
+  if (!currentCat) return;
+  if (currentIdx < currentCat.items.length - 1){
+    currentIdx++;
+    render();
+  } else {
+    updateStreak();
+    showToast("🎉 ¡Categoría completada!");
+    currentIdx = 0;
+    render();
+  }
+}
+function prev(){
+  if (currentIdx > 0){ currentIdx--; render(); }
+}
+
+// ── FAVORITES ──
+function toggleFav(key){
+  if (favs.includes(key)){
+    favs = favs.filter(k => k !== key);
+    showToast("Eliminado de favoritos");
+  } else {
+    favs.push(key);
+    showToast("⭐ Guardado en favoritos");
+  }
+  localStorage.setItem(NS+"favs", JSON.stringify(favs));
+  render();
+}
+
+function renderFavs(){
+  const content = document.getElementById("content");
+  if (!favs.length){
+    content.innerHTML = `
+      <div class="lock-box">
+        <h2>⭐ Mis favoritos</h2>
+        <p>Aún no tienes verbos guardados.</p>
+        <p style="font-size:12px;color:var(--soft)">Abre cualquier categoría y toca <b>Guardar ⭐</b>.</p>
+        <button class="unlock-btn" style="margin-top:14px" onclick="showingFavs=false;render();refreshDropdown()">Ir a aprender →</button>
+      </div>`;
+    return;
+  }
+  const items = favs.map(key => {
+    const [catKey, verbName] = key.split("|");
+    const cat  = categories.find(c => c.key === catKey);
+    const item = cat && cat.items.find(i => i.verb === verbName);
+    return item ? { item, cat, key } : null;
+  }).filter(Boolean);
+
+  content.innerHTML = `
+    <div class="card" style="align-items:flex-start;gap:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:16px">
+        <div class="tense-chip" style="margin:0">⭐ Mis favoritos</div>
+        <button class="btn btn-secondary" style="padding:6px 14px;font-size:12px" onclick="showingFavs=false;render();refreshDropdown()">← Volver</button>
+      </div>
+      ${items.map(({item, cat, key}) => `
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);width:100%">
+          <span style="font-size:24px">${item.emoji}</span>
+          <div style="flex:1">
+            <div style="font-size:17px;font-weight:900">${colorizeInfinitive(item.verb)}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--soft)">${item.en} · ${cat.tense.split(" de ")[0].split("(")[0].trim()}</div>
+          </div>
+          <button style="background:none;border:none;font-size:18px;cursor:pointer" onclick="removeFav('${key}')">🗑️</button>
+        </div>`).join("")}
+    </div>`;
+}
+
+function removeFav(key){
+  favs = favs.filter(k => k !== key);
+  localStorage.setItem(NS+"favs", JSON.stringify(favs));
+  renderFavs();
+}
+
+// ── AUDIO ──
+let _voices = [];
+window.speechSynthesis && speechSynthesis.addEventListener("voiceschanged", ()=>{
+  _voices = speechSynthesis.getVoices();
+});
+setTimeout(()=>{ _voices = (window.speechSynthesis||{getVoices:()=>[]}).getVoices(); }, 500);
+
+function getBestSpanishVoice(){
+  const priority = ["es-CO","es-419","es-MX","es-US","es-ES","es"];
+  for (const code of priority){
+    const v = _voices.find(v=>v.lang===code);
+    if (v) return v;
+  }
+  return _voices.find(v=>v.lang.startsWith("es")) || null;
+}
+
+function speakVerb(){
+  if (!window.speechSynthesis || !currentCat) return;
+  const verb = currentCat.items[currentIdx].verb.replace("/","").split(" ")[0];
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(verb);
+  const voice = getBestSpanishVoice();
+  if (voice) utter.voice = voice;
+  utter.lang = "es-CO";
+  utter.rate = 0.82;
+  window.speechSynthesis.speak(utter);
+}
+
+// ══════════════════════════════════════════════════
+// ── CONJUGATION ENGINE ──
+// ══════════════════════════════════════════════════
+const PRONOUNS_S = ["yo","tú","él/ella","nosotros","vosotros","ellos/ellas"];
+const HABER_PRES = ["he","has","ha","hemos","habéis","han"];
+const HABER_IMP  = ["había","habías","había","habíamos","habíais","habían"];
+const FUT_END    = ["é","ás","á","emos","éis","án"];
+const COND_END   = ["ía","ías","ía","íamos","íais","ían"];
+
+const VREG = {
+  ar:{ pres:["o","as","a","amos","áis","an"],
+       pret:["é","aste","ó","amos","asteis","aron"],
+       imp:["aba","abas","aba","ábamos","abais","aban"],
+       subj:["e","es","e","emos","éis","en"],
+       subji:["ara","aras","ara","áramos","arais","aran"],
+       imper:["—","a","e","emos","ad","en"],
+       ger:"ando", part:"ado" },
+  er:{ pres:["o","es","e","emos","éis","en"],
+       pret:["í","iste","ió","imos","isteis","ieron"],
+       imp:["ía","ías","ía","íamos","íais","ían"],
+       subj:["a","as","a","amos","áis","an"],
+       subji:["iera","ieras","iera","iéramos","ierais","ieran"],
+       imper:["—","e","a","amos","ed","an"],
+       ger:"iendo", part:"ido" },
+  ir:{ pres:["o","es","e","imos","ís","en"],
+       pret:["í","iste","ió","imos","isteis","ieron"],
+       imp:["ía","ías","ía","íamos","íais","ían"],
+       subj:["a","as","a","amos","áis","an"],
+       subji:["iera","ieras","iera","iéramos","ierais","ieran"],
+       imper:["—","e","a","amos","id","an"],
+       ger:"iendo", part:"ido" }
+};
+
+// Irregular verb database — only stores what differs from regular rules
+const VDB = {
+  // ── FULLY IRREGULAR ──
+  ser:   { en:"to be (identity)",     pres:["soy","eres","es","somos","sois","son"], pret:["fui","fuiste","fue","fuimos","fuisteis","fueron"], imp:["era","eras","era","éramos","erais","eran"], subj:["sea","seas","sea","seamos","seáis","sean"], subji:["fuera","fueras","fuera","fuéramos","fuerais","fueran"], imper:["—","sé","sea","seamos","sed","sean"], ger:"siendo", part:"sido" },
+  estar: { en:"to be (state/temp)",   pres:["estoy","estás","está","estamos","estáis","están"], pret:["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"], subj:["esté","estés","esté","estemos","estéis","estén"], subji:["estuviera","estuvieras","estuviera","estuviéramos","estuvierais","estuvieran"], imper:["—","está","esté","estemos","estad","estén"] },
+  ir:    { en:"to go",                pres:["voy","vas","va","vamos","vais","van"], pret:["fui","fuiste","fue","fuimos","fuisteis","fueron"], imp:["iba","ibas","iba","íbamos","ibais","iban"], subj:["vaya","vayas","vaya","vayamos","vayáis","vayan"], subji:["fuera","fueras","fuera","fuéramos","fuerais","fueran"], imper:["—","ve","vaya","vayamos","id","vayan"], ger:"yendo" },
+  haber: { en:"to have (auxiliary)",  pres:["he","has","ha","hemos","habéis","han"], pret:["hube","hubiste","hubo","hubimos","hubisteis","hubieron"], subj:["haya","hayas","haya","hayamos","hayáis","hayan"], subji:["hubiera","hubieras","hubiera","hubiéramos","hubierais","hubieran"], fut_stem:"habr" },
+  dar:   { en:"to give",              pres:["doy","das","da","damos","dais","dan"], pret:["di","diste","dio","dimos","disteis","dieron"], subj:["dé","des","dé","demos","deis","den"], subji:["diera","dieras","diera","diéramos","dierais","dieran"], imper:["—","da","dé","demos","dad","den"] },
+  ver:   { en:"to see",               pres:["veo","ves","ve","vemos","veis","ven"], pret:["vi","viste","vio","vimos","visteis","vieron"], imp:["veía","veías","veía","veíamos","veíais","veían"], subj:["vea","veas","vea","veamos","veáis","vean"], part:"visto" },
+  // ── GO VERBS / IRREGULAR YO + FUT STEM ──
+  tener:  { en:"to have",             pres:["tengo","tienes","tiene","tenemos","tenéis","tienen"], pret:["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"], subj:["tenga","tengas","tenga","tengamos","tengáis","tengan"], subji:["tuviera","tuvieras","tuviera","tuviéramos","tuvierais","tuvieran"], imper:["—","ten","tenga","tengamos","tened","tengan"], fut_stem:"tendr" },
+  venir:  { en:"to come",             pres:["vengo","vienes","viene","venimos","venís","vienen"], pret:["vine","viniste","vino","vinimos","vinisteis","vinieron"], subj:["venga","vengas","venga","vengamos","vengáis","vengan"], subji:["viniera","vinieras","viniera","viniéramos","vinierais","vinieran"], imper:["—","ven","venga","vengamos","venid","vengan"], fut_stem:"vendr", ger:"viniendo" },
+  poner:  { en:"to put / place",      pres:["pongo","pones","pone","ponemos","ponéis","ponen"], pret:["puse","pusiste","puso","pusimos","pusisteis","pusieron"], subj:["ponga","pongas","ponga","pongamos","pongáis","pongan"], subji:["pusiera","pusieras","pusiera","pusiéramos","pusierais","pusieran"], imper:["—","pon","ponga","pongamos","poned","pongan"], fut_stem:"pondr", part:"puesto" },
+  salir:  { en:"to leave / go out",   pres:["salgo","sales","sale","salimos","salís","salen"], subj:["salga","salgas","salga","salgamos","salgáis","salgan"], imper:["—","sal","salga","salgamos","salid","salgan"], fut_stem:"saldr" },
+  hacer:  { en:"to do / make",        pres:["hago","haces","hace","hacemos","hacéis","hacen"], pret:["hice","hiciste","hizo","hicimos","hicisteis","hicieron"], subj:["haga","hagas","haga","hagamos","hagáis","hagan"], subji:["hiciera","hicieras","hiciera","hiciéramos","hicierais","hicieran"], imper:["—","haz","haga","hagamos","haced","hagan"], fut_stem:"har", part:"hecho" },
+  decir:  { en:"to say / tell",       pres:["digo","dices","dice","decimos","decís","dicen"], pret:["dije","dijiste","dijo","dijimos","dijisteis","dijeron"], subj:["diga","digas","diga","digamos","digáis","digan"], subji:["dijera","dijeras","dijera","dijéramos","dijerais","dijeran"], imper:["—","di","diga","digamos","decid","digan"], fut_stem:"dir", ger:"diciendo", part:"dicho" },
+  traer:  { en:"to bring",            pres:["traigo","traes","trae","traemos","traéis","traen"], pret:["traje","trajiste","trajo","trajimos","trajisteis","trajeron"], subj:["traiga","traigas","traiga","traigamos","traigáis","traigan"], subji:["trajera","trajeras","trajera","trajéramos","trajerais","trajeran"], ger:"trayendo" },
+  caer:   { en:"to fall",             pres:["caigo","caes","cae","caemos","caéis","caen"], pret:["caí","caíste","cayó","caímos","caísteis","cayeron"], subj:["caiga","caigas","caiga","caigamos","caigáis","caigan"], ger:"cayendo" },
+  oír:    { en:"to hear",             pres:["oigo","oyes","oye","oímos","oís","oyen"], pret:["oí","oíste","oyó","oímos","oísteis","oyeron"], subj:["oiga","oigas","oiga","oigamos","oigáis","oigan"], ger:"oyendo" },
+  saber:  { en:"to know (facts)",     pres:["sé","sabes","sabe","sabemos","sabéis","saben"], pret:["supe","supiste","supo","supimos","supisteis","supieron"], subj:["sepa","sepas","sepa","sepamos","sepáis","sepan"], subji:["supiera","supieras","supiera","supiéramos","supierais","supieran"], fut_stem:"sabr" },
+  conocer:{ en:"to know (people)",    pres:["conozco","conoces","conoce","conocemos","conocéis","conocen"], subj:["conozca","conozcas","conozca","conozcamos","conozcáis","conozcan"] },
+  valer:  { en:"to be worth",         pres:["valgo","vales","vale","valemos","valéis","valen"], subj:["valga","valgas","valga","valgamos","valgáis","valgan"], fut_stem:"valdr" },
+  caber:  { en:"to fit",              pres:["quepo","cabes","cabe","cabemos","cabéis","caben"], pret:["cupe","cupiste","cupo","cupimos","cupisteis","cupieron"], subj:["quepa","quepas","quepa","quepamos","quepáis","quepan"], subji:["cupiera","cupieras","cupiera","cupiéramos","cupierais","cupieran"], fut_stem:"cabr" },
+  // ── STEM-CHANGING e→ie ──
+  querer: { en:"to want / to love",   pres:["quiero","quieres","quiere","queremos","queréis","quieren"], pret:["quise","quisiste","quiso","quisimos","quisisteis","quisieron"], subj:["quiera","quieras","quiera","queramos","queráis","quieran"], subji:["quisiera","quisieras","quisiera","quisiéramos","quisierais","quisieran"], fut_stem:"querr" },
+  poder:  { en:"to be able to / can", pres:["puedo","puedes","puede","podemos","podéis","pueden"], pret:["pude","pudiste","pudo","pudimos","pudisteis","pudieron"], subj:["pueda","puedas","pueda","podamos","podáis","puedan"], subji:["pudiera","pudieras","pudiera","pudiéramos","pudierais","pudieran"], fut_stem:"podr", ger:"pudiendo" },
+  entender:{ en:"to understand",      pres:["entiendo","entiendes","entiende","entendemos","entendéis","entienden"], subj:["entienda","entiendas","entienda","entendamos","entendáis","entiendan"] },
+  perder: { en:"to lose",             pres:["pierdo","pierdes","pierde","perdemos","perdéis","pierden"], subj:["pierda","pierdas","pierda","perdamos","perdáis","pierdan"] },
+  pensar: { en:"to think",            pres:["pienso","piensas","piensa","pensamos","pensáis","piensan"], subj:["piense","pienses","piense","pensemos","penséis","piensen"] },
+  empezar:{ en:"to start / begin",    pres:["empiezo","empiezas","empieza","empezamos","empezáis","empiezan"], pret:["empecé","empezaste","empezó","empezamos","empezasteis","empezaron"], subj:["empiece","empieces","empiece","empecemos","empecéis","empiecen"] },
+  comenzar:{en:"to begin",            pres:["comienzo","comienzas","comienza","comenzamos","comenzáis","comienzan"], pret:["comencé","comenzaste","comenzó","comenzamos","comenzasteis","comenzaron"], subj:["comience","comiences","comience","comencemos","comencéis","comiencen"] },
+  cerrar: { en:"to close",            pres:["cierro","cierras","cierra","cerramos","cerráis","cierran"], subj:["cierre","cierres","cierre","cerremos","cerréis","cierren"] },
+  despertar:{en:"to wake up",         pres:["despierto","despiertas","despierta","despertamos","despertáis","despiertan"], subj:["despierte","despiertes","despierte","despertemos","despertéis","despierten"] },
+  calentar:{ en:"to heat / warm up",  pres:["caliento","calientas","calienta","calentamos","calentáis","calientan"], subj:["caliente","calientes","caliente","calentemos","calentéis","calienten"] },
+  sentar: { en:"to seat (sentarse: sit down)", pres:["siento","sientas","sienta","sentamos","sentáis","sientan"], subj:["siente","sientes","siente","sentemos","sentéis","sienten"] },
+  mentir: { en:"to lie",              pres:["miento","mientes","miente","mentimos","mentís","mienten"], pret:["mentí","mentiste","mintió","mentimos","mentisteis","mintieron"], subj:["mienta","mientas","mienta","mintamos","mintáis","mientan"], ger:"mintiendo" },
+  sentir: { en:"to feel",             pres:["siento","sientes","siente","sentimos","sentís","sienten"], pret:["sentí","sentiste","sintió","sentimos","sentisteis","sintieron"], subj:["sienta","sientas","sienta","sintamos","sintáis","sientan"], subji:["sintiera","sintieras","sintiera","sintiéramos","sintierais","sintieran"], ger:"sintiendo" },
+  preferir:{ en:"to prefer",          pres:["prefiero","prefieres","prefiere","preferimos","preferís","prefieren"], pret:["preferí","preferiste","prefirió","preferimos","preferisteis","prefirieron"], subj:["prefiera","prefieras","prefiera","prefiramos","prefiráis","prefieran"], ger:"prefiriendo" },
+  divertir:{ en:"to amuse (divertirse)", pres:["divierto","diviertes","divierte","divertimos","divertís","divierten"], pret:["divertí","divertiste","divirtió","divertimos","divertisteis","divirtieron"], subj:["divierta","diviertas","divierta","divirtamos","divirtáis","diviertan"], ger:"divirtiendo" },
+  herir:   { en:"to hurt / wound",    pres:["hiero","hieres","hiere","herimos","herís","hieren"], pret:["herí","heriste","hirió","herimos","heristeis","hirieron"], subj:["hiera","hieras","hiera","hiramos","hiráis","hieran"], ger:"hiriendo" },
+  // ── STEM-CHANGING o→ue ──
+  dormir: { en:"to sleep",            pres:["duermo","duermes","duerme","dormimos","dormís","duermen"], pret:["dormí","dormiste","durmió","dormimos","dormisteis","durmieron"], subj:["duerma","duermas","duerma","durmamos","durmáis","duerman"], subji:["durmiera","durmieras","durmiera","durmiéramos","durmierais","durmieran"], ger:"durmiendo" },
+  morir:   { en:"to die",             pres:["muero","mueres","muere","morimos","morís","mueren"], pret:["morí","moriste","murió","morimos","moristeis","murieron"], subj:["muera","mueras","muera","muramos","muráis","mueran"], ger:"muriendo", part:"muerto" },
+  volver:  { en:"to return / come back", pres:["vuelvo","vuelves","vuelve","volvemos","volvéis","vuelven"], subj:["vuelva","vuelvas","vuelva","volvamos","volváis","vuelvan"], part:"vuelto" },
+  encontrar:{en:"to find / meet",     pres:["encuentro","encuentras","encuentra","encontramos","encontráis","encuentran"], subj:["encuentre","encuentres","encuentre","encontremos","encontréis","encuentren"] },
+  recordar:{ en:"to remember",        pres:["recuerdo","recuerdas","recuerda","recordamos","recordáis","recuerdan"], subj:["recuerde","recuerdes","recuerde","recordemos","recordéis","recuerden"] },
+  contar:  { en:"to count / tell",    pres:["cuento","cuentas","cuenta","contamos","contáis","cuentan"], subj:["cuente","cuentes","cuente","contemos","contéis","cuenten"] },
+  mostrar: { en:"to show",            pres:["muestro","muestras","muestra","mostramos","mostráis","muestran"], subj:["muestre","muestres","muestre","mostremos","mostréis","muestren"] },
+  mover:   { en:"to move",            pres:["muevo","mueves","mueve","movemos","movéis","mueven"], subj:["mueva","muevas","mueva","movamos","mováis","muevan"] },
+  resolver:{ en:"to solve",           pres:["resuelvo","resuelves","resuelve","resolvemos","resolvéis","resuelven"], subj:["resuelva","resuelvas","resuelva","resolvamos","resolváis","resuelvan"], part:"resuelto" },
+  devolver:{ en:"to return (sth)",    pres:["devuelvo","devuelves","devuelve","devolvemos","devolvéis","devuelven"], subj:["devuelva","devuelvas","devuelva","devolvamos","devolváis","devuelvan"], part:"devuelto" },
+  probar:  { en:"to try / taste",     pres:["pruebo","pruebas","prueba","probamos","probáis","prueban"], subj:["pruebe","pruebes","pruebe","probemos","probéis","prueben"] },
+  jugar:   { en:"to play",            pres:["juego","juegas","juega","jugamos","jugáis","juegan"], pret:["jugué","jugaste","jugó","jugamos","jugasteis","jugaron"], subj:["juegue","juegues","juegue","juguemos","juguéis","jueguen"] },
+  soler:   { en:"to usually (+ inf)", pres:["suelo","sueles","suele","solemos","soléis","suelen"], subj:["suela","suelas","suela","solamos","soláis","suelan"] },
+  acercar: { en:"to approach",        pret:["acerqué","acercaste","acercó","acercamos","acasteis","acercaron"] },
+  acostar: { en:"to put to bed (acostarse: go to bed)", pres:["acuesto","acuestas","acuesta","acostamos","acostáis","acuestan"], subj:["acueste","acuestes","acueste","acostemos","acostéis","acuesten"] },
+  // ── STEM-CHANGING e→i ──
+  pedir:   { en:"to ask for",         pres:["pido","pides","pide","pedimos","pedís","piden"], pret:["pedí","pediste","pidió","pedimos","pedisteis","pidieron"], subj:["pida","pidas","pida","pidamos","pidáis","pidan"], subji:["pidiera","pidieras","pidiera","pidiéramos","pidierais","pidieran"], ger:"pidiendo" },
+  servir:  { en:"to serve",           pres:["sirvo","sirves","sirve","servimos","servís","sirven"], pret:["serví","serviste","sirvió","servimos","servisteis","sirvieron"], subj:["sirva","sirvas","sirva","sirvamos","sirváis","sirvan"], ger:"sirviendo" },
+  seguir:  { en:"to follow / continue", pres:["sigo","sigues","sigue","seguimos","seguís","siguen"], pret:["seguí","seguiste","siguió","seguimos","seguisteis","siguieron"], subj:["siga","sigas","siga","sigamos","sigáis","sigan"], ger:"siguiendo" },
+  conseguir:{en:"to get / achieve",   pres:["consigo","consigues","consigue","conseguimos","conseguís","consiguen"], pret:["conseguí","conseguiste","consiguió","conseguimos","conseguisteis","consiguieron"], subj:["consiga","consigas","consiga","consigamos","consigáis","consigan"], ger:"consiguiendo" },
+  elegir:  { en:"to choose",          pres:["elijo","eliges","elige","elegimos","elegís","eligen"], pret:["elegí","elegiste","eligió","elegimos","elegisteis","eligieron"], subj:["elija","elijas","elija","elijamos","elijáis","elijan"], ger:"eligiendo" },
+  medir:   { en:"to measure",         pres:["mido","mides","mide","medimos","medís","miden"], pret:["medí","mediste","midió","medimos","medisteis","midieron"], subj:["mida","midas","mida","midamos","midáis","midan"], ger:"midiendo" },
+  repetir: { en:"to repeat",          pres:["repito","repites","repite","repetimos","repetís","repiten"], pret:["repetí","repetiste","repitió","repetimos","repetisteis","repitieron"], subj:["repita","repitas","repita","repitamos","repitáis","repitan"], ger:"repitiendo" },
+  vestir:  { en:"to dress",           pres:["visto","vistes","viste","vestimos","vestís","visten"], pret:["vestí","vestiste","vistió","vestimos","vestisteis","vistieron"], subj:["vista","vistas","vista","vistamos","vistáis","vistan"], ger:"vistiendo" },
+  reír:    { en:"to laugh",           pres:["río","ríes","ríe","reímos","reís","ríen"], pret:["reí","reíste","rió","reímos","reísteis","rieron"], subj:["ría","rías","ría","riamos","riáis","rían"], ger:"riendo" },
+  sonreír: { en:"to smile",           pres:["sonrío","sonríes","sonríe","sonreímos","sonreís","sonríen"], pret:["sonreí","sonreíste","sonrió","sonreímos","sonreísteis","sonrieron"], subj:["sonría","sonrías","sonría","sonriamos","sonriáis","sonrían"], ger:"sonriendo" },
+  // ── IRREGULAR PRETERITE / SPELLING ──
+  andar:   { en:"to walk",            pret:["anduve","anduviste","anduvo","anduvimos","anduvisteis","anduvieron"], subji:["anduviera","anduvieras","anduviera","anduviéramos","anduvierais","anduvieran"] },
+  conducir:{ en:"to drive",           pres:["conduzco","conduces","conduce","conducimos","conducís","conducen"], pret:["conduje","condujiste","condujo","condujimos","condujisteis","condujeron"], subj:["conduzca","conduzcas","conduzca","conduzcamos","conduzcáis","conduzcan"], subji:["condujera","condujeras","condujera","condujéramos","condujerais","condujeran"] },
+  producir:{ en:"to produce",         pres:["produzco","produces","produce","producimos","producís","producen"], pret:["produje","produjiste","produjo","produjimos","produjisteis","produjeron"], subj:["produzca","produzcas","produzca","produzcamos","produzcáis","produzcan"] },
+  traducir:{ en:"to translate",       pres:["traduzco","traduces","traduce","traducimos","traducís","traducen"], pret:["traduje","tradujiste","tradujo","tradujimos","tradujisteis","tradujeron"], subj:["traduzca","traduzcas","traduzca","traduzcamos","traduzcáis","traduzcan"] },
+  construir:{en:"to build",           pres:["construyo","construyes","construye","construimos","construís","construyen"], pret:["construí","construiste","construyó","construimos","construisteis","construyeron"], subj:["construya","construyas","construya","construyamos","construyáis","construyan"], ger:"construyendo" },
+  incluir: { en:"to include",         pres:["incluyo","incluyes","incluye","incluimos","incluís","incluyen"], pret:["incluí","incluiste","incluyó","incluimos","incluisteis","incluyeron"], subj:["incluya","incluyas","incluya","incluyamos","incluyáis","incluyan"], ger:"incluyendo" },
+  huir:    { en:"to flee",            pres:["huyo","huyes","huye","huimos","huís","huyen"], pret:["huí","huiste","huyó","huimos","huisteis","huyeron"], subj:["huya","huyas","huya","huyamos","huyáis","huyan"], ger:"huyendo" },
+  leer:    { en:"to read",            pret:["leí","leíste","leyó","leímos","leísteis","leyeron"], ger:"leyendo" },
+  creer:   { en:"to believe",         pret:["creí","creíste","creyó","creímos","creísteis","creyeron"], ger:"creyendo" },
+  llegar:  { en:"to arrive",          pret:["llegué","llegaste","llegó","llegamos","llegasteis","llegaron"] },
+  pagar:   { en:"to pay",             pret:["pagué","pagaste","pagó","pagamos","pagasteis","pagaron"] },
+  buscar:  { en:"to search / look for", pret:["busqué","buscaste","buscó","buscamos","buscasteis","buscaron"] },
+  sacar:   { en:"to take out",        pret:["saqué","sacaste","sacó","sacamos","sacasteis","sacaron"] },
+  tocar:   { en:"to touch / play",    pret:["toqué","tocaste","tocó","tocamos","tocasteis","tocaron"] },
+  practicar:{en:"to practice",        pret:["practiqué","practicaste","practicó","practicamos","practicasteis","practicaron"] },
+  explicar:{ en:"to explain",         pret:["expliqué","explicaste","explicó","explicamos","explicasteis","explicaron"] },
+  jugar:   { en:"to play (games)",    pres:["juego","juegas","juega","jugamos","jugáis","juegan"], pret:["jugué","jugaste","jugó","jugamos","jugasteis","jugaron"], subj:["juegue","juegues","juegue","juguemos","juguéis","jueguen"] },
+  // ── IRREGULAR PARTICIPLES ONLY ──
+  abrir:   { en:"to open",            part:"abierto" },
+  escribir:{ en:"to write",           part:"escrito" },
+  romper:  { en:"to break",           part:"roto" },
+  cubrir:  { en:"to cover",           part:"cubierto" },
+  descubrir:{en:"to discover",        part:"descubierto" },
+  imprimir:{ en:"to print",           part:"impreso" },
+  // ── COMPOUNDS (inherit from base + own irregulars) ──
+  mantener:{ en:"to maintain / keep", pres:["mantengo","mantienes","mantiene","mantenemos","mantenéis","mantienen"], pret:["mantuve","mantuviste","mantuvo","mantuvimos","mantuvisteis","mantuvieron"], subj:["mantenga","mantengas","mantenga","mantengamos","mantengáis","mantengan"], imper:["—","mantén","mantenga","mantengamos","mantened","mantengan"], fut_stem:"mantendr" },
+  obtener: { en:"to obtain / get",    pres:["obtengo","obtienes","obtiene","obtenemos","obtenéis","obtienen"], pret:["obtuve","obtuviste","obtuvo","obtuvimos","obtuvisteis","obtuvieron"], subj:["obtenga","obtengas","obtenga","obtengamos","obtengáis","obtengan"], fut_stem:"obtendr" },
+  suponer: { en:"to suppose / assume",pres:["supongo","supones","supone","suponemos","suponéis","suponen"], pret:["supuse","supusiste","supuso","supusimos","supusisteis","supusieron"], subj:["suponga","supongas","suponga","supongamos","supongáis","supongan"], imper:["—","supón","suponga","supongamos","suponed","supongan"], fut_stem:"supondr", part:"supuesto" },
+  proponer:{ en:"to propose",         pres:["propongo","propones","propone","proponemos","proponéis","proponen"], pret:["propuse","propusiste","propuso","propusimos","propusisteis","propusieron"], subj:["proponga","propongas","proponga","propongamos","propongáis","propongan"], fut_stem:"propondr", part:"propuesto" },
+  deshacer:{ en:"to undo",            pres:["deshago","deshaces","deshace","deshacemos","deshacéis","deshacen"], pret:["deshice","deshiciste","deshizo","deshicimos","deshicisteis","deshicieron"], subj:["deshaga","deshagas","deshaga","deshagamos","deshagáis","deshagan"], fut_stem:"deshar", part:"deshecho" },
+};
+
+// ── CONJUGATION ENGINE ──
+function conjugate(raw) {
+  let inf = raw.trim().toLowerCase().normalize("NFC");
+  let reflexive = false;
+  if (inf.endsWith("se")) { reflexive = true; inf = inf.slice(0,-2); }
+
+  const ending = inf.slice(-2);
+  if (!["ar","er","ir"].includes(ending)) return null;
+  const stem = inf.slice(0,-2);
+  const reg  = VREG[ending];
+  const ent  = VDB[inf] || {};
+
+  const futStem = ent.fut_stem || inf;
+  const ger     = ent.ger  || (stem + reg.ger);
+  const part    = ent.part || (stem + reg.part);
+
+  // Build a tense: use DB entry if present, else regular
+  function t(key, regForms) {
+    return ent[key] || regForms;
+  }
+
+  const tenses = [
+    { key:"presente",     label:"Presente de Indicativo",         forms: t("pres",  reg.pres.map(e=>stem+e)) },
+    { key:"preterito",    label:"Pretérito Indefinido",            forms: t("pret",  reg.pret.map(e=>stem+e)) },
+    { key:"imperfecto",   label:"Pretérito Imperfecto",            forms: t("imp",   reg.imp.map(e=>stem+e)) },
+    { key:"futuro",       label:"Futuro Simple",                   forms: FUT_END.map(e=>futStem+e) },
+    { key:"condicional",  label:"Condicional Simple",              forms: COND_END.map(e=>futStem+e) },
+    { key:"perfecto",     label:"Pretérito Perfecto Compuesto",    forms: HABER_PRES.map(h=>h+" "+part) },
+    { key:"pluscuamperf", label:"Pretérito Pluscuamperfecto",      forms: HABER_IMP.map(h=>h+" "+part) },
+    { key:"subjPresente", label:"Subjuntivo Presente",             forms: t("subj",  reg.subj.map(e=>stem+e)) },
+    { key:"subjImperfecto",label:"Subjuntivo Imperfecto",          forms: t("subji", reg.subji.map(e=>stem+e)) },
+    { key:"imperativo",   label:"Imperativo",                      forms: t("imper", reg.imper.map((e,i)=>i===0?"—":stem+e)) },
+    { key:"gerundio",     label:"Gerundio · Participio",           forms: [ger, part], simple:true },
+  ];
+
+  // Auto-detect irregular positions by comparing to what regular would give
+  function getRegForm(key, i) {
+    switch(key) {
+      case "presente":     return stem + reg.pres[i];
+      case "preterito":    return stem + reg.pret[i];
+      case "imperfecto":   return stem + reg.imp[i];
+      case "futuro":       return inf  + FUT_END[i];
+      case "condicional":  return inf  + COND_END[i];
+      case "subjPresente": return stem + reg.subj[i];
+      case "subjImperfecto":return stem + reg.subji[i];
+      case "imperativo":   return i===0 ? "—" : stem + reg.imper[i];
+      default: return null;
+    }
+  }
+  tenses.forEach(t => {
+    if (t.simple) { t.irreg = []; return; }
+    t.irreg = t.forms.map((f,i) => {
+      const reg = getRegForm(t.key, i);
+      return reg !== null && f !== reg;
+    });
+  });
+
+  // Apply reflexive pronouns
+  const refPronouns = ["me","te","se","nos","os","se"];
+  if (reflexive) {
+    tenses.forEach(t => {
+      if (t.simple) return;
+      t.forms = t.forms.map((f,i) => f === "—" ? "—" : refPronouns[i]+" "+f);
+    });
+  }
+
+  return { inf, display: reflexive ? inf+"se" : inf, en: ent.en || "", tenses };
+}
+
+// ── SEARCH UI ──
+const FREE_TENSES = ["presente"];
+
+// ── BILINGUAL TENSE LABELS ──
+const TENSE_LABELS = {
+  presente:        { es:"Presente de Indicativo",       en:"Present Indicative" },
+  preterito:       { es:"Pretérito Indefinido",          en:"Simple Past" },
+  imperfecto:      { es:"Pretérito Imperfecto",          en:"Imperfect" },
+  futuro:          { es:"Futuro Simple",                 en:"Simple Future" },
+  condicional:     { es:"Condicional Simple",            en:"Conditional" },
+  perfecto:        { es:"Pretérito Perfecto Compuesto",  en:"Present Perfect" },
+  pluscuamperf:    { es:"Pluscuamperfecto",              en:"Past Perfect" },
+  subjPresente:    { es:"Subjuntivo Presente",           en:"Present Subjunctive" },
+  subjImperfecto:  { es:"Subjuntivo Imperfecto",         en:"Imperfect Subjunctive" },
+  imperativo:      { es:"Imperativo",                    en:"Imperative" },
+  gerundio:        { es:"Gerundio · Participio",         en:"Gerund · Participle" },
+};
+
+function getSearchLang(){ return localStorage.getItem("bebob_lang") || "es"; }
+
+// ── INLINE SEARCH STATE ──
+let searchActive = false;
+let searchQuery  = "";
+
+function renderInlineSearch(){
+  const content = document.getElementById("content");
+  if (!content) return;
+  if (!searchQuery){ content.innerHTML = ""; return; }
+
+  const result = conjugate(searchQuery);
+  const lang   = getSearchLang();
+
+  if (!result){
+    content.innerHTML = `
+      <div class="isearch-no-result">
+        <div class="no-res-emoji">🤔</div>
+        <p>"<b>${searchQuery}</b>" ${lang==="es"
+          ? "no es un infinitivo válido en -ar, -er o -ir."
+          : "is not a valid -ar, -er or -ir infinitive."}</p>
+        <p>${lang==="es" ? "Prueba:" : "Try:"} <em>hablar</em>, <em>tener</em>, <em>pedir</em>, <em>levantarse</em></p>
+      </div>`;
+    return;
+  }
+
+  let tensesHTML = "";
+  let lockedCount = 0;
+
+  result.tenses.forEach(tense => {
+    const isLocked = !isPro && !FREE_TENSES.includes(tense.key);
+    if (isLocked){ lockedCount++; return; }
+    const label = TENSE_LABELS[tense.key]?.[lang] || tense.label;
+    const prons = tense.simple
+      ? (lang==="es" ? ["Gerundio","Participio"] : ["Gerund","Participle"])
+      : PRONOUNS_S;
+    const rows = tense.forms.map((f,i) => `
+      <tr>
+        <td>${prons[i]||""}</td>
+        <td>${colorizeForm(result.inf, f, tense.irreg?.[i] || false)}</td>
+      </tr>`).join("");
+    tensesHTML += `
+      <div class="itense-card">
+        <div class="itense-title">${label}</div>
+        <table>${rows}</table>
+      </div>`;
+  });
+
+  if (lockedCount > 0){
+    tensesHTML += `
+      <div class="isearch-pro-lock">
+        <div class="lock-icon">🔒</div>
+        <p>+${lockedCount} ${lang==="es" ? "tiempos más disponibles con PRO" : "more tenses available with PRO"}</p>
+        <a href="${STRIPE_LINK}">BeVocab + BeConjugations + BeEnglish — $9.99/${lang==="es"?"año":"year"} →</a>
+      </div>`;
+  }
+
+  const inf  = result.inf;
+  content.innerHTML = `
+    <div class="isearch-card">
+      <div class="isearch-header">
+        <div class="isearch-verb-info">
+          <div class="isearch-verb">${colorizeInfinitive(result.display)}</div>
+          ${result.en ? `<div class="isearch-en">${result.en}</div>` : ""}
+        </div>
+        <button class="isearch-speak" type="button" onclick="speakSearchVerb('${inf}')">🔊</button>
+      </div>
+      <div class="isearch-tense-grid">${tensesHTML}</div>
+    </div>`;
+}
+
+function clearVerbSearch(){
+  const inp = document.getElementById("verbSearchInput");
+  const clr = document.getElementById("verbSearchClear");
+  if (inp) inp.value = "";
+  if (clr) clr.style.display = "none";
+  searchActive = false;
+  searchQuery  = "";
+  render();
+}
+
+function searchVerb() {
+  const raw = document.getElementById("verb-input").value.trim();
+  if (!raw) return;
+  const result = conjugate(raw);
+  renderSearchResults(result, raw);
+}
+
+function renderSearchResults(result, raw) {
+  const container = document.getElementById("search-results");
+  if (!result) {
+    container.innerHTML = `<div class="search-error">
+      "¿<b>${raw}</b>" no parece un infinitivo en -ar, -er o -ir.<br>
+      Prueba: <em>hablar</em>, <em>tener</em>, <em>pedir</em>, <em>levantarse</em>
+    </div>`;
+    return;
+  }
+
+  const proLink = STRIPE_LINK;
+  let html = `<div class="results-header">
+    <div class="results-verb">${colorizeInfinitive(result.display)}</div>
+    ${result.en ? `<div class="results-en">${result.en}</div>` : ""}
+    <button class="results-speak" onclick="speakSearchVerb('${result.inf}')">🔊</button>
+  </div>
+  <div class="results-grid">`;
+
+  let lockedCount = 0;
+  result.tenses.forEach(tense => {
+    const locked = !isPro && !FREE_TENSES.includes(tense.key);
+    if (locked) { lockedCount++; return; }
+
+    const prons = tense.simple ? ["Gerundio","Participio"] : PRONOUNS_S;
+    const rows  = tense.forms.map((f, i) =>
+      `<tr><td>${prons[i]}</td><td>${colorizeForm(result.inf, f, tense.irreg[i])}</td></tr>`
+    ).join("");
+    html += `<div class="tense-card">
+      <div class="tense-card-title">${tense.label}</div>
+      <table>${rows}</table>
+    </div>`;
+  });
+
+  if (lockedCount > 0) {
+    html += `<div class="pro-lock-card">
+      <div class="lock-icon">🔒</div>
+      <p>+${lockedCount} tiempos más disponibles con PRO<br><span style="font-weight:700;font-size:13px">Futuro, Condicional, Subjuntivo, Imperativo y más</span></p>
+      <a href="${proLink}">BeVocab + BeConjugations + BeEnglish — $9.99/año →</a>
+    </div>`;
+  }
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function speakSearchVerb(verb) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(verb);
+  const voice = getBestSpanishVoice();
+  if (voice) utter.voice = voice;
+  utter.lang = "es-CO"; utter.rate = 0.82;
+  window.speechSynthesis.speak(utter);
+}
+
+// ── (DOMContentLoaded block removed — init handled in FIRST LOAD below) ──
+
+// ── SUPABASE AUTH ──
+let authModeC = "signin";
+
+function openAuthModalC(mode = "signin") {
+  authModeC = mode;
+  document.getElementById("authModalC").classList.add("open");
+  document.getElementById("authModalC").setAttribute("aria-hidden","false");
+  setAuthModeC(mode);
+}
+
+function closeAuthModalC() {
+  document.getElementById("authModalC").classList.remove("open");
+  document.getElementById("authModalC").setAttribute("aria-hidden","true");
+  const msg = document.getElementById("authMsgC");
+  if (msg) msg.style.display = "none";
+  document.getElementById("authFormC")?.reset();
+}
+
+function setAuthModeC(mode) {
+  authModeC = mode;
+  document.querySelectorAll(".auth-tab-c").forEach(t => t.classList.toggle("active", t.dataset.tab === mode));
+  const btn = document.getElementById("authSubmitBtnC");
+  const pwd = document.getElementById("authPasswordC");
+  if (btn) btn.textContent = mode === "signin" ? "Iniciar sesión" : "Crear cuenta";
+  if (pwd) pwd.autocomplete = mode === "signin" ? "current-password" : "new-password";
+  const msg = document.getElementById("authMsgC");
+  if (msg) msg.style.display = "none";
+}
+
+function showAuthMsgC(msg, type = "error") {
+  const el = document.getElementById("authMsgC");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "auth-msg-c " + type;
+  el.style.display = "block";
+}
+
+function renderMenuAuth(user) {
+  const menuUser    = document.getElementById("menuUser");
+  const menuSignIn  = document.getElementById("menuSignIn");
+  const menuSignOut = document.getElementById("menuSignOut");
+  if (user) {
+    menuUser.textContent = "Hola, " + (user.email || "").split("@")[0];
+    menuUser.style.display = "block";
+    menuSignIn.style.display = "none";
+    menuSignOut.style.display = "flex";
+    syncProfile(user);
+  } else {
+    menuUser.style.display = "none";
+    menuSignIn.style.display = "flex";
+    menuSignOut.style.display = "none";
+  }
+}
+
+async function initSupabaseAuthC() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  renderMenuAuth(user || null);
+
+  supabaseClient.auth.onAuthStateChange(async (event, session) => {
+    if (event === "INITIAL_SESSION") return;
+    const u = session?.user || null;
+    renderMenuAuth(u);
+    if (u && (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")) {
+      closeAuthModalC();
+    }
+    if (event === "SIGNED_OUT") {
+      isPro = false;
+      localStorage.removeItem("bebob_pro");
+      localStorage.removeItem("bevocab_proUnlocked");
+      refreshDropdown();
+      render();
+    }
+  });
+
+  document.getElementById("menuSignIn").onclick = () => { closeMenu(); openAuthModalC("signin"); };
+  document.getElementById("menuSignOut").onclick = async () => {
+    await supabaseClient.auth.signOut();
+    closeMenu();
+  };
+
+  // Close modal
+  document.getElementById("authCloseBtnC")?.addEventListener("click", closeAuthModalC);
+  document.getElementById("authModalC")?.addEventListener("click", e => {
+    if (e.target === document.getElementById("authModalC")) closeAuthModalC();
+  });
+
+  // Auth tabs
+  document.querySelectorAll(".auth-tab-c").forEach(tab => {
+    tab.addEventListener("click", () => setAuthModeC(tab.dataset.tab));
+  });
+
+  // Auth form submission
+  document.getElementById("authFormC")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("authEmailC").value.trim();
+    const password = document.getElementById("authPasswordC").value;
+    const btn = document.getElementById("authSubmitBtnC");
+    btn.disabled = true;
+    btn.textContent = "...";
+    const msg = document.getElementById("authMsgC");
+    if (msg) msg.style.display = "none";
+
+    let error;
+    if (authModeC === "signup") {
+      ({ error } = await supabaseClient.auth.signUp({ email, password }));
+      if (!error) {
+        showAuthMsgC("¡Revisa tu correo para confirmar tu cuenta!", "success");
+        btn.disabled = false;
+        btn.textContent = "Crear cuenta";
+        return;
+      }
+    } else {
+      ({ error } = await supabaseClient.auth.signInWithPassword({ email, password }));
+    }
+
+    if (error) showAuthMsgC(error.message);
+    btn.disabled = false;
+    btn.textContent = authModeC === "signin" ? "Iniciar sesión" : "Crear cuenta";
+  });
+
+  // Forgot password
+  document.getElementById("authForgotBtnC")?.addEventListener("click", async () => {
+    const email = document.getElementById("authEmailC").value.trim();
+    if (!email) { showAuthMsgC("Ingresa tu correo primero."); return; }
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+    if (!error) showAuthMsgC("¡Correo de recuperación enviado! Revisa tu bandeja.", "success");
+    else showAuthMsgC(error.message);
+  });
+}
+
+// ── UNLOCK ──
+function unlock(){
+  const u = supabaseClient.auth.getUser().then(({ data: { user } }) => {
+    const email = user ? encodeURIComponent(user.email || "") : "";
+    const redirect = encodeURIComponent(location.origin + location.pathname + "?paid=1");
+    window.location.href = STRIPE_LINK + (email ? `?prefilled_email=${email}&redirect_url=${redirect}` : "");
+  });
+}
+
+// ── FIRST LOAD ──
+handlePaidParam();
+
+// Wire menu
+document.getElementById("menuBtn")?.addEventListener("click", openMenu);
+document.getElementById("menuClose")?.addEventListener("click", closeMenu);
+document.getElementById("menuOverlay")?.addEventListener("click", e => {
+  if (e.target === document.getElementById("menuOverlay")) closeMenu();
+});
+document.getElementById("menuFavs")?.addEventListener("click", () => {
+  showingFavs = true; closeMenu(); refreshDropdown(); render();
+});
+document.getElementById("menuSearch")?.addEventListener("click", () => {
+  closeMenu(); openSearch();
+});
+
+// First category
+currentCat = categories[0];
+currentIdx = 0;
+refreshDropdown();
+render();
+updateStreak();
+initSupabaseAuthC();
+
+// ── WIRE INLINE SEARCH ──
+(function(){
+  const inp = document.getElementById("verbSearchInput");
+  const clr = document.getElementById("verbSearchClear");
+  if (!inp) return;
+
+  // Set placeholder from stored lang preference
+  const lang = getSearchLang();
+  inp.placeholder = lang === "es"
+    ? "Buscar verbo (ej: tener, ir, venir)"
+    : "Search verb (ex: tener, ir, venir)";
+
+  inp.addEventListener("input", function(){
+    clr.style.display = inp.value.trim() ? "flex" : "none";
+    if (!inp.value.trim()){
+      searchActive = false;
+      searchQuery  = "";
+      render();
+    }
+  });
+
+  inp.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){
+      const v = inp.value.trim();
+      if (!v) return;
+      searchActive = true;
+      searchQuery  = v.toLowerCase();
+      render();
+    }
+  });
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

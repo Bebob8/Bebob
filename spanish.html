@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BeVocab – Learn Real-life Colombian Spanish Vocabulary</title>
+<meta name="description" content="Learn real Spanish vocabulary for English speakers. 34 categories covering Colombian slang, everyday expressions, travel, food and more. 5 free categories." />
+<meta name="keywords" content="learn Colombian Spanish, Spanish vocabulary, Colombian slang, Spanish for English speakers, real Spanish words, learn Spanish online, bebob" />
+<meta name="author" content="Isabel Roman" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mybebob.com/spanish.html" />
+<!-- Open Graph -->
+<meta property="og:title" content="BeVocab – Learn Real-life Colombian Spanish Vocabulary" />
+<meta property="og:description" content="Real Spanish vocabulary for English speakers. Colombian slang, everyday expressions and more. 5 free categories." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mybebob.com/spanish.html" />
+<meta property="og:image" content="https://mybebob.com/bebob.png" />
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="BeVocab – Learn Real-life Colombian Spanish Vocabulary" />
+<meta name="twitter:description" content="Real Spanish vocabulary for English speakers. Colombian slang, everyday expressions and more." />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css" />
+<style>
+:root{
+  --red:       #E8635A;
+  --red-light: #FEF0EF;
+  --red-mid:   #F4A9A5;
+  --bg:        #FAFAF9;
+  --white:     #ffffff;
+  --text:      #1a1a1a;
+  --soft:      #6b6b6b;
+  --softer:    #9ca3af;
+  --border:    rgba(0,0,0,.07);
+  --shadow:    0 8px 40px rgba(232,99,90,.12);
+  --radius:    24px;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  font-family:'Nunito', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+
+/* Header styles live in nav.css */
+
+/* ── SLIDE-IN MENU ── */
+.menu-overlay{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.38);
+  backdrop-filter:blur(3px);
+  z-index:200;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s;
+}
+.menu-overlay.open{ opacity:1; pointer-events:all; }
+.menu-panel{
+  position:absolute;
+  top:0; right:0;
+  width:min(300px, 85vw);
+  height:100%;
+  background:var(--white);
+  padding-top:16px;
+  display:flex; flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;
+}
+.menu-overlay.open .menu-panel{ transform:translateX(0); }
+.menu-close{
+  position:absolute; top:14px; right:14px;
+  width:32px; height:32px;
+  background:var(--red-light); border:none;
+  border-radius:8px; cursor:pointer;
+  font-size:14px; font-weight:900; color:var(--red);
+  display:flex; align-items:center; justify-content:center;
+}
+.menu-logo-header{
+  padding:20px 20px 18px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:6px;
+}
+.menu-logo-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s ease;
+}
+.menu-logo-link:hover{ transform:scale(1.03); }
+.menu-logo-link img{
+  height:30px;
+  width:auto;
+  display:block;
+  mix-blend-mode:multiply;
+}
+.menu-section{
+  padding:10px 20px 4px;
+  font-size:11px; font-weight:800;
+  color:var(--softer);
+  text-transform:uppercase; letter-spacing:.8px;
+}
+.menu-item{
+  display:flex; align-items:center; gap:10px;
+  padding:11px 20px;
+  font-size:14px; font-weight:700;
+  color:var(--text);
+  text-decoration:none; cursor:pointer;
+  background:none; border:none; width:100%;
+  text-align:left; font-family:'Nunito',sans-serif;
+  transition:background .12s;
+}
+.menu-item:hover{ background:var(--red-light); color:var(--red); }
+.menu-item.active{ color:var(--red); background:var(--red-light); }
+.item-lock{
+  font-size:10px; margin-left:auto;
+  background:var(--red-light); color:var(--red);
+  padding:2px 7px; border-radius:999px; font-weight:800;
+}
+.menu-divider{ height:1px; background:var(--border); margin:6px 0; }
+.menu-user{ padding:10px 20px; font-size:13px; font-weight:700; color:var(--soft); }
+.menu-footer-link{
+  padding:12px 20px;
+  font-size:11px; font-weight:700;
+  color:var(--softer);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  display:block; margin-top:auto;
+}
+.menu-footer-link:hover{ color:var(--red); }
+
+/* ── MAIN CONTENT AREA ── */
+.app-main{
+  padding-top:70px;
+  padding-bottom:40px;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ── CATEGORY SELECT ── */
+select{
+  display:block;
+  width:min(420px, 90vw);
+  margin:20px auto 14px;
+  padding:14px 44px 14px 18px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--white);
+  font-family:'Nunito', sans-serif;
+  font-size:15px;
+  font-weight:800;
+  color:var(--text);
+  cursor:pointer;
+  outline:none;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  transition:border-color .2s;
+  -webkit-appearance:none;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+}
+select:focus{ border-color:var(--red); }
+
+/* ── VOCAB CARD ── */
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:44px 32px 36px;
+  width:min(420px, 92vw);
+  box-shadow:var(--shadow);
+  border:1px solid rgba(232,99,90,.05);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.cat-chip{
+  font-size:11px; font-weight:800;
+  color:var(--red); background:var(--red-light);
+  padding:3px 10px; border-radius:999px;
+  margin-bottom:18px; letter-spacing:.2px;
+}
+.word{
+  font-size:clamp(38px, 11vw, 58px);
+  font-weight:900;
+  color:var(--red);
+  letter-spacing:-1px;
+  line-height:1.1;
+  text-align:center;
+  margin-bottom:14px;
+}
+.speak-btn{
+  background:none;
+  border:2px solid var(--red-mid);
+  color:var(--red);
+  font-size:15px;
+  padding:8px 22px;
+  border-radius:999px;
+  cursor:pointer;
+  margin-bottom:14px;
+  font-family:'Nunito',sans-serif;
+  font-weight:800;
+  transition:background .15s;
+}
+.speak-btn:hover{ background:var(--red-light); }
+.emoji{
+  font-size:52px; line-height:1;
+  margin-bottom:16px;
+}
+.translation{
+  font-size:clamp(18px, 5vw, 23px);
+  font-weight:700;
+  color:var(--text);
+  text-align:center;
+  line-height:1.3;
+  margin-bottom:4px;
+}
+
+/* ── CONTROLS ── */
+.controls{
+  margin-top:22px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:12px 22px;
+  border:none; border-radius:14px;
+  font-family:'Nunito',sans-serif;
+  font-size:14px; font-weight:800;
+  cursor:pointer; letter-spacing:.2px;
+  transition:transform .12s, opacity .15s;
+}
+.btn:active{ transform:scale(.96); }
+.btn-primary{ background:var(--red); color:#fff; }
+.btn-primary:hover{ opacity:.88; }
+.btn-secondary{ background:var(--red-light); color:var(--red); }
+.btn-secondary:hover{ opacity:.8; }
+.btn-saved{ background:#fff8e1; color:#f59e0b; }
+.small{
+  margin-top:14px;
+  font-size:13px; font-weight:700;
+  color:var(--soft);
+  background:var(--red-light);
+  display:inline-block;
+  padding:4px 14px; border-radius:999px;
+}
+
+/* ── LOCK / PAYWALL ── */
+.lock-box{
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:44px 32px;
+  width:min(420px, 92vw);
+  box-shadow:var(--shadow);
+  border:1px solid rgba(232,99,90,.05);
+  text-align:center;
+}
+.lock-box h2{ margin:0 0 10px; font-size:22px; }
+.lock-box p{ margin:0 0 14px; color:var(--soft); font-size:15px; font-weight:600; }
+.note{ font-size:12px; color:var(--soft); margin-top:10px; font-weight:600; }
+.pill{
+  display:inline-block; padding:5px 14px;
+  border-radius:999px; background:var(--red-light); color:var(--red);
+  font-size:12px; font-weight:800; margin-top:8px; letter-spacing:.2px;
+}
+.pro-summary{
+  margin:12px auto 0; text-align:left; display:inline-block;
+  font-size:14px; color:var(--soft); font-weight:700;
+  line-height:1.5; list-style:none; padding:0;
+}
+.pro-summary li{ margin:8px 0; }
+.unlock-btn{
+  display:block; width:100%;
+  padding:14px 20px; margin-top:16px;
+  background:var(--red); color:#fff;
+  border:none; border-radius:14px;
+  font-family:'Nunito',sans-serif;
+  font-size:15px; font-weight:900;
+  cursor:pointer; transition:opacity .15s;
+}
+.unlock-btn:hover{ opacity:.88; }
+
+/* ── AUTH MODAL ── */
+.auth-modal{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.50);
+  display:none; align-items:center; justify-content:center;
+  padding:20px; z-index:9999; backdrop-filter:blur(4px);
+}
+.auth-modal.open{ display:flex; }
+.auth-panel{
+  width:min(420px, 92vw); background:var(--white);
+  border-radius:24px; padding:20px;
+  box-shadow:0 24px 64px rgba(0,0,0,.18); position:relative;
+}
+.auth-close{
+  position:absolute; top:12px; right:12px;
+  border:none; border-radius:10px; padding:8px 11px;
+  background:var(--red-light); color:var(--red);
+  cursor:pointer; font-weight:900; font-size:13px;
+}
+.auth-form{ display:flex; flex-direction:column; gap:11px; margin-top:16px; }
+.auth-form input{ padding:11px 14px; border:1px solid var(--border); border-radius:10px; font-size:15px; width:100%; font-family:inherit; }
+.auth-form input:focus{ outline:none; border-color:var(--red); }
+.auth-form button[type=submit]{ width:100%; padding:12px; font-size:15px; background:var(--red); color:#fff; border:none; border-radius:12px; font-family:'Nunito',sans-serif; font-weight:900; cursor:pointer; }
+.auth-tabs{ display:flex; border-bottom:2px solid var(--border); margin-bottom:4px; }
+.auth-tab{ flex:1; background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-2px; padding:10px; font-size:14px; font-weight:700; color:var(--soft); cursor:pointer; font-family:inherit; }
+.auth-tab.active{ color:var(--red); border-bottom-color:var(--red); }
+.auth-msg{ font-size:13px; padding:9px 13px; border-radius:8px; margin-top:4px; display:none; }
+.auth-msg.error{ background:#fff0f0; color:#c0392b; border:1px solid #ffcdd2; }
+.auth-msg.success{ background:#f0fff4; color:#27ae60; border:1px solid #b2dfdb; }
+.auth-link-btn{ background:none; border:none; color:var(--soft); font-size:12px; text-decoration:underline; cursor:pointer; padding:2px 0; margin-top:4px; font-family:inherit; }
+
+/* ── TOAST ── */
+.toast{
+  position:fixed; bottom:88px; left:50%;
+  transform:translateX(-50%) translateY(12px);
+  background:var(--text); color:#fff;
+  padding:12px 22px; border-radius:12px;
+  font-family:'Nunito',sans-serif; font-size:14px; font-weight:800;
+  opacity:0; pointer-events:none;
+  transition:opacity .28s, transform .28s;
+  z-index:10000; max-width:88vw; text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.22);
+  white-space:nowrap;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<!-- GLOBAL HEADER -->
+<header class="app-header" data-back="index.html">
+  <div class="nav-left">
+    <button class="nav-back" type="button" aria-label="Volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 5 5 12 12 19"/></svg>
+    </button>
+  </div>
+  <div class="nav-center">
+    <a class="nav-logo-link" href="index.html">
+      <img class="header-logo" src="bebob.png" alt="bebob" />
+    </a>
+  </div>
+  <div class="nav-right">
+    <span id="streakChip" class="streak-chip"></span>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" onclick="openMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- SLIDE-IN MENU -->
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="menu-panel" role="dialog" aria-label="Navigation">
+    <button class="menu-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
+    <div class="menu-logo-header">
+      <a class="menu-logo-link" href="index.html">
+        <img src="bebob.png" alt="bebob" />
+      </a>
+    </div>
+
+    <div id="menuUserArea"></div>
+
+    <div class="menu-divider"></div>
+    <div class="menu-section">Go to</div>
+    <a class="menu-item" href="index.html">🏠 Home</a>
+    <a class="menu-item" href="english.html">🇺🇸 Learn English</a>
+    <a class="menu-item" href="conjugations.html">🔤 Conjugations</a>
+
+    <div class="menu-divider"></div>
+    <div class="menu-section">Categories</div>
+    <div id="menuCatList"></div>
+
+    <a class="menu-footer-link" href="https://billing.stripe.com/p/login/dRm6oH7Ak8ce71F8KXdUY00" target="_blank">Manage subscription</a>
+  </div>
+</div>
+
+<!-- ONBOARDING MODAL -->
+<div id="onboardingModal" class="auth-modal" aria-hidden="true">
+  <div class="auth-panel" style="text-align:center;padding:36px 28px;">
+    <div style="font-size:44px;margin-bottom:12px;">🇨🇴</div>
+    <h2 style="margin:0 0 8px;font-size:22px;">Welcome to BeVocab</h2>
+    <p style="color:var(--soft);font-size:14px;font-weight:600;margin:0 0 24px;line-height:1.6;">Real-life Spanish vocabulary, one word at a time.</p>
+    <div style="text-align:left;font-size:14px;font-weight:700;line-height:2;color:var(--text);margin-bottom:28px;">
+      <div>← → Navigate words</div>
+      <div>☆ Save words you want to remember</div>
+      <div>☰ Change category from the menu</div>
+    </div>
+    <button id="onboardingCloseBtn" type="button" class="unlock-btn" style="margin-top:0;">Start learning →</button>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="auth-modal" aria-hidden="true">
+  <div class="auth-panel">
+    <button id="authCloseBtn" class="auth-close" type="button">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="signin">Sign In</button>
+      <button class="auth-tab" data-tab="signup">Create Account</button>
+    </div>
+    <div id="authMsg" class="auth-msg"></div>
+    <form id="authForm" class="auth-form" novalidate>
+      <input type="email" id="authEmail" placeholder="Email address" autocomplete="email" required />
+      <input type="password" id="authPassword" placeholder="Password (min 6 characters)" autocomplete="current-password" required />
+      <button type="submit" id="authSubmitBtn">Sign In</button>
+    </form>
+    <button id="authForgotBtn" class="auth-link-btn">Forgot password?</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<main class="app-main">
+  <select id="categorySelect"></select>
+  <div id="content"></div>
+</main>
+
+<script>
+/**
+ * Stripe Payment Link
+ * En Stripe, usa success URL:
+ * https://mybebob.com/?paid=1
+ */
+const STRIPE_LINK = "https://buy.stripe.com/9B66oH2g078aclZbX9dUY02";
+
+/** ===================== SUPABASE ===================== */
+const SUPABASE_URL = "https://fqintwwhxpgdvefjyxnk.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxaW50d3doeHBnZHZlZmp5eG5rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxNzk1NDQsImV4cCI6MjA4ODc1NTU0NH0.FxMTbEUdvQ8BzGrZ1lY_aTgB1EUTbxMuYtgapiu5WQI";
+
+const supabaseClient = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+/** ===================== DATA ===================== */
+const categories = [
+  /* ================= FREE ================= */
+  {
+    key:"grocery",
+    label:"🛒 Grocery store survival words",
+    pro:false,
+    items:[
+      {es:"Hola",en:"Hello",emoji:"👋"},
+      {es:"Gracias",en:"Thank you",emoji:"🙏"},
+      {es:"Por favor",en:"Please",emoji:"😊"},
+      {es:"¿Cuánto cuesta?",en:"How much?",emoji:"💲"},
+      {es:"Necesito",en:"I need",emoji:"🛒"},
+      {es:"Quiero",en:"I want",emoji:"🛍️"},
+      {es:"Bolsa",en:"Bag",emoji:"🛍️"},
+      {es:"Recibo",en:"Receipt",emoji:"🧾"},
+      {es:"Tarjeta",en:"Card",emoji:"💳"},
+      {es:"Efectivo",en:"Cash",emoji:"💵"},
+      {es:"Caja",en:"Checkout",emoji:"🏷️"},
+      {es:"Oferta",en:"Sale",emoji:"🔥"},
+      {es:"Un kilo",en:"One kilo",emoji:"⚖️"},
+      {es:"Medio kilo",en:"Half kilo",emoji:"⚖️"},
+      {es:"Más barato",en:"Cheaper",emoji:"📉"},
+      {es:"¿Hay...?",en:"Is there...?",emoji:"❓"},
+      {es:"¿Tiene...?",en:"Do you have...?",emoji:"📦"},
+      {es:"Listo",en:"Done",emoji:"✅"},
+      {es:"Sin bolsa",en:"No bag",emoji:"♻️"},
+      {es:"¿Dónde está...?",en:"Where is...?",emoji:"📍"}
+    ]
+  },
+  {
+    key:"coffee",
+    label:"☕ Ordering coffee like a local",
+    pro:false,
+    items:[
+      {es:"Un café",en:"A coffee",emoji:"☕"},
+      {es:"Un tinto",en:"Black coffee",emoji:"🖤"},
+      {es:"Con leche",en:"With milk",emoji:"🥛"},
+      {es:"Sin azúcar",en:"No sugar",emoji:"🚫🍬"},
+      {es:"Para llevar",en:"To go",emoji:"🥡"},
+      {es:"Para aquí",en:"For here",emoji:"🏠"},
+      {es:"Pequeño",en:"Small",emoji:"🔹"},
+      {es:"Mediano",en:"Medium",emoji:"🔸"},
+      {es:"Grande",en:"Large",emoji:"🔶"},
+      {es:"La cuenta",en:"The bill",emoji:"🧾"},
+      {es:"¿Cuánto es?",en:"How much?",emoji:"💲"},
+      {es:"Propina",en:"Tip",emoji:"💡"},
+      {es:"Disculpa",en:"Excuse me",emoji:"🙋"},
+      {es:"Vaso",en:"Cup",emoji:"🥤"},
+      {es:"Taza",en:"Mug",emoji:"🍵"},
+      {es:"Pagar",en:"To pay",emoji:"💳"},
+      {es:"Gracias",en:"Thanks",emoji:"😊"},
+      {es:"Por favor",en:"Please",emoji:"🙏"},
+      {es:"Un latte",en:"A latte",emoji:"🥛"},
+      {es:"Un cappuccino",en:"Cappuccino",emoji:"☕"}
+    ]
+  },
+  {
+    key:"taxi",
+    label:"🚕 Taxi phrases",
+    pro:false,
+    items:[
+      {es:"Al aeropuerto",en:"To the airport",emoji:"✈️"},
+      {es:"Al centro",en:"Downtown",emoji:"🏙️"},
+      {es:"Pare aquí",en:"Stop here",emoji:"🛑"},
+      {es:"Más despacio",en:"Slower",emoji:"🐢"},
+      {es:"Más rápido",en:"Faster",emoji:"⚡"},
+      {es:"Gire a la derecha",en:"Turn right",emoji:"➡️"},
+      {es:"Gire a la izquierda",en:"Turn left",emoji:"⬅️"},
+      {es:"Siga recto",en:"Go straight",emoji:"⬆️"},
+      {es:"¿Cuánto cuesta?",en:"How much?",emoji:"💲"},
+      {es:"Pago con tarjeta",en:"Pay by card",emoji:"💳"},
+      {es:"Pago en efectivo",en:"Pay cash",emoji:"💵"},
+      {es:"¿Tiene cambio?",en:"Do you have change?",emoji:"🪙"},
+      {es:"Gracias",en:"Thank you",emoji:"🙏"},
+      {es:"Estoy aquí",en:"I am here",emoji:"📍"},
+      {es:"Espere un momento",en:"Wait a moment",emoji:"⏳"},
+      {es:"A esta dirección",en:"To this address",emoji:"📌"},
+      {es:"Permiso",en:"Excuse me",emoji:"🚪"},
+      {es:"Listo",en:"Done",emoji:"✅"},
+      {es:"Hola",en:"Hello",emoji:"👋"},
+      {es:"¿A dónde vamos?",en:"Where are we going?",emoji:"🧭"}
+    ]
+  },
+  {
+    key:"greetings",
+    label:"👋 Greetings, goodbyes & introductions",
+    pro:false,
+    items:[
+      {es:"Hola",en:"Hi / Hello",emoji:"👋"},
+      {es:"Buenos días",en:"Good morning",emoji:"🌅"},
+      {es:"Buenas tardes",en:"Good afternoon",emoji:"🌤️"},
+      {es:"Buenas noches",en:"Good evening / night",emoji:"🌙"},
+      {es:"¿Cómo estás?",en:"How are you?",emoji:"😊"},
+      {es:"¿Qué tal?",en:"How’s it going?",emoji:"🙂"},
+      {es:"Muy bien",en:"Very good",emoji:"✅"},
+      {es:"Más o menos",en:"So-so",emoji:"🤷"},
+      {es:"Bien, gracias",en:"Good, thanks",emoji:"🙏"},
+      {es:"¿Y tú?",en:"And you?",emoji:"👀"},
+      {es:"Mucho gusto",en:"Nice to meet you",emoji:"🤝"},
+      {es:"Encantado/a",en:"Nice to meet you",emoji:"✨"},
+      {es:"Me llamo…",en:"My name is…",emoji:"🪪"},
+      {es:"Soy…",en:"I am…",emoji:"🙋"},
+      {es:"¿Cómo te llamas?",en:"What’s your name?",emoji:"❓"},
+      {es:"¿De dónde eres?",en:"Where are you from?",emoji:"🌎"},
+      {es:"Soy de…",en:"I’m from…",emoji:"📍"},
+      {es:"Nos vemos",en:"See you",emoji:"👋"},
+      {es:"Chao",en:"Bye",emoji:"👋"},
+      {es:"Cuídate",en:"Take care",emoji:"💛"}
+    ]
+  },
+  {
+    key:"questions",
+    label:"❓ Question words & basic questions",
+    pro:false,
+    items:[
+      {es:"¿Qué?",en:"What?",emoji:"❓"},
+      {es:"¿Cuál?",en:"Which? (sing.)",emoji:"🔎"},
+      {es:"¿Cuáles?",en:"Which? (pl.)",emoji:"🔎"},
+      {es:"¿Quién?",en:"Who?",emoji:"👤"},
+      {es:"¿Quiénes?",en:"Who? (pl.)",emoji:"👥"},
+      {es:"¿Dónde?",en:"Where?",emoji:"📍"},
+      {es:"¿Cuándo?",en:"When?",emoji:"⏰"},
+      {es:"¿Por qué?",en:"Why?",emoji:"🤔"},
+      {es:"¿Para qué?",en:"What for?",emoji:"🎯"},
+      {es:"¿Cómo?",en:"How?",emoji:"🧩"},
+      {es:"¿Cuánto?",en:"How much?",emoji:"💲"},
+      {es:"¿Cuánta?",en:"How much? (f.)",emoji:"💲"},
+      {es:"¿Cuántos?",en:"How many? (m.)",emoji:"🔢"},
+      {es:"¿Cuántas?",en:"How many? (f.)",emoji:"🔢"},
+      {es:"¿Qué significa…?",en:"What does … mean?",emoji:"📖"},
+      {es:"¿Puedes repetir?",en:"Can you repeat?",emoji:"🔁"},
+      {es:"¿Cómo se dice…?",en:"How do you say…?",emoji:"🗣️"},
+      {es:"¿Dónde queda…?",en:"Where is… located?",emoji:"🧭"},
+      {es:"¿A qué hora?",en:"What time?",emoji:"🕒"},
+      {es:"¿Qué pasó?",en:"What happened?",emoji:"😮"}
+    ]
+  },
+
+  /* ================= PRO (EXISTING) ================= */
+  {
+    key:"colombia",
+    label:"🇨🇴 Colombian daily expressions",
+    pro:true,
+    items:[
+      {es:"¿Qué más?",en:"What's up?",emoji:"👀"},
+      {es:"¿Todo bien?",en:"All good?",emoji:"✅"},
+      {es:"De una",en:"For sure / right away",emoji:"⚡"},
+      {es:"Dale",en:"Okay / go ahead",emoji:"👌"},
+      {es:"Listo",en:"Alright / done",emoji:"✅"},
+      {es:"Un momento",en:"One moment",emoji:"⏳"},
+      {es:"Disculpa",en:"Excuse me / sorry",emoji:"🙏"},
+      {es:"Perdón",en:"Sorry",emoji:"😅"},
+      {es:"Me encanta",en:"I love it",emoji:"😍"},
+      {es:"Qué pena",en:"Sorry / what a shame",emoji:"😬"},
+      {es:"Tranquilo/a",en:"No worries",emoji:"🧘"},
+      {es:"No pasa nada",en:"No problem",emoji:"👍"},
+      {es:"De acuerdo",en:"Agreed",emoji:"🤝"},
+      {es:"Mucho gusto",en:"Nice to meet you",emoji:"😊"},
+      {es:"Con gusto",en:"You're welcome",emoji:"🌟"},
+      {es:"Permiso",en:"Excuse me (to pass)",emoji:"🚪"},
+      {es:"¿Qué haces?",en:"What are you doing?",emoji:"👋"},
+      {es:"Nos vemos",en:"See you",emoji:"👋"},
+      {es:"Cuídate",en:"Take care",emoji:"💛"},
+      {es:"Ya vengo",en:"Be right back",emoji:"🔄"}
+    ]
+  },
+  {
+    key:"city",
+    label:"🏙 City survival vocabulary",
+    pro:true,
+    items:[
+      {es:"Calle",en:"Street",emoji:"🛣️"},
+      {es:"Avenida",en:"Avenue",emoji:"🚦"},
+      {es:"Parque",en:"Park",emoji:"🌳"},
+      {es:"Supermercado",en:"Supermarket",emoji:"🛒"},
+      {es:"Farmacia",en:"Pharmacy",emoji:"💊"},
+      {es:"Restaurante",en:"Restaurant",emoji:"🍽️"},
+      {es:"Cafetería",en:"Café",emoji:"☕"},
+      {es:"Biblioteca",en:"Library",emoji:"📚"},
+      {es:"Estación de tren",en:"Train station",emoji:"🚆"},
+      {es:"Estación de bus",en:"Bus station",emoji:"🚌"},
+      {es:"Aeropuerto",en:"Airport",emoji:"✈️"},
+      {es:"Metro",en:"Subway",emoji:"🚇"},
+      {es:"Correo",en:"Post office",emoji:"📮"},
+      {es:"Policía",en:"Police",emoji:"👮"},
+      {es:"Bomberos",en:"Firefighters",emoji:"🚒"},
+      {es:"Hospital",en:"Hospital",emoji:"🏥"},
+      {es:"Museo",en:"Museum",emoji:"🏛️"},
+      {es:"Centro comercial",en:"Shopping mall",emoji:"🛍️"},
+      {es:"Hotel",en:"Hotel",emoji:"🏨"},
+      {es:"Baño",en:"Bathroom",emoji:"🚻"}
+    ]
+  },
+  {
+    key:"errands",
+    label:"🧾 Everyday errands",
+    pro:true,
+    items:[
+      {es:"Pagar una factura",en:"Pay a bill",emoji:"🧾"},
+      {es:"Una cita",en:"An appointment",emoji:"📅"},
+      {es:"Agendar",en:"Schedule",emoji:"🗓️"},
+      {es:"Cancelar",en:"Cancel",emoji:"❌"},
+      {es:"Cambiar",en:"Exchange",emoji:"🔁"},
+      {es:"Devolver",en:"Return",emoji:"↩️"},
+      {es:"Una copia",en:"A copy",emoji:"🖨️"},
+      {es:"Imprimir",en:"Print",emoji:"🖨️"},
+      {es:"Firmar",en:"Sign",emoji:"✍️"},
+      {es:"Documento",en:"ID / document",emoji:"🪪"},
+      {es:"Paquete",en:"Package",emoji:"📦"},
+      {es:"Enviar",en:"Send",emoji:"📤"},
+      {es:"Recibir",en:"Receive",emoji:"📥"},
+      {es:"Dirección",en:"Address",emoji:"📍"},
+      {es:"Número de teléfono",en:"Phone number",emoji:"📞"},
+      {es:"¿Cuánto tarda?",en:"How long does it take?",emoji:"⏳"},
+      {es:"Urgente",en:"Urgent",emoji:"🚨"},
+      {es:"Listo",en:"Done",emoji:"✅"},
+      {es:"Necesito ayuda",en:"I need help",emoji:"🆘"},
+      {es:"Hacer fila",en:"Stand in line",emoji:"🚶"}
+    ]
+  },
+  {
+    key:"home",
+    label:"🏠 At home basics",
+    pro:true,
+    items:[
+      {es:"La casa",en:"Home",emoji:"🏠"},
+      {es:"La cocina",en:"Kitchen",emoji:"🍳"},
+      {es:"El baño",en:"Bathroom",emoji:"🚿"},
+      {es:"La habitación",en:"Bedroom",emoji:"🛏️"},
+      {es:"La sala",en:"Living room",emoji:"🛋️"},
+      {es:"Limpiar",en:"Clean",emoji:"🧽"},
+      {es:"Ordenar",en:"Tidy up",emoji:"📦"},
+      {es:"Cocinar",en:"Cook",emoji:"🍳"},
+      {es:"Abrir",en:"Open",emoji:"🚪"},
+      {es:"Cerrar",en:"Close",emoji:"🔒"},
+      {es:"Prender",en:"Turn on",emoji:"💡"},
+      {es:"Apagar",en:"Turn off",emoji:"🌙"},
+      {es:"La llave",en:"Key",emoji:"🔑"},
+      {es:"La cama",en:"Bed",emoji:"🛏️"},
+      {es:"La mesa",en:"Table",emoji:"🪑"},
+      {es:"La silla",en:"Chair",emoji:"🪑"},
+      {es:"Refrigerador",en:"Fridge",emoji:"🧊"},
+      {es:"Tengo hambre",en:"I'm hungry",emoji:"🍽️"},
+      {es:"Tengo sueño",en:"I'm sleepy",emoji:"😴"},
+      {es:"La lavadora",en:"Washing machine",emoji:"🧺"}
+    ]
+  },
+  {
+    key:"travel",
+    label:"🏖 Travel essentials",
+    pro:true,
+    items:[
+      {es:"Pasaporte",en:"Passport",emoji:"🛂"},
+      {es:"Boleto",en:"Ticket",emoji:"🎫"},
+      {es:"Reserva",en:"Reservation",emoji:"📌"},
+      {es:"Hotel",en:"Hotel",emoji:"🏨"},
+      {es:"Check-in",en:"Check-in",emoji:"🧳"},
+      {es:"Equipaje",en:"Luggage",emoji:"🧳"},
+      {es:"Maleta",en:"Suitcase",emoji:"🧳"},
+      {es:"Mapa",en:"Map",emoji:"🗺️"},
+      {es:"Ayuda",en:"Help",emoji:"🆘"},
+      {es:"¿Habla inglés?",en:"Do you speak English?",emoji:"🗣️"},
+      {es:"No entiendo",en:"I don't understand",emoji:"😕"},
+      {es:"Más despacio",en:"Slower",emoji:"🐢"},
+      {es:"Por favor",en:"Please",emoji:"🙏"},
+      {es:"Gracias",en:"Thank you",emoji:"😊"},
+      {es:"¿Dónde está…?",en:"Where is...?",emoji:"📍"},
+      {es:"Entrada",en:"Entrance",emoji:"🚪"},
+      {es:"Salida",en:"Exit",emoji:"🚪"},
+      {es:"Izquierda",en:"Left",emoji:"⬅️"},
+      {es:"Derecha",en:"Right",emoji:"➡️"},
+      {es:"Recto",en:"Straight",emoji:"⬆️"}
+    ]
+  },
+  {
+    key:"work",
+    label:"💼 Work & business basics",
+    pro:true,
+    items:[
+      {es:"Correo",en:"Email",emoji:"📧"},
+      {es:"Reunión",en:"Meeting",emoji:"📅"},
+      {es:"Agenda",en:"Schedule",emoji:"📋"},
+      {es:"Hoy",en:"Today",emoji:"📍"},
+      {es:"Mañana",en:"Tomorrow",emoji:"⏭️"},
+      {es:"Esta semana",en:"This week",emoji:"📆"},
+      {es:"Necesito",en:"I need",emoji:"✅"},
+      {es:"¿Puedes…?",en:"Can you…?",emoji:"🙋"},
+      {es:"Enviar",en:"Send",emoji:"📤"},
+      {es:"Revisar",en:"Review",emoji:"🔎"},
+      {es:"Confirmar",en:"Confirm",emoji:"✅"},
+      {es:"Hoy mismo",en:"Today (ASAP)",emoji:"⚡"},
+      {es:"A tiempo",en:"On time",emoji:"⏱️"},
+      {es:"Tarde",en:"Late",emoji:"⌛"},
+      {es:"Proyecto",en:"Project",emoji:"📁"},
+      {es:"Presupuesto",en:"Budget",emoji:"💰"},
+      {es:"Cliente",en:"Client",emoji:"🤝"},
+      {es:"Equipo",en:"Team",emoji:"👥"},
+      {es:"Entrega",en:"Delivery",emoji:"📦"},
+      {es:"Plazo",en:"Deadline",emoji:"⏳"}
+    ]
+  },
+
+  /* ================= PRO (ADDED) ================= */
+  {
+    key:"restaurant",
+    label:"🍽 Restaurant survival",
+    pro:true,
+    items:[
+      {es:"Mesa para dos",en:"Table for two",emoji:"🍽️"},
+      {es:"El menú",en:"The menu",emoji:"📋"},
+      {es:"La carta",en:"Menu",emoji:"📖"},
+      {es:"Agua",en:"Water",emoji:"💧"},
+      {es:"Sin hielo",en:"No ice",emoji:"🧊"},
+      {es:"La cuenta",en:"The bill",emoji:"🧾"},
+      {es:"Está delicioso",en:"It’s delicious",emoji:"😋"},
+      {es:"Sin picante",en:"No spice",emoji:"🚫🌶️"},
+      {es:"Muy picante",en:"Very spicy",emoji:"🔥"},
+      {es:"Vegetariano",en:"Vegetarian",emoji:"🥦"},
+      {es:"Postre",en:"Dessert",emoji:"🍰"},
+      {es:"Entrada",en:"Starter",emoji:"🥗"},
+      {es:"Plato fuerte",en:"Main dish",emoji:"🍲"},
+      {es:"Refresco",en:"Soda",emoji:"🥤"},
+      {es:"Cerveza",en:"Beer",emoji:"🍺"},
+      {es:"Vino",en:"Wine",emoji:"🍷"},
+      {es:"Buen provecho",en:"Enjoy your meal",emoji:"😊"},
+      {es:"Reservación",en:"Reservation",emoji:"📅"},
+      {es:"¿Recomienda algo?",en:"Do you recommend something?",emoji:"🤔"},
+      {es:"Servicio",en:"Service",emoji:"👨‍🍳"}
+    ]
+  },
+  {
+    key:"health",
+    label:"🏥 Pharmacy & health basics",
+    pro:true,
+    items:[
+      {es:"Farmacia",en:"Pharmacy",emoji:"💊"},
+      {es:"Dolor",en:"Pain",emoji:"😖"},
+      {es:"Cabeza",en:"Head",emoji:"🤕"},
+      {es:"Estómago",en:"Stomach",emoji:"🤢"},
+      {es:"Fiebre",en:"Fever",emoji:"🌡️"},
+      {es:"Medicamento",en:"Medicine",emoji:"💊"},
+      {es:"Receta",en:"Prescription",emoji:"🧾"},
+      {es:"Emergencia",en:"Emergency",emoji:"🚑"},
+      {es:"Doctor",en:"Doctor",emoji:"👨‍⚕️"},
+      {es:"Hospital",en:"Hospital",emoji:"🏥"},
+      {es:"Seguro",en:"Insurance",emoji:"📄"},
+      {es:"Alergia",en:"Allergy",emoji:"🌼"},
+      {es:"Tos",en:"Cough",emoji:"🤧"},
+      {es:"Resfriado",en:"Cold",emoji:"🥶"},
+      {es:"Pastilla",en:"Pill",emoji:"💊"},
+      {es:"Jarabe",en:"Syrup",emoji:"🍯"},
+      {es:"Descansar",en:"Rest",emoji:"🛌"},
+      {es:"Agua",en:"Water",emoji:"💧"},
+      {es:"Herida",en:"Wound",emoji:"🩹"},
+      {es:"Salud",en:"Health",emoji:"❤️"}
+    ]
+  },
+  {
+    key:"people",
+    label:"🧍 Describing people",
+    pro:true,
+    items:[
+      {es:"Alto",en:"Tall",emoji:"📏"},
+      {es:"Bajo",en:"Short",emoji:"📏"},
+      {es:"Amable",en:"Kind",emoji:"😊"},
+      {es:"Serio",en:"Serious",emoji:"😐"},
+      {es:"Divertido",en:"Fun",emoji:"😂"},
+      {es:"Trabajador",en:"Hard-working",emoji:"💼"},
+      {es:"Amigable",en:"Friendly",emoji:"🤝"},
+      {es:"Tímido",en:"Shy",emoji:"😳"},
+      {es:"Inteligente",en:"Smart",emoji:"🧠"},
+      {es:"Creativo",en:"Creative",emoji:"🎨"},
+      {es:"Responsable",en:"Responsible",emoji:"📌"},
+      {es:"Puntual",en:"On time",emoji:"⏰"},
+      {es:"Impaciente",en:"Impatient",emoji:"😤"},
+      {es:"Paciente",en:"Patient",emoji:"🧘"},
+      {es:"Generoso",en:"Generous",emoji:"🎁"},
+      {es:"Feliz",en:"Happy",emoji:"😄"},
+      {es:"Triste",en:"Sad",emoji:"😢"},
+      {es:"Enojado",en:"Angry",emoji:"😠"},
+      {es:"Cansado",en:"Tired",emoji:"😴"},
+      {es:"Motivado",en:"Motivated",emoji:"🚀"}
+    ]
+  },
+  {
+    key:"feelings",
+    label:"❤️ Feelings & reactions",
+    pro:true,
+    items:[
+      {es:"Me encanta",en:"I love it",emoji:"😍"},
+      {es:"No me gusta",en:"I don’t like it",emoji:"😒"},
+      {es:"Qué bueno",en:"That’s great",emoji:"👏"},
+      {es:"Qué mal",en:"That’s bad",emoji:"😕"},
+      {es:"Qué sorpresa",en:"What a surprise",emoji:"😲"},
+      {es:"Qué pena",en:"Sorry",emoji:"😬"},
+      {es:"Tranquilo",en:"Relax",emoji:"🧘"},
+      {es:"No pasa nada",en:"No problem",emoji:"👍"},
+      {es:"De acuerdo",en:"Agreed",emoji:"🤝"},
+      {es:"Perfecto",en:"Perfect",emoji:"👌"},
+      {es:"Increíble",en:"Incredible",emoji:"🔥"},
+      {es:"Terrible",en:"Terrible",emoji:"😖"},
+      {es:"Genial",en:"Awesome",emoji:"😎"},
+      {es:"Claro",en:"Of course",emoji:"✨"},
+      {es:"Tal vez",en:"Maybe",emoji:"🤔"},
+      {es:"Seguro",en:"Sure",emoji:"✅"},
+      {es:"No sé",en:"I don’t know",emoji:"❓"},
+      {es:"Qué emoción",en:"So exciting",emoji:"🎉"},
+      {es:"Qué miedo",en:"So scary",emoji:"😨"},
+      {es:"Qué alegría",en:"So happy",emoji:"😊"}
+    ]
+  },
+  {
+    key:"time",
+    label:"📅 Time & scheduling",
+    pro:true,
+    items:[
+      {es:"Hoy",en:"Today",emoji:"📍"},
+      {es:"Mañana",en:"Tomorrow",emoji:"⏭️"},
+      {es:"Ayer",en:"Yesterday",emoji:"⏮️"},
+      {es:"Esta semana",en:"This week",emoji:"📆"},
+      {es:"El lunes",en:"Monday",emoji:"📅"},
+      {es:"El martes",en:"Tuesday",emoji:"📅"},
+      {es:"Temprano",en:"Early",emoji:"🌅"},
+      {es:"Tarde",en:"Late",emoji:"🌇"},
+      {es:"Ahora",en:"Now",emoji:"⏳"},
+      {es:"Luego",en:"Later",emoji:"➡️"},
+      {es:"A tiempo",en:"On time",emoji:"⏰"},
+      {es:"Retraso",en:"Delay",emoji:"⌛"},
+      {es:"Reunión",en:"Meeting",emoji:"📅"},
+      {es:"Agenda",en:"Schedule",emoji:"📋"},
+      {es:"Confirmar",en:"Confirm",emoji:"✅"},
+      {es:"Cancelar",en:"Cancel",emoji:"❌"},
+      {es:"Reservar",en:"Reserve",emoji:"📌"},
+      {es:"Disponible",en:"Available",emoji:"🟢"},
+      {es:"Ocupado",en:"Busy",emoji:"🔴"},
+      {es:"Horario",en:"Timetable",emoji:"📖"}
+    ]
+  },
+  {
+    key:"phone",
+    label:"📱 Phone & internet",
+    pro:true,
+    items:[
+      {es:"WiFi",en:"WiFi",emoji:"📶"},
+      {es:"Contraseña",en:"Password",emoji:"🔑"},
+      {es:"Señal",en:"Signal",emoji:"📡"},
+      {es:"Llamada",en:"Call",emoji:"📞"},
+      {es:"Mensaje",en:"Message",emoji:"💬"},
+      {es:"Correo",en:"Email",emoji:"📧"},
+      {es:"Descargar",en:"Download",emoji:"⬇️"},
+      {es:"Subir",en:"Upload",emoji:"⬆️"},
+      {es:"Aplicación",en:"App",emoji:"📲"},
+      {es:"Actualizar",en:"Update",emoji:"🔄"},
+      {es:"Conectar",en:"Connect",emoji:"🔗"},
+      {es:"Desconectar",en:"Disconnect",emoji:"🚫"},
+      {es:"Batería",en:"Battery",emoji:"🔋"},
+      {es:"Cargar",en:"Charge",emoji:"⚡"},
+      {es:"Pantalla",en:"Screen",emoji:"📱"},
+      {es:"Cuenta",en:"Account",emoji:"👤"},
+      {es:"Perfil",en:"Profile",emoji:"🧑"},
+      {es:"Redes sociales",en:"Social media",emoji:"🌐"},
+      {es:"Buscar",en:"Search",emoji:"🔍"},
+      {es:"Navegar",en:"Browse",emoji:"🧭"}
+    ]
+  },
+
+  /* ================= PRO (TRAVEL EXTENSIONS) ================= */
+  {
+    key:"airport",
+    label:"✈️ Airport & flights",
+    pro:true,
+    items:[
+      {es:"Pasaporte",en:"Passport",emoji:"🛂"},
+      {es:"Boleto",en:"Ticket",emoji:"🎫"},
+      {es:"Vuelo",en:"Flight",emoji:"✈️"},
+      {es:"Puerta",en:"Gate",emoji:"🚪"},
+      {es:"Embarque",en:"Boarding",emoji:"🧳"},
+      {es:"Equipaje de mano",en:"Carry-on",emoji:"🎒"},
+      {es:"Equipaje",en:"Luggage",emoji:"🧳"},
+      {es:"Maleta",en:"Suitcase",emoji:"🧳"},
+      {es:"Mostrador",en:"Counter",emoji:"🪧"},
+      {es:"Seguridad",en:"Security",emoji:"🛡️"},
+      {es:"Migración",en:"Immigration",emoji:"🛂"},
+      {es:"Aduana",en:"Customs",emoji:"📦"},
+      {es:"Retraso",en:"Delay",emoji:"⌛"},
+      {es:"Cancelado",en:"Cancelled",emoji:"❌"},
+      {es:"Asiento",en:"Seat",emoji:"💺"},
+      {es:"Ventana",en:"Window seat",emoji:"🪟"},
+      {es:"Pasillo",en:"Aisle seat",emoji:"🚶"},
+      {es:"Conexión",en:"Connection",emoji:"🔁"},
+      {es:"Hora de salida",en:"Departure time",emoji:"⏰"},
+      {es:"Hora de llegada",en:"Arrival time",emoji:"🕒"}
+    ]
+  },
+  {
+    key:"hotel2",
+    label:"🏨 Hotel check-in",
+    pro:true,
+    items:[
+      {es:"Reserva",en:"Reservation",emoji:"📌"},
+      {es:"Habitación",en:"Room",emoji:"🛏️"},
+      {es:"Llave",en:"Key",emoji:"🔑"},
+      {es:"Recepción",en:"Front desk",emoji:"🛎️"},
+      {es:"Check-in",en:"Check-in",emoji:"✅"},
+      {es:"Check-out",en:"Check-out",emoji:"🚪"},
+      {es:"Una noche",en:"One night",emoji:"🌙"},
+      {es:"Dos noches",en:"Two nights",emoji:"🌙🌙"},
+      {es:"Desayuno incluido",en:"Breakfast included",emoji:"🥐"},
+      {es:"WiFi",en:"WiFi",emoji:"📶"},
+      {es:"Contraseña",en:"Password",emoji:"🔑"},
+      {es:"Ascensor",en:"Elevator",emoji:"🛗"},
+      {es:"Piso",en:"Floor",emoji:"🏢"},
+      {es:"Toalla",en:"Towel",emoji:"🧻"},
+      {es:"Cobija",en:"Blanket",emoji:"🛌"},
+      {es:"Aire acondicionado",en:"Air conditioning",emoji:"❄️"},
+      {es:"¿A qué hora…?",en:"What time…?",emoji:"⏰"},
+      {es:"Servicio a la habitación",en:"Room service",emoji:"🍽️"},
+      {es:"Necesito ayuda",en:"I need help",emoji:"🆘"},
+      {es:"¿Puede repetir?",en:"Can you repeat?",emoji:"🔁"}
+    ]
+  },
+  {
+    key:"bakery",
+    label:"🥐 Breakfast & bakery",
+    pro:true,
+    items:[
+      {es:"Desayuno",en:"Breakfast",emoji:"🍳"},
+      {es:"Café",en:"Coffee",emoji:"☕"},
+      {es:"Jugo",en:"Juice",emoji:"🧃"},
+      {es:"Leche",en:"Milk",emoji:"🥛"},
+      {es:"Pan",en:"Bread",emoji:"🍞"},
+      {es:"Huevo",en:"Egg",emoji:"🥚"},
+      {es:"Queso",en:"Cheese",emoji:"🧀"},
+      {es:"Mantequilla",en:"Butter",emoji:"🧈"},
+      {es:"Mermelada",en:"Jam",emoji:"🍓"},
+      {es:"Arepa",en:"Arepa",emoji:"🫓"},
+      {es:"Croissant",en:"Croissant",emoji:"🥐"},
+      {es:"Tostada",en:"Toast",emoji:"🍞"},
+      {es:"Sándwich",en:"Sandwich",emoji:"🥪"},
+      {es:"Galleta",en:"Cookie",emoji:"🍪"},
+      {es:"Pastel",en:"Cake",emoji:"🍰"},
+      {es:"Azúcar",en:"Sugar",emoji:"🍬"},
+      {es:"Sin azúcar",en:"No sugar",emoji:"🚫🍬"},
+      {es:"Para llevar",en:"To go",emoji:"🥡"},
+      {es:"Para aquí",en:"For here",emoji:"🏠"},
+      {es:"La cuenta",en:"The bill",emoji:"🧾"}
+    ]
+  },
+  {
+    key:"transport",
+    label:"🚌 Public transport",
+    pro:true,
+    items:[
+      {es:"Bus",en:"Bus",emoji:"🚌"},
+      {es:"Metro",en:"Subway",emoji:"🚇"},
+      {es:"Estación",en:"Station",emoji:"🚉"},
+      {es:"Parada",en:"Stop",emoji:"🛑"},
+      {es:"Ruta",en:"Route",emoji:"🗺️"},
+      {es:"Mapa",en:"Map",emoji:"🗺️"},
+      {es:"Tarjeta",en:"Transit card",emoji:"💳"},
+      {es:"Pasaje",en:"Fare",emoji:"🎫"},
+      {es:"Entrada",en:"Entrance",emoji:"🚪"},
+      {es:"Salida",en:"Exit",emoji:"🚪"},
+      {es:"Horario",en:"Schedule",emoji:"📆"},
+      {es:"Frecuencia",en:"Frequency",emoji:"🔁"},
+      {es:"¿Dónde queda…?",en:"Where is…?",emoji:"📍"},
+      {es:"¿Cuál bus?",en:"Which bus?",emoji:"🤔"},
+      {es:"Dirección",en:"Direction",emoji:"🧭"},
+      {es:"Transbordo",en:"Transfer",emoji:"🔁"},
+      {es:"Recarga",en:"Top up",emoji:"⚡"},
+      {es:"Llena",en:"Full (crowded)",emoji:"🚶‍♂️"},
+      {es:"Vacía",en:"Empty",emoji:"🟢"},
+      {es:"Me bajo aquí",en:"I get off here",emoji:"⬇️"}
+    ]
+  },
+  {
+    key:"plans",
+    label:"🧑‍🤝‍🧑 Making plans",
+    pro:true,
+    items:[
+      {es:"¿Quieres…?",en:"Do you want to…?",emoji:"🤝"},
+      {es:"Vamos",en:"Let’s go",emoji:"🚶"},
+      {es:"¿A qué hora?",en:"What time?",emoji:"⏰"},
+      {es:"Hoy",en:"Today",emoji:"📍"},
+      {es:"Mañana",en:"Tomorrow",emoji:"⏭️"},
+      {es:"Este fin de semana",en:"This weekend",emoji:"🎉"},
+      {es:"¿Dónde nos vemos?",en:"Where do we meet?",emoji:"📍"},
+      {es:"En mi casa",en:"At my place",emoji:"🏠"},
+      {es:"En el centro",en:"Downtown",emoji:"🏙️"},
+      {es:"Estoy ocupado/a",en:"I’m busy",emoji:"🔴"},
+      {es:"Estoy libre",en:"I’m free",emoji:"🟢"},
+      {es:"Perfecto",en:"Perfect",emoji:"👌"},
+      {es:"Dale",en:"Okay / sure",emoji:"✅"},
+      {es:"Tal vez",en:"Maybe",emoji:"🤔"},
+      {es:"No puedo",en:"I can’t",emoji:"🚫"},
+      {es:"Sí puedo",en:"I can",emoji:"✅"},
+      {es:"Nos vemos",en:"See you",emoji:"👋"},
+      {es:"Llego en 10",en:"I’ll be there in 10",emoji:"⏳"},
+      {es:"Estoy en camino",en:"I’m on my way",emoji:"🚗"},
+      {es:"¿Me avisas?",en:"Let me know",emoji:"📲"}
+    ]
+  },
+  {
+    key:"problems",
+    label:"🛠 Problems & fixes",
+    pro:true,
+    items:[
+      {es:"No funciona",en:"It doesn’t work",emoji:"❌"},
+      {es:"Se dañó",en:"It broke",emoji:"💥"},
+      {es:"Necesito ayuda",en:"I need help",emoji:"🆘"},
+      {es:"¿Puede ayudarme?",en:"Can you help me?",emoji:"🙏"},
+      {es:"Está cerrado",en:"It’s closed",emoji:"🔒"},
+      {es:"Está abierto",en:"It’s open",emoji:"🟢"},
+      {es:"No entiendo",en:"I don’t understand",emoji:"😕"},
+      {es:"Repita, por favor",en:"Repeat, please",emoji:"🔁"},
+      {es:"Más despacio",en:"Slower",emoji:"🐢"},
+      {es:"Se perdió",en:"It got lost",emoji:"🧭"},
+      {es:"Me perdí",en:"I got lost",emoji:"🗺️"},
+      {es:"Me robaron",en:"I was robbed",emoji:"🚨"},
+      {es:"Se acabó",en:"It’s sold out",emoji:"🚫"},
+      {es:"No hay",en:"There isn’t any",emoji:"📦"},
+      {es:"Está mal",en:"It’s wrong",emoji:"⚠️"},
+      {es:"Está bien",en:"It’s correct",emoji:"✅"},
+      {es:"Cámbielo",en:"Change it",emoji:"🔁"},
+      {es:"Devuélvalo",en:"Return it",emoji:"↩️"},
+      {es:"Arreglar",en:"To fix",emoji:"🛠️"},
+      {es:"Urgente",en:"Urgent",emoji:"🚨"}
+    ]
+  },
+  {
+    key:"money",
+    label:"💰 Money & banking basics",
+    pro:true,
+    items:[
+      {es:"Dinero",en:"Money",emoji:"💵"},
+      {es:"Efectivo",en:"Cash",emoji:"💵"},
+      {es:"Tarjeta",en:"Card",emoji:"💳"},
+      {es:"Cuenta",en:"Account",emoji:"🏦"},
+      {es:"Banco",en:"Bank",emoji:"🏦"},
+      {es:"Cajero",en:"ATM",emoji:"🏧"},
+      {es:"Retirar",en:"Withdraw",emoji:"⬇️"},
+      {es:"Depositar",en:"Deposit",emoji:"⬆️"},
+      {es:"Cambio",en:"Change",emoji:"🪙"},
+      {es:"Monedas",en:"Coins",emoji:"🪙"},
+      {es:"Billetes",en:"Bills",emoji:"💴"},
+      {es:"Saldo",en:"Balance",emoji:"📊"},
+      {es:"Clave",en:"PIN",emoji:"🔑"},
+      {es:"Pago",en:"Payment",emoji:"🧾"},
+      {es:"Pagar",en:"To pay",emoji:"💳"},
+      {es:"Transferencia",en:"Transfer",emoji:"🔁"},
+      {es:"Comisión",en:"Fee",emoji:"💸"},
+      {es:"Recibo",en:"Receipt",emoji:"🧾"},
+      {es:"¿Cuánto es?",en:"How much is it?",emoji:"💲"},
+      {es:"Es caro",en:"It’s expensive",emoji:"📈"}
+    ]
+  },
+
+  /* ================= NEW CATEGORIES ================= */
+  {
+    key:"slang",
+    label:"😎 Slang & casual Spanish (safe)",
+    pro:true,
+    items:[
+      {es:"¿Qué más?",en:"What’s up?",emoji:"👀"},
+      {es:"¿Todo bien?",en:"All good?",emoji:"✅"},
+      {es:"De una",en:"For sure / right away",emoji:"⚡"},
+      {es:"Dale",en:"Okay / go ahead",emoji:"👌"},
+      {es:"Listo",en:"Alright / done",emoji:"✅"},
+      {es:"Qué bacano",en:"So cool",emoji:"😎"},
+      {es:"Qué chimba",en:"So awesome (casual)",emoji:"🔥"},
+      {es:"Parcero/a",en:"Buddy / mate",emoji:"🤝"},
+      {es:"Parce",en:"Bro / mate",emoji:"👋"},
+      {es:"Paila",en:"That sucks / no luck",emoji:"😬"},
+      {es:"Qué pereza",en:"What a drag",emoji:"🥱"},
+      {es:"Estoy mamado/a",en:"I’m exhausted",emoji:"😩"},
+      {es:"Tranqui",en:"No worries",emoji:"🧘"},
+      {es:"Hágale",en:"Go for it",emoji:"🚀"},
+      {es:"De una vez",en:"While we’re at it",emoji:"✅"},
+      {es:"Ya mismo",en:"Right now",emoji:"⚡"},
+      {es:"Me da igual",en:"I don’t care",emoji:"🤷"},
+      {es:"Qué nota",en:"So nice / great vibe",emoji:"✨"},
+      {es:"Nos pillamos",en:"See you later (casual)",emoji:"👀"},
+      {es:"Estoy full",en:"I’m super busy / loaded",emoji:"📅"}
+    ]
+  },
+  {
+    key:"directions",
+    label:"🧭 Directions & navigation",
+    pro:true,
+    items:[
+      {es:"¿Dónde queda…?",en:"Where is…?",emoji:"📍"},
+      {es:"Estoy perdido/a",en:"I’m lost",emoji:"🗺️"},
+      {es:"Siga recto",en:"Go straight",emoji:"⬆️"},
+      {es:"A la derecha",en:"To the right",emoji:"➡️"},
+      {es:"A la izquierda",en:"To the left",emoji:"⬅️"},
+      {es:"Gire",en:"Turn",emoji:"🔄"},
+      {es:"Cruce",en:"Cross",emoji:"🚶"},
+      {es:"La esquina",en:"The corner",emoji:"📐"},
+      {es:"La cuadra",en:"The block",emoji:"🧱"},
+      {es:"Cerca",en:"Near",emoji:"📍"},
+      {es:"Lejos",en:"Far",emoji:"📍"},
+      {es:"Aquí",en:"Here",emoji:"👇"},
+      {es:"Allá",en:"Over there",emoji:"👉"},
+      {es:"Al lado",en:"Next to",emoji:"↔️"},
+      {es:"Enfrente",en:"In front of",emoji:"👀"},
+      {es:"Detrás",en:"Behind",emoji:"🔙"},
+      {es:"Entre",en:"Between",emoji:"↔️"},
+      {es:"La dirección",en:"The address",emoji:"🏠"},
+      {es:"¿Cómo llego a…?",en:"How do I get to…?",emoji:"🧭"},
+      {es:"¿Está cerca?",en:"Is it close?",emoji:"📏"}
+    ]
+  },
+  {
+    key:"clothes",
+    label:"🛍 Clothes shopping",
+    pro:true,
+    items:[
+      {es:"Talla",en:"Size",emoji:"📏"},
+      {es:"Pequeño/a",en:"Small",emoji:"🔹"},
+      {es:"Mediano/a",en:"Medium",emoji:"🔸"},
+      {es:"Grande",en:"Large",emoji:"🔶"},
+      {es:"¿Me lo puedo medir?",en:"Can I try it on?",emoji:"🪞"},
+      {es:"Me queda bien",en:"It fits me well",emoji:"✅"},
+      {es:"Me queda grande",en:"It’s too big",emoji:"📏"},
+      {es:"Me queda pequeño",en:"It’s too small",emoji:"📏"},
+      {es:"Camiseta",en:"T-shirt",emoji:"👕"},
+      {es:"Pantalón",en:"Pants",emoji:"👖"},
+      {es:"Vestido",en:"Dress",emoji:"👗"},
+      {es:"Chaqueta",en:"Jacket",emoji:"🧥"},
+      {es:"Zapatos",en:"Shoes",emoji:"👟"},
+      {es:"Color",en:"Color",emoji:"🎨"},
+      {es:"Negro",en:"Black",emoji:"⚫"},
+      {es:"Blanco",en:"White",emoji:"⚪"},
+      {es:"¿Cuánto cuesta?",en:"How much is it?",emoji:"💲"},
+      {es:"Descuento",en:"Discount",emoji:"🏷️"},
+      {es:"Caja",en:"Checkout",emoji:"🧾"},
+      {es:"Cambio / devolución",en:"Exchange / return",emoji:"↩️"}
+    ]
+  },
+  {
+    key:"study",
+    label:"📚 School & study basics",
+    pro:true,
+    items:[
+      {es:"Clase",en:"Class",emoji:"🏫"},
+      {es:"Profesor/a",en:"Teacher",emoji:"👩‍🏫"},
+      {es:"Estudiante",en:"Student",emoji:"🎓"},
+      {es:"Tarea",en:"Homework",emoji:"📝"},
+      {es:"Examen",en:"Test / exam",emoji:"📄"},
+      {es:"Pregunta",en:"Question",emoji:"❓"},
+      {es:"Respuesta",en:"Answer",emoji:"✅"},
+      {es:"Libro",en:"Book",emoji:"📚"},
+      {es:"Cuaderno",en:"Notebook",emoji:"📒"},
+      {es:"Lápiz",en:"Pencil",emoji:"✏️"},
+      {es:"Bolígrafo",en:"Pen",emoji:"🖊️"},
+      {es:"Borrar",en:"Erase",emoji:"🧽"},
+      {es:"Entender",en:"Understand",emoji:"🧠"},
+      {es:"No entiendo",en:"I don’t understand",emoji:"😕"},
+      {es:"Repetir",en:"Repeat",emoji:"🔁"},
+      {es:"Explicar",en:"Explain",emoji:"💬"},
+      {es:"Practicar",en:"Practice",emoji:"🎯"},
+      {es:"Fácil",en:"Easy",emoji:"🟢"},
+      {es:"Difícil",en:"Hard",emoji:"🔴"},
+      {es:"Necesito ayuda",en:"I need help",emoji:"🆘"}
+    ]
+  },
+  {
+    key:"family",
+    label:"👨‍👩‍👧 Family basics",
+    pro:true,
+    items:[
+      {es:"Familia",en:"Family",emoji:"👨‍👩‍👧"},
+      {es:"Mamá",en:"Mom",emoji:"👩"},
+      {es:"Papá",en:"Dad",emoji:"👨"},
+      {es:"Hijo",en:"Son",emoji:"👦"},
+      {es:"Hija",en:"Daughter",emoji:"👧"},
+      {es:"Hermano",en:"Brother",emoji:"👦"},
+      {es:"Hermana",en:"Sister",emoji:"👧"},
+      {es:"Esposo",en:"Husband",emoji:"🤵"},
+      {es:"Esposa",en:"Wife",emoji:"👰"},
+      {es:"Novio",en:"Boyfriend",emoji:"💑"},
+      {es:"Novia",en:"Girlfriend",emoji:"💑"},
+      {es:"Amigo/a",en:"Friend",emoji:"🤝"},
+      {es:"Abuelo",en:"Grandpa",emoji:"👴"},
+      {es:"Abuela",en:"Grandma",emoji:"👵"},
+      {es:"Tío",en:"Uncle",emoji:"👨"},
+      {es:"Tía",en:"Aunt",emoji:"👩"},
+      {es:"Primo",en:"Cousin (m.)",emoji:"🧑"},
+      {es:"Prima",en:"Cousin (f.)",emoji:"🧑"},
+      {es:"Pareja",en:"Partner",emoji:"❤️"},
+      {es:"Conocer",en:"To meet",emoji:"👋"}
+    ]
+  },
+  {
+    key:"weather",
+    label:"🌦 Weather & small talk",
+    pro:true,
+    items:[
+      {es:"¿Qué clima hace?",en:"What’s the weather like?",emoji:"🌦️"},
+      {es:"Hace calor",en:"It’s hot",emoji:"🔥"},
+      {es:"Hace frío",en:"It’s cold",emoji:"🥶"},
+      {es:"Está nublado",en:"It’s cloudy",emoji:"☁️"},
+      {es:"Está soleado",en:"It’s sunny",emoji:"☀️"},
+      {es:"Está lloviendo",en:"It’s raining",emoji:"🌧️"},
+      {es:"Está nevando",en:"It’s snowing",emoji:"❄️"},
+      {es:"Viento",en:"Wind",emoji:"💨"},
+      {es:"Tormenta",en:"Storm",emoji:"⛈️"},
+      {es:"Humedad",en:"Humidity",emoji:"💧"},
+      {es:"Temperatura",en:"Temperature",emoji:"🌡️"},
+      {es:"Grados",en:"Degrees",emoji:"📏"},
+      {es:"Hoy",en:"Today",emoji:"📍"},
+      {es:"Mañana",en:"Tomorrow",emoji:"⏭️"},
+      {es:"Esta semana",en:"This week",emoji:"📆"},
+      {es:"Qué día tan lindo",en:"What a beautiful day",emoji:"✨"},
+      {es:"Qué día tan feo",en:"What an ugly day",emoji:"😬"},
+      {es:"Me encanta el clima",en:"I love the weather",emoji:"😍"},
+      {es:"Ojalá no llueva",en:"Hope it doesn’t rain",emoji:"🙏"},
+      {es:"Cuidado",en:"Be careful",emoji:"⚠️"}
+    ]
+  },
+  {
+    key:"beauty",
+    label:"💄 Beauty & self-care",
+    pro:true,
+    items:[
+      {es:"Maquillaje",en:"Makeup",emoji:"💄"},
+      {es:"Base",en:"Foundation",emoji:"🧴"},
+      {es:"Corrector",en:"Concealer",emoji:"✨"},
+      {es:"Rímel",en:"Mascara",emoji:"👁️"},
+      {es:"Labial",en:"Lipstick",emoji:"💋"},
+      {es:"Perfume",en:"Perfume",emoji:"🌸"},
+      {es:"Crema",en:"Cream",emoji:"🧴"},
+      {es:"Protector solar",en:"Sunscreen",emoji:"🧴☀️"},
+      {es:"Skincare",en:"Skincare",emoji:"🧖"},
+      {es:"Piel",en:"Skin",emoji:"🫧"},
+      {es:"Cabello",en:"Hair",emoji:"💇"},
+      {es:"Champú",en:"Shampoo",emoji:"🧴"},
+      {es:"Acondicionador",en:"Conditioner",emoji:"🧴"},
+      {es:"Peine",en:"Comb",emoji:"💇"},
+      {es:"Uñas",en:"Nails",emoji:"💅"},
+      {es:"Esmalte",en:"Nail polish",emoji:"💅"},
+      {es:"Corte de pelo",en:"Haircut",emoji:"✂️"},
+      {es:"Salón de belleza",en:"Beauty salon",emoji:"🏬"},
+      {es:"¿Me recomienda algo?",en:"Do you recommend something?",emoji:"🤔"},
+      {es:"Me gusta",en:"I like it",emoji:"😍"}
+    ]
+  },
+  {
+    key:"wellbeing",
+    label:"🧘 Health & wellbeing",
+    pro:true,
+    items:[
+      {es:"Bienestar",en:"Wellbeing",emoji:"🌿"},
+      {es:"Salud mental",en:"Mental health",emoji:"🧠"},
+      {es:"Estrés",en:"Stress",emoji:"😵‍💫"},
+      {es:"Ansiedad",en:"Anxiety",emoji:"😬"},
+      {es:"Respirar",en:"Breathe",emoji:"🌬️"},
+      {es:"Meditar",en:"Meditate",emoji:"🧘"},
+      {es:"Yoga",en:"Yoga",emoji:"🧘‍♀️"},
+      {es:"Ejercicio",en:"Exercise",emoji:"🏋️"},
+      {es:"Caminar",en:"Walk",emoji:"🚶"},
+      {es:"Dormir",en:"Sleep",emoji:"😴"},
+      {es:"Descansar",en:"Rest",emoji:"🛌"},
+      {es:"Tomar agua",en:"Drink water",emoji:"💧"},
+      {es:"Hábitos",en:"Habits",emoji:"📌"},
+      {es:"Energía",en:"Energy",emoji:"⚡"},
+      {es:"Cansancio",en:"Fatigue",emoji:"🥱"},
+      {es:"Balance",en:"Balance",emoji:"⚖️"},
+      {es:"Rutina",en:"Routine",emoji:"🗓️"},
+      {es:"Autocuidado",en:"Self-care",emoji:"🫶"},
+      {es:"Me siento mejor",en:"I feel better",emoji:"🙂"},
+      {es:"Un día a la vez",en:"One day at a time",emoji:"🌤️"}
+    ]
+  },
+  {
+    key:"dating",
+    label:"💘 Dating (PG) & going out",
+    pro:true,
+    items:[
+      {es:"Una cita",en:"A date",emoji:"💘"},
+      {es:"¿Quieres salir conmigo?",en:"Do you want to go out with me?",emoji:"😊"},
+      {es:"Me gustas",en:"I like you",emoji:"😍"},
+      {es:"Me caes bien",en:"I like you (friendly)",emoji:"🤝"},
+      {es:"¿Tienes pareja?",en:"Do you have a partner?",emoji:"❓"},
+      {es:"Estoy soltero/a",en:"I’m single",emoji:"🕺"},
+      {es:"Vamos por un café",en:"Let’s get coffee",emoji:"☕"},
+      {es:"Vamos a cenar",en:"Let’s have dinner",emoji:"🍽️"},
+      {es:"¿A qué hora?",en:"What time?",emoji:"⏰"},
+      {es:"¿Dónde nos vemos?",en:"Where do we meet?",emoji:"📍"},
+      {es:"Qué lindo/a",en:"So cute",emoji:"🥰"},
+      {es:"Qué bonito",en:"So nice",emoji:"✨"},
+      {es:"¿Te puedo escribir?",en:"Can I text you?",emoji:"📲"},
+      {es:"Mi número es…",en:"My number is…",emoji:"📞"},
+      {es:"Estoy en camino",en:"I’m on my way",emoji:"🚗"},
+      {es:"Perdón, llego tarde",en:"Sorry, I’m late",emoji:"⌛"},
+      {es:"Me la pasé genial",en:"I had a great time",emoji:"🎉"},
+      {es:"Gracias por venir",en:"Thanks for coming",emoji:"🙏"},
+      {es:"Nos vemos pronto",en:"See you soon",emoji:"👋"},
+      {es:"Cuídate",en:"Take care",emoji:"💛"}
+    ]
+  },
+  {
+    key:"picnic",
+    label:"🧺 Picnic / day out with friends",
+    pro:true,
+    items:[
+      {es:"Paseo",en:"Day trip",emoji:"🧺"},
+      {es:"Plan",en:"Plan",emoji:"📅"},
+      {es:"Parque",en:"Park",emoji:"🌳"},
+      {es:"Llevar comida",en:"Bring food",emoji:"🥪"},
+      {es:"Merienda",en:"Snack",emoji:"🍪"},
+      {es:"Fruta",en:"Fruit",emoji:"🍎"},
+      {es:"Agua",en:"Water",emoji:"💧"},
+      {es:"Cobija",en:"Blanket",emoji:"🧺"},
+      {es:"Sombrero",en:"Hat",emoji:"👒"},
+      {es:"Bloqueador",en:"Sunscreen",emoji:"🧴☀️"},
+      {es:"Repelente",en:"Bug spray",emoji:"🦟"},
+      {es:"Juego",en:"Game",emoji:"🎲"},
+      {es:"Música",en:"Music",emoji:"🎶"},
+      {es:"Tomar fotos",en:"Take photos",emoji:"📸"},
+      {es:"Caminar",en:"Walk",emoji:"🚶"},
+      {es:"Reír",en:"Laugh",emoji:"😂"},
+      {es:"Qué nota",en:"Great vibe",emoji:"✨"},
+      {es:"¿Quién trae qué?",en:"Who brings what?",emoji:"🧾"},
+      {es:"Nos vemos allá",en:"See you there",emoji:"📍"},
+      {es:"Qué plan tan bueno",en:"Such a good plan",emoji:"🔥"}
+    ]
+  },
+  {
+    key:"makingfriends",
+    label:"🤝 Making friends & socializing",
+    pro:true,
+    items:[
+      {es:"Amigo/a",en:"Friend",emoji:"🤝"},
+      {es:"Conocer gente",en:"Meet people",emoji:"👋"},
+      {es:"¿De dónde eres?",en:"Where are you from?",emoji:"🌎"},
+      {es:"¿Qué haces?",en:"What do you do?",emoji:"💼"},
+      {es:"¿Cuántos años tienes?",en:"How old are you?",emoji:"🎂"},
+      {es:"¿Qué te gusta hacer?",en:"What do you like to do?",emoji:"🎯"},
+      {es:"A mí también",en:"Me too",emoji:"🙌"},
+      {es:"Qué chévere",en:"How cool",emoji:"😎"},
+      {es:"Qué gusto verte",en:"Nice to see you",emoji:"😊"},
+      {es:"¿Quieres venir?",en:"Do you want to come?",emoji:"📩"},
+      {es:"Hagamos un plan",en:"Let’s make a plan",emoji:"📅"},
+      {es:"Te presento a…",en:"Let me introduce you to…",emoji:"🤝"},
+      {es:"Esta es mi amiga",en:"This is my friend",emoji:"👯"},
+      {es:"¿Me das tu número?",en:"Can I have your number?",emoji:"📞"},
+      {es:"Sígueme en Instagram",en:"Follow me on Instagram",emoji:"📸"},
+      {es:"Escríbeme",en:"Text me",emoji:"💬"},
+      {es:"Hablemos",en:"Let’s talk",emoji:"🗣️"},
+      {es:"Qué buena energía",en:"Great energy",emoji:"✨"},
+      {es:"Me caes bien",en:"I like you (friendly)",emoji:"🙂"},
+      {es:"Nos vemos luego",en:"See you later",emoji:"👋"}
+    ]
+  },
+  {
+    key:"fitness",
+    label:"🏋️ Fitness & gym",
+    pro:true,
+    items:[
+      {es:"Gimnasio",en:"Gym",emoji:"🏋️"},
+      {es:"Entrenar",en:"Train / work out",emoji:"💪"},
+      {es:"Ejercicio",en:"Exercise",emoji:"🏃"},
+      {es:"Pesas",en:"Weights",emoji:"🏋️"},
+      {es:"Cinta",en:"Treadmill",emoji:"🏃"},
+      {es:"Estirar",en:"Stretch",emoji:"🧘"},
+      {es:"Calentar",en:"Warm up",emoji:"🔥"},
+      {es:"Rutina",en:"Routine",emoji:"📋"},
+      {es:"Repeticiones",en:"Reps",emoji:"🔁"},
+      {es:"Series",en:"Sets",emoji:"📦"},
+      {es:"Fuerza",en:"Strength",emoji:"💪"},
+      {es:"Resistencia",en:"Endurance",emoji:"🫀"},
+      {es:"Sudor",en:"Sweat",emoji:"💦"},
+      {es:"Duele",en:"It hurts",emoji:"😖"},
+      {es:"Descanso",en:"Rest",emoji:"🛌"},
+      {es:"Proteína",en:"Protein",emoji:"🥚"},
+      {es:"Saludable",en:"Healthy",emoji:"🥗"},
+      {es:"Meta",en:"Goal",emoji:"🎯"},
+      {es:"Progreso",en:"Progress",emoji:"📈"},
+      {es:"Vamos con toda",en:"Let’s go all in",emoji:"🚀"}
+    ]
+  },
+  {
+    key:"quotes",
+    label:"💬 Quotes & motivation (useful phrases)",
+    pro:true,
+    items:[
+      {es:"Un día a la vez",en:"One day at a time",emoji:"🌤️"},
+      {es:"Todo va a estar bien",en:"Everything will be okay",emoji:"🫶"},
+      {es:"Tú puedes",en:"You can do it",emoji:"💪"},
+      {es:"Paso a paso",en:"Step by step",emoji:"👣"},
+      {es:"No te rindas",en:"Don’t give up",emoji:"🔥"},
+      {es:"Confía en ti",en:"Trust yourself",emoji:"✨"},
+      {es:"Sigue adelante",en:"Keep going",emoji:"➡️"},
+      {es:"Qué orgullo",en:"So proud",emoji:"🏆"},
+      {es:"Lo lograste",en:"You did it",emoji:"✅"},
+      {es:"Respira",en:"Breathe",emoji:"🌬️"},
+      {es:"Con calma",en:"Take it easy",emoji:"🧘"},
+      {es:"Gracias por tu ayuda",en:"Thanks for your help",emoji:"🙏"},
+      {es:"Qué buena vibra",en:"Great vibes",emoji:"🌈"},
+      {es:"Me alegra verte",en:"Happy to see you",emoji:"😊"},
+      {es:"Qué lindo detalle",en:"Such a nice gesture",emoji:"🎁"},
+      {es:"Todo suma",en:"Everything counts",emoji:"➕"},
+      {es:"Vamos poco a poco",en:"Let’s go little by little",emoji:"🐢"},
+      {es:"Valió la pena",en:"It was worth it",emoji:"💛"},
+      {es:"Lo mejor está por venir",en:"The best is yet to come",emoji:"🌟"},
+      {es:"Hoy es un buen día",en:"Today is a good day",emoji:"☀️"}
+    ]
+  }
+];
+
+/** ===================== STATE + STORAGE ===================== */
+const LS = {
+  proUnlocked: "bevocab_proUnlocked",
+  selectedCat: "bevocab_selectedCategory",
+  indexes: "bevocab_indexes",
+  favorites: "bevocab_favorites",
+  streak: "bevocab_streak",
+  streakDate: "bevocab_streakDate"
+};
+
+let proUnlocked = localStorage.getItem("bebob_pro") === "true" || localStorage.getItem(LS.proUnlocked) === "true";
+let indexes = JSON.parse(localStorage.getItem(LS.indexes) || "{}");
+let favorites = JSON.parse(localStorage.getItem(LS.favorites) || "[]");
+let paidJustNow = false;
+let currentItemId = null;
+
+/** ===================== MENU ===================== */
+function openMenu() {
+  const ov = document.getElementById("menuOverlay");
+  ov.classList.add("open");
+  ov.setAttribute("aria-hidden","false");
+  buildMenuCatList();
+}
+function closeMenu() {
+  const ov = document.getElementById("menuOverlay");
+  ov.classList.remove("open");
+  ov.setAttribute("aria-hidden","true");
+}
+document.getElementById("menuOverlay")?.addEventListener("click", e => {
+  if (e.target === document.getElementById("menuOverlay")) closeMenu();
+});
+
+/** ===================== UI HELPERS ===================== */
+function updateCatLabel(label) {
+  const el = document.getElementById("catLabel");
+  if (el) el.textContent = label;
+}
+function updateProgressBar(current, total) {
+  const fill = document.getElementById("progressFill");
+  if (fill) fill.style.width = (total > 0 ? ((current + 1) / total) * 100 : 5) + "%";
+}
+function updateSaveBtn(saved) {
+  const btn = document.getElementById("bottomSave");
+  if (!btn) return;
+  btn.textContent = saved ? "★" : "☆";
+  btn.classList.toggle("saved", saved);
+}
+function showBottomBar(visible) {
+  const bar = document.getElementById("bottomBar");
+  if (bar) bar.style.display = visible ? "flex" : "none";
+}
+
+/** ===================== STREAK ===================== */
+function getTodayStr(){ return new Date().toISOString().slice(0,10); }
+
+function updateStreak(){
+  const today = getTodayStr();
+  const lastDate = localStorage.getItem(LS.streakDate) || "";
+  let streak = parseInt(localStorage.getItem(LS.streak) || "0", 10);
+
+  if (lastDate === today) {
+    // Already visited today — streak unchanged
+  } else {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    if (lastDate === yesterday) {
+      streak += 1; // Consecutive day
+    } else {
+      streak = 1; // Streak broken — restart
+    }
+    localStorage.setItem(LS.streak, String(streak));
+    localStorage.setItem(LS.streakDate, today);
+  }
+  return streak;
+}
+
+function renderStreak(){
+  const streak = updateStreak();
+  const el = document.getElementById("streakChip");
+  if (!el) return;
+  el.textContent = `🔥 ${streak}`;
+  el.style.display = streak > 0 ? "inline-block" : "none";
+}
+
+const select = document.getElementById("categorySelect");
+const content = document.getElementById("content");
+const authModal = document.getElementById("authModal");
+const authCloseBtn = document.getElementById("authCloseBtn");
+const toastEl = document.getElementById("toast");
+
+let _toastTimer = null;
+function showToast(msg, durationMs = 3500){
+  if (!toastEl) return;
+  clearTimeout(_toastTimer);
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  _toastTimer = setTimeout(() => toastEl.classList.remove("show"), durationMs);
+}
+
+/** ===================== PAYMENT RETURN ===================== */
+(function handlePaymentReturn(){
+  const url = new URL(window.location.href);
+  const paid = url.searchParams.get("paid");
+
+  if (paid === "1") {
+    paidJustNow = true;
+    proUnlocked = true;
+    localStorage.setItem("bebob_pro", "true");
+    localStorage.setItem(LS.proUnlocked, "true");
+
+    url.searchParams.delete("paid");
+    window.history.replaceState({}, "", url.toString());
+
+    // Show success toast after DOM is ready
+    setTimeout(() => showToast("🎉 PRO unlocked! BeVocab + BeConjugations + BeEnglish activated."), 600);
+  }
+})();
+
+/** ===================== HELPERS ===================== */
+function slugify(s){
+  return (s || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/(^-|-$)/g,"");
+}
+
+function makeId(catKey, item){ return `${catKey}:${slugify(item.es)}`; }
+function isUnlockedCategory(cat){ return !cat.pro || proUnlocked; }
+
+function getCategoryByKey(key){
+  if (key === "favorites") return { key:"favorites", label:"⭐ Favorites", pro:false, items:[] };
+  return categories.find(c => c.key === key) || categories[0];
+}
+
+function saveState(){
+  localStorage.setItem(LS.proUnlocked, String(proUnlocked));
+  localStorage.setItem(LS.indexes, JSON.stringify(indexes));
+  localStorage.setItem(LS.favorites, JSON.stringify(favorites));
+}
+
+function isFavorite(itemId){ return favorites.includes(itemId); }
+
+function toggleFavorite(itemId){
+  if (isFavorite(itemId)) favorites = favorites.filter(id => id !== itemId);
+  else favorites.push(itemId);
+  saveState();
+}
+
+function getFavoritesItems(){
+  const items = [];
+  for (const cat of categories){
+    if (!isUnlockedCategory(cat)) continue;
+    for (const it of cat.items){
+      const id = makeId(cat.key, it);
+      if (isFavorite(id)){
+        items.push({ ...it, __id:id, __catKey:cat.key, __catLabel:cat.label });
+      }
+    }
+  }
+  return items;
+}
+
+function getProCount(){
+  return categories.filter(c => c.pro).length;
+}
+
+function getProSummaryHTML(){
+  const proCount = getProCount();
+  return `
+    <div class="pill">Unlock ${proCount} PRO categories</div>
+    <ul class="pro-summary">
+      <li>✅ Full BeVocab library — all categories unlocked</li>
+      <li>✅ Full BeConjugations — all 19 tenses</li>
+      <li>✅ Full BeEnglish — all categories unlocked</li>
+      <li>⭐ Save favorites and review anytime</li>
+    </ul>
+  `;
+}
+
+/** ===================== SUPABASE PROFILE SYNC ===================== */
+async function syncProfileToSupabase(user){
+  if (!supabaseClient || !user) return;
+  const email = user.email;
+  try {
+    // Try by user_id first
+    let { data: existing } = await supabaseClient
+      .from("profiles")
+      .select("id, user_id, email, pro_unlocked, pro_conjugations, pro_english")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    // Fall back to email match (migrating from Clerk)
+    if (!existing && email) {
+      const { data: byEmail } = await supabaseClient
+        .from("profiles")
+        .select("id, user_id, email, pro_unlocked, pro_conjugations, pro_english")
+        .eq("email", email)
+        .maybeSingle();
+      if (byEmail) {
+        await supabaseClient.from("profiles").update({ user_id: user.id }).eq("id", byEmail.id);
+        existing = { ...byEmail, user_id: user.id };
+      }
+    }
+
+    if (!existing) {
+      await supabaseClient.from("profiles").insert({
+        user_id: user.id, email,
+        pro_unlocked: proUnlocked, pro_conjugations: proUnlocked, pro_english: proUnlocked
+      });
+      return;
+    }
+
+    // Restore from any pro column — it's a bundle, any one means all
+    if (!proUnlocked && (existing.pro_unlocked || existing.pro_conjugations || existing.pro_english)) {
+      proUnlocked = true;
+      localStorage.setItem("bebob_pro", "true");
+      localStorage.setItem(LS.proUnlocked, "true");
+      saveState();
+      refreshDropdown();
+      render();
+      showToast("✅ PRO access restored from your account.");
+    }
+
+    // Write all 3 columns when pro (bundle)
+    if (proUnlocked && !existing.pro_unlocked) {
+      await supabaseClient.from("profiles")
+        .update({ pro_unlocked: true, pro_conjugations: true, pro_english: true })
+        .eq("user_id", user.id);
+    }
+  } catch (err) {
+    console.error("Supabase sync error:", err);
+  }
+}
+
+/** ===================== AUTH MODAL ===================== */
+let authMode = "signin";
+
+function openAuthModal(mode = "signin") {
+  authMode = mode;
+  authModal.classList.add("open");
+  authModal.setAttribute("aria-hidden", "false");
+  setAuthMode(authMode);
+}
+
+function closeAuthModal() {
+  authModal.classList.remove("open");
+  authModal.setAttribute("aria-hidden", "true");
+  hideAuthMsg();
+  document.getElementById("authForm")?.reset();
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  document.querySelectorAll(".auth-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === mode));
+  const btn = document.getElementById("authSubmitBtn");
+  const pwd = document.getElementById("authPassword");
+  if (btn) btn.textContent = mode === "signin" ? "Sign In" : "Create Account";
+  if (pwd) pwd.autocomplete = mode === "signin" ? "current-password" : "new-password";
+  hideAuthMsg();
+}
+
+function showAuthMsg(msg, type = "error") {
+  const el = document.getElementById("authMsg");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "auth-msg " + type;
+  el.style.display = "block";
+}
+
+function hideAuthMsg() {
+  const el = document.getElementById("authMsg");
+  if (el) el.style.display = "none";
+}
+
+authCloseBtn?.addEventListener("click", closeAuthModal);
+authModal?.addEventListener("click", (e) => { if (e.target === authModal) closeAuthModal(); });
+
+function openSignIn() { openAuthModal("signin"); }
+function openSignUp() { openAuthModal("signup"); }
+
+async function signOutUser() {
+  await supabaseClient.auth.signOut();
+  proUnlocked = false;
+  localStorage.removeItem(LS.proUnlocked);
+  localStorage.removeItem("bebob_pro");
+  renderAuthUI(null);
+  refreshDropdown();
+  render();
+}
+
+function renderAuthUI(user) {
+  const area = document.getElementById("menuUserArea");
+  if (!area) return;
+  if (user) {
+    const name = (user.email || "").split("@")[0] || "friend";
+    area.innerHTML = `
+      <div class="menu-user">👋 ${name}</div>
+      <button class="menu-item" id="logoutBtn" type="button">Log out</button>
+    `;
+    document.getElementById("logoutBtn")?.addEventListener("click", signOutUser);
+  } else {
+    area.innerHTML = `
+      <button class="menu-item" id="signInBtn" type="button">Sign in</button>
+      <button class="menu-item" id="signUpBtn" type="button">Create account</button>
+    `;
+    document.getElementById("signInBtn")?.addEventListener("click", () => { closeMenu(); openSignIn(); });
+    document.getElementById("signUpBtn")?.addEventListener("click", () => { closeMenu(); openSignUp(); });
+  }
+}
+
+async function initSupabaseAuth() {
+  if (!supabaseClient) return;
+
+  // Get existing session
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  renderAuthUI(user || null);
+  if (user) await syncProfileToSupabase(user);
+  if (!user && paidJustNow) {
+    setTimeout(() => showToast("Sign in to save your PRO access across devices."), 1200);
+  }
+
+  // Listen for auth state changes
+  supabaseClient.auth.onAuthStateChange(async (event, session) => {
+    if (event === "INITIAL_SESSION") return; // handled by getUser() above
+    const u = session?.user || null;
+    renderAuthUI(u);
+    if (u && (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")) {
+      await syncProfileToSupabase(u);
+      closeAuthModal();
+      refreshDropdown();
+      render();
+    }
+    if (event === "SIGNED_OUT") {
+      proUnlocked = false;
+      localStorage.removeItem(LS.proUnlocked);
+      localStorage.removeItem("bebob_pro");
+      refreshDropdown();
+      render();
+    }
+  });
+
+  // Auth form tabs
+  document.querySelectorAll(".auth-tab").forEach(tab => {
+    tab.addEventListener("click", () => setAuthMode(tab.dataset.tab));
+  });
+
+  // Auth form submission
+  document.getElementById("authForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const btn = document.getElementById("authSubmitBtn");
+    btn.disabled = true;
+    btn.textContent = "...";
+    hideAuthMsg();
+
+    let error;
+    if (authMode === "signup") {
+      ({ error } = await supabaseClient.auth.signUp({ email, password }));
+      if (!error) {
+        showAuthMsg("Check your email for a confirmation link!", "success");
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+        return;
+      }
+    } else {
+      ({ error } = await supabaseClient.auth.signInWithPassword({ email, password }));
+    }
+
+    if (error) showAuthMsg(error.message);
+    btn.disabled = false;
+    btn.textContent = authMode === "signin" ? "Sign In" : "Create Account";
+  });
+
+  // Forgot password
+  document.getElementById("authForgotBtn")?.addEventListener("click", async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    if (!email) { showAuthMsg("Enter your email address first."); return; }
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+    if (!error) showAuthMsg("Password reset email sent! Check your inbox.", "success");
+    else showAuthMsg(error.message);
+  });
+}
+
+/** ===================== DROPDOWN + MENU CATEGORIES ===================== */
+function refreshDropdown(){
+  select.innerHTML = "";
+
+  const favOpt = document.createElement("option");
+  favOpt.value = "favorites";
+  favOpt.textContent = "⭐ Favorites";
+  select.appendChild(favOpt);
+
+  categories.forEach(cat => {
+    const option = document.createElement("option");
+    const locked = cat.pro && !proUnlocked;
+    option.value = cat.key;
+    option.textContent = cat.label + (locked ? " 🔒" : "");
+    select.appendChild(option);
+  });
+
+  const saved = localStorage.getItem(LS.selectedCat) || categories[0].key;
+  select.value = getCategoryByKey(saved).key;
+}
+
+function buildMenuCatList() {
+  const list = document.getElementById("menuCatList");
+  if (!list) return;
+  let html = `<button class="menu-item${currentCategory.key === "favorites" ? " active" : ""}" onclick="selectCatFromMenu('favorites')" type="button">⭐ Favorites</button>`;
+  categories.forEach(cat => {
+    const locked = cat.pro && !proUnlocked;
+    const active = currentCategory.key === cat.key;
+    html += `<button class="menu-item${active ? " active" : ""}" onclick="selectCatFromMenu('${cat.key}')" type="button">${cat.label}${locked ? '<span class="item-lock">PRO</span>' : ""}</button>`;
+  });
+  list.innerHTML = html;
+}
+
+function selectCatFromMenu(key) {
+  select.value = key;
+  select.dispatchEvent(new Event("change"));
+  closeMenu();
+}
+
+/** ===================== NAV + RENDER ===================== */
+let currentCategory = getCategoryByKey(localStorage.getItem(LS.selectedCat) || categories[0].key);
+let index = Number.isFinite(indexes[currentCategory.key]) ? indexes[currentCategory.key] : 0;
+
+select.addEventListener("change", () => {
+  currentCategory = getCategoryByKey(select.value);
+  index = Number.isFinite(indexes[currentCategory.key]) ? indexes[currentCategory.key] : 0;
+  localStorage.setItem(LS.selectedCat, currentCategory.key);
+  render();
+});
+
+function saveIndex(){
+  indexes[currentCategory.key] = index;
+  saveState();
+}
+
+function renderPaywall(){
+  content.innerHTML = `
+    <div class="lock-box">
+      <h2>🔒 PRO Content</h2>
+      <p>Unlock <b>BeVocab + BeConjugations + BeEnglish</b> for <b>$9.99/year</b> — cancel anytime.</p>
+      ${getProSummaryHTML()}
+      <button class="unlock-btn" id="unlockBtn" type="button">Unlock Everything – $9.99/year</button>
+      <div class="note">One payment. All three apps. Activates automatically.</div>
+    </div>
+  `;
+  document.getElementById("unlockBtn")?.addEventListener("click", unlock);
+}
+
+function renderFavorites(){
+  const favItems = getFavoritesItems();
+  if (favItems.length === 0){
+    content.innerHTML = `
+      <div class="lock-box">
+        <h2>⭐ Favorites</h2>
+        <p>No saved words yet.</p>
+        <div class="note">Open any category and tap <b>Save ⭐</b>.</div>
+      </div>
+    `;
+    return;
+  }
+  if (index >= favItems.length) index = 0;
+  const item = favItems[index];
+  const id = item.__id;
+  const saved = isFavorite(id);
+  content.innerHTML = `
+    <div class="card">
+      <div class="cat-chip">${item.__catLabel}</div>
+      <div class="word">${item.es}</div>
+      <button class="speak-btn" id="speakBtn" type="button">🔊 Listen</button>
+      <div class="emoji">${item.emoji}</div>
+      <div class="translation">${item.en}</div>
+      <div class="controls">
+        <button class="btn btn-primary" id="prevBtn" type="button">Previous</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">Next</button>
+        <button class="btn ${saved ? "btn-saved" : "btn-secondary"}" id="saveBtn" type="button">${saved ? "Saved ⭐" : "Save ⭐"}</button>
+      </div>
+      <div class="small">${index+1} / ${favItems.length}</div>
+    </div>
+  `;
+  document.getElementById("speakBtn")?.addEventListener("click", () => speakWord(item.es));
+  document.getElementById("prevBtn")?.addEventListener("click", prev);
+  document.getElementById("nextBtn")?.addEventListener("click", next);
+  document.getElementById("saveBtn")?.addEventListener("click", () => toggleFavFromUI(id));
+}
+
+function render(){
+  if (currentCategory.key === "favorites"){ renderFavorites(); return; }
+  if (currentCategory.pro && !proUnlocked){ renderPaywall(); return; }
+
+  if (index >= currentCategory.items.length) index = 0;
+  const item = currentCategory.items[index];
+  const id = makeId(currentCategory.key, item);
+  const saved = isFavorite(id);
+
+  content.innerHTML = `
+    <div class="card">
+      <div class="word">${item.es}</div>
+      <button class="speak-btn" id="speakBtn" type="button">🔊 Listen</button>
+      <div class="emoji">${item.emoji}</div>
+      <div class="translation">${item.en}</div>
+      <div class="controls">
+        <button class="btn btn-primary" id="prevBtn" type="button">Previous</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">Next</button>
+        <button class="btn ${saved ? "btn-saved" : "btn-secondary"}" id="saveBtn" type="button">${saved ? "Saved ⭐" : "Save ⭐"}</button>
+      </div>
+      <div class="small">${index+1} / ${currentCategory.items.length}</div>
+    </div>
+  `;
+  document.getElementById("speakBtn")?.addEventListener("click", () => speakWord(item.es));
+  document.getElementById("prevBtn")?.addEventListener("click", prev);
+  document.getElementById("nextBtn")?.addEventListener("click", next);
+  document.getElementById("saveBtn")?.addEventListener("click", () => toggleFavFromUI(id));
+}
+
+function prev(){
+  const len = (currentCategory.key === "favorites")
+    ? getFavoritesItems().length
+    : currentCategory.items.length;
+
+  if (len <= 0) return;
+  if (index > 0) index--;
+  saveIndex();
+  render();
+}
+
+function next(){
+  const len = (currentCategory.key === "favorites")
+    ? getFavoritesItems().length
+    : currentCategory.items.length;
+
+  if (len <= 0) return;
+  if (index < len - 1) index++;
+  saveIndex();
+  render();
+}
+
+function toggleFavFromUI(id){
+  toggleFavorite(id);
+  render();
+}
+
+function unlock(){
+  if (!STRIPE_LINK || STRIPE_LINK.includes("PASTE_")) {
+    alert("Paste your Stripe Payment Link first.");
+    return;
+  }
+  window.location.href = STRIPE_LINK;
+}
+
+/** ===================== ONBOARDING ===================== */
+(function initOnboarding(){
+  const modal = document.getElementById("onboardingModal");
+  const btn = document.getElementById("onboardingCloseBtn");
+  if (!modal || !btn) return;
+
+  if (!localStorage.getItem("bevocab_onboarded")) {
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  btn.addEventListener("click", () => {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    localStorage.setItem("bevocab_onboarded", "1");
+  });
+})();
+
+/** ===================== AUDIO ===================== */
+let _voices = [];
+function _loadVoices(){ _voices = window.speechSynthesis?.getVoices() || []; }
+if (window.speechSynthesis){
+  _loadVoices();
+  window.speechSynthesis.addEventListener("voiceschanged", _loadVoices);
+}
+
+function getBestSpanishVoice(){
+  const priority = ["es-CO","es-419","es-MX","es-US","es-ES","es"];
+  for (const code of priority){
+    const v = _voices.find(v => v.lang === code);
+    if (v) return v;
+  }
+  return _voices.find(v => v.lang.startsWith("es")) || null;
+}
+
+function speakWord(text){
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const voice = getBestSpanishVoice();
+  if (voice) utter.voice = voice;
+  utter.lang = "es-CO";
+  utter.rate = 0.82;
+  utter.pitch = 1.0;
+  window.speechSynthesis.speak(utter);
+}
+
+/** ===================== FIRST LOAD ===================== */
+refreshDropdown();
+render();
+renderStreak();
+initSupabaseAuth();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

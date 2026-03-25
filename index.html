@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>bebob – Real-life Spanish & English Vocabulary</title>
+<meta name="description" content="Learn Spanish and English the way people actually speak it. Real-life vocabulary, Colombian slang, phrasal verbs, and verb conjugations. Taught by Isabel, a native Colombian woman from Medellín." />
+<meta name="keywords" content="learn Spanish, Colombian Spanish, Medellín Spanish, paisa accent, paisa Spanish, Colombian woman teacher, Spanish vocabulary, English for Spanish speakers, learn English, Spanish slang, Colombian slang, phrasal verbs, Spanish conjugations, language learning, learn Spanish with a Colombian" />
+<meta name="author" content="Isabel Roman" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mybebob.com/" />
+<meta property="og:title" content="bebob – Real-life Spanish & English Vocabulary" />
+<meta property="og:description" content="Learn Spanish and English the way people actually speak it." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mybebob.com/" />
+<meta property="og:image" content="https://mybebob.com/bebob.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="bebob – Real-life Spanish & English Vocabulary" />
+<meta name="twitter:description" content="Learn Spanish and English the way people actually speak it." />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="nav.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+:root{
+  --red:       #E8635A;
+  --red-light: #FEF0EF;
+  --red-mid:   #F4A9A5;
+  --bg:        #ffffff;
+  --text:      #1a1a1a;
+  --soft:      #6b6b6b;
+  --border:    rgba(0,0,0,.08);
+  --shadow:    0 6px 32px rgba(232,99,90,.10);
+  --radius:    20px;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  font-family:'Nunito', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  opacity:0;
+  transition:opacity .28s ease;
+}
+body.visible{ opacity:1; }
+body.fade-out{ opacity:0; }
+
+/* ── FLOATING HOME HEADER ── */
+.home-header{
+  position:fixed;
+  top:12px; left:16px; right:16px;
+  z-index:300;
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 4px 4px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.05);
+  border:1px solid rgba(0,0,0,.06);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  min-height:62px;
+  gap:12px;
+}
+.home-logo{
+  display:flex;
+  align-items:center;
+  text-decoration:none;
+  flex-shrink:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.home-logo img{
+  height:64px;
+  width:auto;
+  display:block;
+  background:transparent;
+  mix-blend-mode:multiply;
+}
+.home-nav-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.home-lang-btn{
+  font-family:'Nunito',sans-serif;
+  font-size:12px;
+  font-weight:800;
+  color:#6b6b6b;
+  background:none;
+  border:1.5px solid rgba(0,0,0,.10);
+  padding:6px 11px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:border-color .15s, color .15s;
+  white-space:nowrap;
+  letter-spacing:.2px;
+}
+.home-lang-btn:hover{ border-color:var(--red); color:var(--red); }
+.home-auth-btns{ display:flex; align-items:center; gap:6px; }
+.home-btn-ghost{
+  font-family:'Nunito',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  color:var(--red);
+  background:none;
+  border:1.5px solid var(--red);
+  border-radius:12px;
+  padding:8px 16px;
+  cursor:pointer;
+  transition:background .15s;
+  white-space:nowrap;
+  text-decoration:none;
+  letter-spacing:.2px;
+}
+.home-btn-ghost:hover{ background:var(--red-light); }
+.home-btn-solid{
+  font-family:'Nunito',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  color:#fff;
+  background:var(--red);
+  border:1.5px solid var(--red);
+  border-radius:12px;
+  padding:8px 18px;
+  cursor:pointer;
+  transition:opacity .15s;
+  white-space:nowrap;
+  text-decoration:none;
+  letter-spacing:.2px;
+}
+.home-btn-solid:hover{ opacity:.88; }
+.home-user-area{ display:none; align-items:center; gap:8px; }
+.home-user-chip{
+  font-size:13px;
+  font-weight:800;
+  color:var(--red);
+  background:var(--red-light);
+  padding:5px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+  max-width:140px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* ── AUTH MODAL ── */
+.home-modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  z-index:400;
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+.home-modal{
+  display:none;
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  z-index:401;
+  background:#fff;
+  border-radius:24px;
+  padding:36px 28px 28px;
+  width:min(380px,92vw);
+  box-shadow:0 20px 60px rgba(0,0,0,.14);
+  text-align:center;
+}
+.home-modal-close{
+  position:absolute;
+  top:14px; right:14px;
+  background:none;
+  border:none;
+  font-size:18px;
+  color:#aaa;
+  cursor:pointer;
+  width:32px; height:32px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .15s;
+}
+.home-modal-close:hover{ background:#f4f4f4; color:#555; }
+.home-modal h3{
+  font-size:20px;
+  font-weight:900;
+  margin:0 0 4px;
+  color:var(--text);
+}
+.home-modal-sub{
+  font-size:14px;
+  font-weight:600;
+  color:var(--soft);
+  margin:0 0 22px;
+}
+.home-modal-input{
+  display:block;
+  width:100%;
+  padding:13px 15px;
+  margin-bottom:10px;
+  font-family:'Nunito',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  outline:none;
+  transition:border-color .15s;
+  background:#fafafa;
+}
+.home-modal-input:focus{ border-color:var(--red); background:#fff; }
+.home-modal-error{
+  font-size:12px;
+  font-weight:700;
+  color:var(--red);
+  min-height:18px;
+  margin:2px 0 10px;
+  text-align:left;
+}
+.home-modal-submit{
+  display:block;
+  width:100%;
+  margin-top:4px;
+  padding:13px;
+  font-size:15px;
+}
+.home-modal-switch{
+  margin-top:16px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--soft);
+}
+.home-modal-switch button{
+  background:none;
+  border:none;
+  color:var(--red);
+  font-family:'Nunito',sans-serif;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  padding:0;
+  margin-left:4px;
+}
+.home-modal-forgot{
+  display:block;
+  text-align:right;
+  font-size:12px;
+  font-weight:700;
+  color:var(--soft);
+  text-decoration:underline;
+  text-underline-offset:2px;
+  cursor:pointer;
+  margin:-4px 0 12px;
+  background:none;
+  border:none;
+  font-family:'Nunito',sans-serif;
+}
+.home-modal-forgot:hover{ color:var(--red); }
+
+/* ── HERO ── */
+.hero{
+  text-align:center;
+  padding:96px 24px 20px;
+  max-width:600px;
+  margin:0 auto;
+}
+.hero h1{
+  font-size:clamp(26px, 5vw, 40px);
+  font-weight:900;
+  line-height:1.2;
+  color:var(--text);
+  margin-bottom:14px;
+  letter-spacing:-.5px;
+}
+.hero h1 span{ color:var(--red); }
+.hero-sub{
+  font-size:20px;
+  font-weight:600;
+  color:var(--soft);
+  line-height:1.6;
+  margin-bottom:36px;
+}
+
+/* ── CHOICE BUTTONS ── */
+.choice-row{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.choice-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Nunito',sans-serif;
+  font-size:17px;
+  font-weight:900;
+  padding:18px 50px;
+  border-radius:18px;
+  border:1px solid transparent;
+  cursor:pointer;
+  text-decoration:none;
+  letter-spacing:.2px;
+  transition:transform .15s, box-shadow .15s, opacity .15s;
+  min-width:200px;
+  justify-content:center;
+}
+.choice-btn:hover{ transform:translateY(-3px); }
+.choice-es{
+  background:var(--red);
+  color:#fff;
+  box-shadow:0 2px 24px rgba(232,99,90,.28);
+}
+.choice-es:hover{ box-shadow:0 10px 32px rgba(232,99,90,.38); }
+.choice-en{
+  background:#fff;
+  color:var(--text);
+  border-color:var(--border);
+  box-shadow:0 4px 16px rgba(0,0,0,.06);
+}
+.choice-en:hover{ border-color:var(--red-mid); box-shadow:0 8px 24px rgba(0,0,0,.10); }
+.choice-flag{ font-size:22px; }
+
+/* ── ABOUT ── */
+.about{
+  border-top:1px solid var(--border);
+  padding:48px 24px 52px;
+}
+.about-inner{
+  max-width:540px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+}
+.about-photo{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--red-light);
+  margin-bottom:22px;
+  flex-shrink:0;
+}
+.about-photo-placeholder{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  background:var(--red-light);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:38px;
+  margin-bottom:22px;
+  flex-shrink:0;
+}
+.about-text{ width:100%; }
+.about-text h2{
+  font-size:20px;
+  font-weight:900;
+  margin-bottom:18px;
+  text-align:center;
+}
+.about-text p{
+  font-size:16px;
+  font-weight:600;
+  color:var(--soft);
+  line-height:1.8;
+  margin-bottom:16px;
+}
+.about-text p:last-of-type{ margin-bottom:24px; }
+.about-highlight{
+  color:var(--text) !important;
+  font-weight:700 !important;
+}
+.book-btn{
+  display:inline-block;
+  background:var(--red);
+  color:#fff;
+  font-family:'Nunito',sans-serif;
+  font-size:16px;
+  font-weight:800;
+  padding:11px 22px;
+  border-radius:12px;
+  text-decoration:none;
+  letter-spacing:.2px;
+  transition:opacity .15s;
+}
+.book-btn:hover{ opacity:.88; }
+.about-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+.book-note{
+  font-size:15px;
+  font-weight:700;
+  color:var(--soft);
+}
+.social-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:17px;
+  font-weight:700;
+  color:var(--red);
+  text-decoration:none;
+  transition:opacity .15s;
+}
+.social-link:hover{ opacity:.75; }
+
+/* ── FOOTER ── */
+footer{
+  background:#fff;
+  border-top:1px solid var(--border);
+  padding:20px 24px;
+  text-align:center;
+}
+footer img{ width:42px; height:auto; opacity:.7; margin:0 auto 8px; display:block; }
+footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3px; text-transform:uppercase; }
+.footer-copy{ font-size:11px; font-weight:600; color:var(--soft); text-transform:none; letter-spacing:0; margin-top:6px; opacity:.75; }
+.manage-link{
+  display:inline-block;
+  margin-top:8px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--soft);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.manage-link:hover{ color:var(--red); }
+
+@media(max-width:700px){
+  .hero{ padding:88px 20px 28px; }
+  .choice-btn{ min-width:100%; }
+  .about-meta{ justify-content:center; }
+  .home-header{ left:10px; right:10px; top:8px; padding:0 14px; min-height:56px; }
+  .home-logo img{ height:36px; }
+  .home-btn-ghost,.home-btn-solid{ padding:7px 12px; font-size:13px; }
+  .home-lang-btn{ padding:5px 8px; font-size:11px; }
+  .home-user-chip{ max-width:90px; font-size:12px; }
+}
+@media(max-width:360px){
+  .home-lang-btn{ display:none; }
+  .home-nav-right{ gap:5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="home-header">
+  <a class="home-logo" href="index.html"><img src="bebob.png" alt="bebob" /></a>
+  <div class="home-nav-right">
+    <button class="home-lang-btn" id="langToggle" onclick="toggleLang()">EN | ES</button>
+    <div class="home-auth-btns" id="homeAuthBtns">
+      <button class="home-btn-ghost" onclick="openHomeAuth('signin')">Login</button>
+      <button class="home-btn-solid" onclick="openHomeAuth('signup')">Sign up</button>
+    </div>
+    <div class="home-user-area" id="homeUserArea">
+      <span class="home-user-chip" id="homeUserChip"></span>
+      <a class="home-btn-solid go" href="spanish-hub.html">Open app →</a>
+      <button class="home-btn-ghost" onclick="homeSignOut()">Log out</button>
+    </div>
+  </div>
+</header>
+
+<!-- AUTH MODAL -->
+<div class="home-modal-overlay" id="homeModalOverlay" onclick="closeHomeAuth()"></div>
+<div class="home-modal" id="homeModal">
+  <button class="home-modal-close" onclick="closeHomeAuth()">✕</button>
+  <h3 id="homeModalTitle">Sign in to bebob</h3>
+  <p class="home-modal-sub" id="homeModalSub">Welcome back</p>
+  <input type="email" class="home-modal-input" id="homeAuthEmail" placeholder="Email" autocomplete="email" />
+  <input type="password" class="home-modal-input" id="homeAuthPwd" placeholder="Password" autocomplete="current-password" />
+  <button class="home-modal-forgot" id="homeModalForgot" onclick="sendHomeReset()">Forgot password?</button>
+  <p class="home-modal-error" id="homeAuthError"></p>
+  <button class="home-btn-solid home-modal-submit" id="homeAuthSubmit" onclick="submitHomeAuth()">Sign in</button>
+  <p class="home-modal-switch">
+    <span id="homeModalSwitchText">Don't have an account?</span>
+    <button onclick="switchHomeAuthMode()">Sign up</button>
+  </p>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 data-key="hero-h1">What do you want <span>to learn?</span></h1>
+  <p class="hero-sub" data-key="hero-sub">Real vocabulary. Real conversation. No fluff.</p>
+  <div class="choice-row">
+    <a class="choice-btn choice-es go" href="spanish-hub.html">
+      <span class="choice-flag">🇨🇴</span>
+      <span data-key="cta-es">Learn Spanish</span>
+    </a>
+    <a class="choice-btn choice-en go" href="english-hub.html">
+      <span class="choice-flag">🇺🇸</span>
+      <span data-key="cta-en">Learn English</span>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <img class="about-photo" src="isabel.jpg" alt="Isabel Roman"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div class="about-photo-placeholder" style="display:none;">👩</div>
+    <div class="about-text">
+      <h2 data-key="about-h2">Hi, I'm Isabel 🇨🇴</h2>
+      <p data-key="about-p2">I'm a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner — excitement, frustration, and the moment it finally clicks.</p>
+      <p class="about-highlight" data-key="about-p3">Based on my teaching experience, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.</p>
+      <p data-key="about-p4">Outside of teaching, I'm into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach, calm, open, and genuinely human. Feel at home in new conversations. I'm here to help you get there.</p>
+      <a class="book-btn" data-key="book-btn" href="https://wa.me/17824095620?text=Hi%20Isabel!%20I'd%20like%20to%20book%20a%2050-minute%20conversation%20session." target="_blank">💬 Book a session — $25</a>
+      <div class="about-meta">
+        <span class="book-note" data-key="book-note">50 min · video call</span>
+        <a class="social-link" href="https://www.instagram.com/mybebob?igsh=aTExMms5NTZtM2tu&utm_source=qr" target="_blank">
+          <i class="fab fa-instagram"></i> @mybebob
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="bebob.png" alt="bebob" />
+  <p>mybebob.com</p>
+  <a class="manage-link" data-key="footer-manage" href="https://billing.stripe.com/p/login/dRm6oH7Ak8ce71F8KXdUY00" target="_blank">Manage or cancel subscription</a>
+  <p class="footer-copy" data-key="footer-copy">Bebob 2026 © All rights reserved</p>
+</footer>
+
+<script>
+const T = {
+  en: {
+    'hero-h1':      'What do you want <span>to learn?</span>',
+    'hero-sub':     'Real vocabulary. Real conversation. No fluff.',
+    'cta-es':       'Learn Spanish',
+    'cta-en':       'Learn English',
+    'about-h2':     'Hi, I\'m Isabel 🇨🇴',
+    'about-p1':     'Languages have always been my way of connecting with people and I love helping others find that confidence too.',
+    'about-p2':     'I\'m a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner — excitement, frustration, and the moment it finally clicks.',
+    'about-p3':     'Based on my teaching experience, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.',
+    'about-p4':     'Outside of teaching, I\'m into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach, calm, open, and genuinely human. Feel at home in new conversations. I\'m here to help you get there.',
+    'book-btn':     '💬 Book a session — $25',
+    'book-note':    '50 min · video call',
+    'footer-manage':'Manage or cancel subscription',
+    'footer-copy':  'Bebob 2026 © All rights reserved',
+  },
+  es: {
+    'hero-h1':      '¿Qué quieres <span>aprender?</span>',
+    'hero-sub':     'Vocabulario real. Conversación real. Sin relleno.',
+    'cta-es':       'Aprender español',
+    'cta-en':       'Aprender inglés',
+    'about-h2':     'Hola, soy Isabel 🇨🇴',
+    'about-p1':     'Los idiomas siempre han sido mi forma de conectar con las personas, y me encanta ayudar a otros a encontrar esa confianza también.',
+    'about-p2':     'Soy hablante nativa de español de Medellín, Colombia, y también hablo inglés, italiano básico y francés. Sé lo que se siente ser principiante — la emoción, la frustración, y el momento en que todo encaja.',
+    'about-p3':     'Basándome en mi experiencia como docente, creé esta app sencilla con frases y palabras prácticas que usas en el día a día, tanto en inglés como en español latinoamericano.',
+    'about-p4':     'Fuera de las clases, me gustan el yoga, la naturaleza, los animales y cualquier excusa para viajar. Esa curiosidad define cómo enseño: tranquila, abierta y genuinamente humana. Que las conversaciones nuevas se sientan como en casa. Estoy aquí para ayudarte a llegar.',
+    'book-btn':     '💬 Reservar sesión — $25',
+    'book-note':    '50 min · videollamada',
+    'footer-manage':'Gestionar o cancelar suscripción',
+    'footer-copy':  'Bebob 2026 © Todos los derechos reservados',
+  }
+};
+
+const LANG_KEY = 'bebob_lang';
+let lang = 'en';
+
+// Fade-out before navigating to hub pages
+document.querySelectorAll('a.go').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const href = a.href;
+    document.body.classList.add('fade-out');
+    setTimeout(() => { window.location.href = href; }, 220);
+  });
+});
+
+function applyLang(l) {
+  lang = l;
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = lang === 'es' ? 'ES | EN' : 'EN | ES';
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const v = T[lang][el.getAttribute('data-key')];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.documentElement.lang = lang;
+}
+
+function toggleLang() {
+  const next = lang === 'en' ? 'es' : 'en';
+  localStorage.setItem(LANG_KEY, next);
+  applyLang(next);
+}
+
+function detectLang() {
+  const saved = localStorage.getItem(LANG_KEY);
+  if (saved === 'es' || saved === 'en') return saved;
+  const browserLang = (navigator.language || navigator.languages?.[0] || '').toLowerCase();
+  if (browserLang.startsWith('es')) return 'es';
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const latamZones = [
+    'America/Bogota','America/Mexico_City','America/Lima','America/Buenos_Aires',
+    'America/Argentina','America/Santiago','America/Caracas','America/Guayaquil',
+    'America/La_Paz','America/Asuncion','America/Montevideo','America/Managua',
+    'America/Guatemala','America/Tegucigalpa','America/El_Salvador','America/Costa_Rica',
+    'America/Panama','America/Havana','America/Santo_Domingo','America/Cancun',
+    'America/Monterrey','America/Tijuana','America/Merida','America/Hermosillo',
+    'America/Mazatlan','America/Chihuahua','America/Matamoros','America/Bahia_Banderas',
+    'America/Puerto_Rico','America/Cayenne','America/Paramaribo',
+    'America/Guyana','America/Port-au-Prince'
+  ];
+  if (latamZones.some(z => tz.startsWith(z) || tz === z)) return 'es';
+  return 'en';
+}
+
+// ── SUPABASE AUTH ──
+const SUPABASE_URL  = "https://fqintwwhxpgdvefjyxnk.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxaW50d3doeHBnZHZlZmp5eG5rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxNzk1NDQsImV4cCI6MjA4ODc1NTU0NH0.FxMTbEUdvQ8BzGrZ1lY_aTgB1EUTbxMuYtgapiu5WQI";
+const sbHome = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON) : null;
+
+let homeAuthMode = 'signin';
+
+function openHomeAuth(mode) {
+  homeAuthMode = mode;
+  const isSignin = mode === 'signin';
+  document.getElementById('homeModalTitle').textContent = isSignin ? 'Sign in to bebob' : 'Create your account';
+  document.getElementById('homeModalSub').textContent   = isSignin ? 'Welcome back' : 'Start learning today';
+  document.getElementById('homeAuthSubmit').textContent = isSignin ? 'Sign in' : 'Create account';
+  document.getElementById('homeModalSwitchText').textContent = isSignin ? "Don't have an account?" : 'Already have an account?';
+  document.getElementById('homeModalForgot').style.display = isSignin ? 'block' : 'none';
+  document.getElementById('homeAuthError').textContent = '';
+  document.getElementById('homeModalOverlay').style.display = 'block';
+  document.getElementById('homeModal').style.display = 'block';
+  setTimeout(() => document.getElementById('homeAuthEmail')?.focus(), 80);
+}
+
+function closeHomeAuth() {
+  document.getElementById('homeModalOverlay').style.display = 'none';
+  document.getElementById('homeModal').style.display = 'none';
+}
+
+function switchHomeAuthMode() {
+  openHomeAuth(homeAuthMode === 'signin' ? 'signup' : 'signin');
+}
+
+async function submitHomeAuth() {
+  if (!sbHome) return;
+  const email = document.getElementById('homeAuthEmail').value.trim();
+  const pwd   = document.getElementById('homeAuthPwd').value;
+  const errEl = document.getElementById('homeAuthError');
+  const btn   = document.getElementById('homeAuthSubmit');
+  if (!email || !pwd) { errEl.textContent = 'Please fill in all fields.'; return; }
+  const originalText = btn.textContent;
+  btn.textContent = '...';
+  btn.disabled = true;
+  const fn = homeAuthMode === 'signin'
+    ? sbHome.auth.signInWithPassword({ email, password: pwd })
+    : sbHome.auth.signUp({ email, password: pwd });
+  const { error } = await fn;
+  btn.disabled = false;
+  if (error) {
+    errEl.textContent = error.message;
+    btn.textContent = originalText;
+  } else {
+    closeHomeAuth();
+    if (homeAuthMode === 'signup') {
+      showHomeToast('✅ Account created! Check your email to confirm.');
+    }
+  }
+}
+
+async function sendHomeReset() {
+  if (!sbHome) return;
+  const email = document.getElementById('homeAuthEmail').value.trim();
+  if (!email) { document.getElementById('homeAuthError').textContent = 'Enter your email first.'; return; }
+  const { error } = await sbHome.auth.resetPasswordForEmail(email);
+  document.getElementById('homeAuthError').style.color = error ? 'var(--red)' : '#22c55e';
+  document.getElementById('homeAuthError').textContent = error ? error.message : 'Reset email sent — check your inbox.';
+}
+
+async function homeSignOut() {
+  if (sbHome) await sbHome.auth.signOut();
+}
+
+function updateHomeUserUI(user) {
+  const name = user?.email?.split('@')[0] || '';
+  document.getElementById('homeUserChip').textContent = '👋 ' + name;
+  document.getElementById('homeUserArea').style.display = 'flex';
+  document.getElementById('homeAuthBtns').style.display = 'none';
+}
+
+function resetHomeUserUI() {
+  document.getElementById('homeUserArea').style.display = 'none';
+  document.getElementById('homeAuthBtns').style.display = 'flex';
+}
+
+function showHomeToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;z-index:999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2);';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  applyLang(detectLang());
+  requestAnimationFrame(() => document.body.classList.add('visible'));
+  if (!sbHome) return;
+  const { data: { user } } = await sbHome.auth.getUser();
+  if (user) updateHomeUserUI(user);
+  sbHome.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_IN')  updateHomeUserUI(session?.user);
+    if (event === 'SIGNED_OUT') resetHomeUserUI();
+  });
+});
+</script>
+</body>
+</html>
