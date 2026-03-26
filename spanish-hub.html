@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Learn Spanish – bebob</title>
+<meta name="description" content="Real Spanish vocabulary and conjugations. Phrases, slang, and every verb tense — taught by a native Colombian teacher." />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css" />
+<style>
+:root{
+  --red:       #E8635A;
+  --red-light: #FEF0EF;
+  --red-mid:   #F4A9A5;
+  --bg:        #ffffff;
+  --text:      #1a1a1a;
+  --soft:      #6b6b6b;
+  --border:    rgba(0,0,0,.08);
+  --shadow:    0 6px 32px rgba(232,99,90,.10);
+  --radius:    20px;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{
+  font-family:'Nunito', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  opacity:0;
+  transition:opacity .28s ease;
+}
+body.visible{ opacity:1; }
+body.fade-out{ opacity:0; }
+
+/* ── HERO ── */
+.hub-hero{
+  text-align:center;
+  padding:72px 24px 36px;
+  max-width:520px;
+  margin:0 auto;
+}
+.hub-label{
+  display:inline-block;
+  font-size:13px;
+  font-weight:800;
+  color:var(--red);
+  background:var(--red-light);
+  padding:5px 14px;
+  border-radius:999px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.hub-hero h1{
+  font-size:clamp(24px, 5vw, 36px);
+  font-weight:900;
+  line-height:1.2;
+  letter-spacing:-.4px;
+  margin-bottom:10px;
+}
+.hub-hero h1 span{ color:var(--red); }
+.hub-hero p{
+  font-size:15px;
+  font-weight:600;
+  color:var(--soft);
+  line-height:1.6;
+}
+
+/* ── TOOL CARDS ── */
+.tools{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:0 24px 64px;
+  max-width:800px;
+  margin:0 auto;
+}
+.tool-card{
+  flex:1 1 280px;
+  max-width:340px;
+  background:#fff;
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  padding:32px 28px;
+  text-decoration:none;
+  color:var(--text);
+  box-shadow:var(--shadow);
+  transition:transform .2s, box-shadow .2s, border-color .2s;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.tool-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 14px 48px rgba(232,99,90,.18);
+  border-color:var(--red-mid);
+}
+.tool-icon{
+  font-size:36px;
+  margin-bottom:14px;
+}
+.tool-card h2{
+  font-size:22px;
+  font-weight:900;
+  color:var(--red);
+  margin-bottom:8px;
+}
+.tool-card p{
+  font-size:14px;
+  font-weight:600;
+  color:var(--soft);
+  line-height:1.6;
+  margin-bottom:20px;
+  flex:1;
+}
+.tool-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:20px;
+}
+.tag{
+  background:var(--red-light);
+  color:var(--red);
+  font-size:11px;
+  font-weight:800;
+  padding:3px 10px;
+  border-radius:999px;
+}
+.tool-cta{
+  display:block;
+  background:var(--red);
+  color:#fff;
+  font-family:'Nunito',sans-serif;
+  font-size:15px;
+  font-weight:900;
+  padding:13px 20px;
+  border-radius:14px;
+  text-align:center;
+  letter-spacing:.2px;
+}
+.tool-free{
+  text-align:center;
+  font-size:12px;
+  font-weight:700;
+  color:var(--soft);
+  margin-top:10px;
+}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:20px 24px;
+  text-align:center;
+}
+footer p{
+  font-size:12px;
+  font-weight:700;
+  color:var(--soft);
+  letter-spacing:.3px;
+  text-transform:uppercase;
+}
+
+@media(max-width:600px){
+  .tools{ flex-direction:column; align-items:center; }
+  .tool-card{ max-width:100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header" data-back="index.html">
+  <div class="nav-left">
+    <button class="nav-back" type="button" aria-label="Volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"/><polyline points="12 5 5 12 12 19"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav-center">
+    <a class="nav-logo-link" href="index.html">
+      <img class="header-logo" src="bebob.png" alt="bebob" />
+    </a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">EN | ES</button>
+  </div>
+</header>
+
+<section class="hub-hero">
+  <div class="hub-label" data-key="hub-label">🇨🇴 Spanish</div>
+  <h1 data-key="hub-h1">Choose your <span>starting point</span></h1>
+  <p data-key="hub-sub">Both tools are free to start — and unlock together with one plan.</p>
+</section>
+
+<section class="tools">
+
+  <a class="tool-card go" href="spanish.html">
+    <div class="tool-icon">🇨🇴</div>
+    <h2>BeVocab</h2>
+    <p data-key="vocab-desc">Real phrases, Colombian slang, and expressions organized by situation — not by grammar rules.</p>
+    <div class="tool-tags">
+      <span class="tag" data-key="vocab-tag1">34 categories</span>
+      <span class="tag" data-key="vocab-tag2">Slang & expressions</span>
+      <span class="tag" data-key="vocab-tag3">Audio</span>
+    </div>
+    <div class="tool-cta" data-key="vocab-cta">Open BeVocab →</div>
+    <p class="tool-free" data-key="vocab-free">5 free categories · Bundle $9.99/year</p>
+  </a>
+
+  <a class="tool-card go" href="conjugations.html">
+    <div class="tool-icon">📝</div>
+    <h2>BeConjugations</h2>
+    <p data-key="conj-desc">Every Spanish verb tense in clean tables with audio, irregular highlights, and real usage examples.</p>
+    <div class="tool-tags">
+      <span class="tag" data-key="conj-tag1">19 tenses</span>
+      <span class="tag" data-key="conj-tag2">Irregulars highlighted</span>
+      <span class="tag">Audio</span>
+    </div>
+    <div class="tool-cta" data-key="conj-cta">Open BeConjugations →</div>
+    <p class="tool-free" data-key="conj-free">2 free tenses · Bundle $9.99/year</p>
+  </a>
+
+</section>
+
+<footer>
+  <p>mybebob.com</p>
+</footer>
+
+<script>
+const T = {
+  en: {
+    'nav-back':   'Back',
+    'hub-label':  '🇨🇴 Spanish',
+    'hub-h1':     'Choose your <span>starting point</span>',
+    'hub-sub':    'Both tools are free to start — and unlock together with one plan.',
+    'vocab-desc': 'Real phrases, Colombian slang, and expressions organized by situation — not by grammar rules.',
+    'vocab-tag1': '34 categories',
+    'vocab-tag2': 'Slang & expressions',
+    'vocab-tag3': 'Audio',
+    'vocab-cta':  'Open BeVocab →',
+    'vocab-free': '5 free categories · Bundle $9.99/year',
+    'conj-desc':  'Every Spanish verb tense in clean tables with audio, irregular highlights, and real usage examples.',
+    'conj-tag1':  '19 tenses',
+    'conj-tag2':  'Irregulars highlighted',
+    'conj-cta':   'Open BeConjugations →',
+    'conj-free':  '2 free tenses · Bundle $9.99/year',
+  },
+  es: {
+    'nav-back':   'Volver',
+    'hub-label':  '🇨🇴 Español',
+    'hub-h1':     'Elige tu <span>punto de partida</span>',
+    'hub-sub':    'Ambas herramientas son gratis para empezar — y se desbloquean juntas con un solo plan.',
+    'vocab-desc': 'Frases reales, slang colombiano y expresiones organizadas por situación — no por reglas gramaticales.',
+    'vocab-tag1': '34 categorías',
+    'vocab-tag2': 'Slang y expresiones',
+    'vocab-tag3': 'Audio',
+    'vocab-cta':  'Abrir BeVocab →',
+    'vocab-free': '5 categorías gratis · Plan completo $9.99/año',
+    'conj-desc':  'Todos los tiempos verbales en tablas claras con audio, irregulares marcados y ejemplos de uso real.',
+    'conj-tag1':  '19 tiempos',
+    'conj-tag2':  'Irregulares marcados',
+    'conj-cta':   'Abrir BeConjugations →',
+    'conj-free':  '2 tiempos gratis · Plan completo $9.99/año',
+  }
+};
+
+const LANG_KEY = 'bebob_lang';
+let lang = 'en';
+
+// Fade-out transition for tool card links
+document.querySelectorAll('a.go').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const href = a.href;
+    document.body.classList.add('fade-out');
+    setTimeout(() => { window.location.href = href; }, 220);
+  });
+});
+
+function applyLang(l) {
+  lang = l;
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = lang === 'es' ? 'ES | EN' : 'EN | ES';
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const v = T[lang][el.getAttribute('data-key')];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.documentElement.lang = lang;
+}
+
+function toggleLang() {
+  const next = lang === 'en' ? 'es' : 'en';
+  localStorage.setItem(LANG_KEY, next);
+  applyLang(next);
+}
+
+function detectLang() {
+  const saved = localStorage.getItem(LANG_KEY);
+  if (saved === 'es' || saved === 'en') return saved;
+  const bl = (navigator.language || '').toLowerCase();
+  if (bl.startsWith('es')) return 'es';
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const latam = ['America/Bogota','America/Mexico_City','America/Lima','America/Buenos_Aires',
+    'America/Argentina','America/Santiago','America/Caracas','America/Guayaquil','America/La_Paz',
+    'America/Asuncion','America/Montevideo','America/Managua','America/Guatemala',
+    'America/Tegucigalpa','America/El_Salvador','America/Costa_Rica','America/Panama',
+    'America/Havana','America/Santo_Domingo','America/Cancun','America/Monterrey',
+    'America/Tijuana','America/Puerto_Rico','America/Port-au-Prince'];
+  if (latam.some(z => tz.startsWith(z) || tz === z)) return 'es';
+  return 'en';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  applyLang(detectLang());
+  requestAnimationFrame(() => document.body.classList.add('visible'));
+});
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
