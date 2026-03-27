@@ -14,13 +14,14 @@
 
     // ── BACK BUTTON ──
     if (backBtn) {
-      const dest = header.dataset.back;
+      const dest = sessionStorage.getItem('bebob_back') || header.dataset.back;
 
       if (!dest) {
         // Home page or no destination — hide the back button
         backBtn.classList.add('nav-back-hidden');
       } else {
         backBtn.addEventListener('click', function () {
+          sessionStorage.removeItem('bebob_back');
           // Soft fade-out before navigate (matches index.html fade transition)
           document.body.style.transition = 'opacity .18s ease';
           document.body.style.opacity = '0';

@@ -243,6 +243,7 @@ document.querySelectorAll('a.go').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
     const href = a.href;
+    sessionStorage.setItem('bebob_back', 'english-hub.html');
     document.body.classList.add('fade-out');
     setTimeout(() => { window.location.href = href; }, 220);
   });
