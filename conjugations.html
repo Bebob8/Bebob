@@ -602,7 +602,7 @@ select:focus{ border-color:var(--red); }
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
       <input type="text" id="verbSearchInput" class="verb-search-input"
-        placeholder="Buscar verbo (ej: tener, ir, venir)"
+        placeholder="Buscar verbo (ej: tener, speak, to go)"
         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
       <button class="verb-search-clear" id="verbSearchClear" type="button" style="display:none">✕</button>
     </div>
@@ -1415,6 +1415,73 @@ const VDB = {
   deshacer:{ en:"to undo",            pres:["deshago","deshaces","deshace","deshacemos","deshacéis","deshacen"], pret:["deshice","deshiciste","deshizo","deshicimos","deshicisteis","deshicieron"], subj:["deshaga","deshagas","deshaga","deshagamos","deshagáis","deshagan"], fut_stem:"deshar", part:"deshecho" },
 };
 
+// ── ENGLISH → SPANISH LOOKUP ──
+const EN_TO_ES = {
+  // Core irregular (also covered by VDB scan, but listed for priority)
+  "be":"ser","be (state)":"estar","go":"ir","have":"tener","do":"hacer",
+  "make":"hacer","can":"poder","want":"querer","love":"querer","know":"saber",
+  "come":"venir","say":"decir","tell":"decir","see":"ver","give":"dar",
+  "put":"poner","place":"poner","leave":"salir","go out":"salir","bring":"traer",
+  "hear":"oír","have to":"tener","fit":"caber","fall":"caer","bring (carry)":"llevar",
+  "follow":"seguir","ask for":"pedir","request":"pedir","laugh":"reír","smile":"sonreír",
+  "return":"volver","come back":"volver","find":"encontrar","meet":"encontrar",
+  "remember":"recordar","forget":"olvidar","close":"cerrar","start":"empezar",
+  "begin":"empezar","show":"mostrar","move":"mover","die":"morir","sleep":"dormir",
+  "feel":"sentir","lie down":"acostarse","wake up":"despertarse",
+  // Common regular -ar
+  "speak":"hablar","talk":"hablar","walk":"caminar","work":"trabajar",
+  "study":"estudiar","need":"necesitar","use":"usar","help":"ayudar",
+  "buy":"comprar","pay":"pagar","look":"mirar","watch":"mirar","wait":"esperar",
+  "hope":"esperar","ask":"preguntar","call":"llamar","take":"tomar","arrive":"llegar",
+  "travel":"viajar","cook":"cocinar","clean":"limpiar","change":"cambiar",
+  "enter":"entrar","try":"intentar","attempt":"intentar","carry":"llevar",
+  "teach":"enseñar","search":"buscar","look for":"buscar","cancel":"cancelar",
+  "book":"reservar","reserve":"reservar","confirm":"confirmar","dance":"bailar",
+  "sing":"cantar","swim":"nadar","jump":"saltar","push":"empujar","pull":"jalar",
+  "throw":"lanzar","cut":"cortar","save":"guardar","share":"compartir",
+  "upload":"subir","download":"descargar","add":"agregar","remove":"quitar",
+  "connect":"conectar","win":"ganar","play (game)":"jugar","drive":"manejar",
+  "turn":"girar","create":"crear","design":"diseñar","draw":"dibujar",
+  "paint":"pintar","sign up":"registrarse","pass":"pasar","send":"enviar",
+  // Common regular -er
+  "eat":"comer","drink":"beber","run":"correr","read":"leer","learn":"aprender",
+  "understand":"entender","believe":"creer","sell":"vender","respond":"responder",
+  "reply":"responder","answer":"responder","receive":"recibir","grow":"crecer",
+  // Common regular -ir
+  "live":"vivir","write":"escribir","open":"abrir","go up":"subir","go down":"bajar",
+  "print":"imprimir","build":"construir","allow":"permitir","decide":"decidir",
+  "exist":"existir","share (divide)":"dividir","receive":"recibir",
+  // Reflexive
+  "sit down":"sentarse","stand up":"levantarse","get up":"levantarse",
+  "get dressed":"vestirse","shower":"ducharse","get bored":"aburrirse",
+  "get tired":"cansarse","fall in love":"enamorarse","get angry":"enojarse",
+  "fall asleep":"dormirse","stay":"quedarse","go away":"irse"
+};
+
+// Resolve English or Spanish input → Spanish infinitive for conjugation
+function resolveSearchQuery(raw) {
+  const q = raw.trim().toLowerCase().normalize("NFC");
+
+  // 1. Try directly as Spanish
+  const direct = conjugate(q);
+  if (direct) return direct;
+
+  // 2. Strip "to " prefix for English input
+  const eng = q.startsWith("to ") ? q.slice(3).trim() : q;
+
+  // 3. Check EN_TO_ES map
+  if (EN_TO_ES[eng]) return conjugate(EN_TO_ES[eng]);
+
+  // 4. Scan VDB en fields for a match
+  for (const [inf, data] of Object.entries(VDB)) {
+    if (!data.en) continue;
+    const enNorm = data.en.toLowerCase().replace(/^to\s+/,"").replace(/\s*\(.*?\)/g,"").trim();
+    if (enNorm === eng) return conjugate(inf);
+  }
+
+  return null;
+}
+
 // ── CONJUGATION ENGINE ──
 function conjugate(raw) {
   let inf = raw.trim().toLowerCase().normalize("NFC");
@@ -1513,17 +1580,17 @@ function renderInlineSearch(){
   if (!content) return;
   if (!searchQuery){ content.innerHTML = ""; return; }
 
-  const result = conjugate(searchQuery);
+  const result = resolveSearchQuery(searchQuery);
   const lang   = getSearchLang();
 
   if (!result){
     content.innerHTML = `
       <div class="isearch-no-result">
         <div class="no-res-emoji">🤔</div>
-        <p>"<b>${searchQuery}</b>" ${lang==="es"
-          ? "no es un infinitivo válido en -ar, -er o -ir."
-          : "is not a valid -ar, -er or -ir infinitive."}</p>
-        <p>${lang==="es" ? "Prueba:" : "Try:"} <em>hablar</em>, <em>tener</em>, <em>pedir</em>, <em>levantarse</em></p>
+        <p>${lang==="es"
+          ? "Verbo no encontrado. Prueba en español o con otra forma."
+          : "Verb not found. Try in Spanish or another form."}</p>
+        <p>${lang==="es" ? "Ej:" : "e.g.:"} <em>hablar</em>, <em>speak</em>, <em>tener</em>, <em>to go</em></p>
       </div>`;
     return;
   }
@@ -1555,7 +1622,7 @@ function renderInlineSearch(){
       <div class="isearch-pro-lock">
         <div class="lock-icon">🔒</div>
         <p>+${lockedCount} ${lang==="es" ? "tiempos más disponibles con PRO" : "more tenses available with PRO"}</p>
-        <a href="${STRIPE_LINK}">BeVocab + BeConjugations + BeEnglish — $9.99/${lang==="es"?"año":"year"} →</a>
+        <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish — $9.99/${lang==="es"?"año":"year"} →</a>
       </div>`;
   }
 
@@ -1627,7 +1694,7 @@ function renderSearchResults(result, raw) {
     html += `<div class="pro-lock-card">
       <div class="lock-icon">🔒</div>
       <p>+${lockedCount} tiempos más disponibles con PRO<br><span style="font-weight:700;font-size:13px">Futuro, Condicional, Subjuntivo, Imperativo y más</span></p>
-      <a href="${proLink}">BeVocab + BeConjugations + BeEnglish — $9.99/año →</a>
+      <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish — $9.99/año →</a>
     </div>`;
   }
   html += `</div>`;
@@ -1710,6 +1777,11 @@ async function initSupabaseAuthC() {
     renderMenuAuth(u);
     if (u && (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")) {
       closeAuthModalC();
+      if (window._pendingProUnlock) {
+        window._pendingProUnlock = false;
+        const email = encodeURIComponent(u.email || "");
+        window.location.href = STRIPE_LINK + (email ? `?prefilled_email=${email}` : "");
+      }
     }
     if (event === "SIGNED_OUT") {
       isPro = false;
@@ -1778,10 +1850,14 @@ async function initSupabaseAuthC() {
 
 // ── UNLOCK ──
 function unlock(){
-  const u = supabaseClient.auth.getUser().then(({ data: { user } }) => {
-    const email = user ? encodeURIComponent(user.email || "") : "";
-    const redirect = encodeURIComponent(location.origin + location.pathname + "?paid=1");
-    window.location.href = STRIPE_LINK + (email ? `?prefilled_email=${email}&redirect_url=${redirect}` : "");
+  supabaseClient.auth.getSession().then(({ data: { session } }) => {
+    if (session) {
+      const email = encodeURIComponent(session.user.email || "");
+      window.location.href = STRIPE_LINK + (email ? `?prefilled_email=${email}` : "");
+    } else {
+      window._pendingProUnlock = true;
+      openAuthModalC("signup");
+    }
   });
 }
 
