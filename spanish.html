@@ -1891,11 +1891,11 @@ function selectCatFromMenu(key) {
 
 /** ===================== NAV + RENDER ===================== */
 let currentCategory = getDefaultCategory();
-let index = Number.isFinite(indexes[currentCategory.key]) ? indexes[currentCategory.key] : 0;
+let index = 0;
 
 select.addEventListener("change", () => {
   currentCategory = getCategoryByKey(select.value);
-  index = Number.isFinite(indexes[currentCategory.key]) ? indexes[currentCategory.key] : 0;
+  index = 0;
   localStorage.setItem(LS.selectedCat, currentCategory.key);
   render();
 });
