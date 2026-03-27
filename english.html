@@ -1359,6 +1359,15 @@ function getCategoryByKey(key){
   return categories.find(c => c.key === key) || categories[0];
 }
 
+function getDefaultCategory(){
+  const saved = localStorage.getItem(LS.selectedCat);
+  if (saved) {
+    const cat = getCategoryByKey(saved);
+    if (!cat.pro || proUnlocked) return cat;
+  }
+  return categories.find(c => !c.pro) || categories[0];
+}
+
 function saveState(){
   localStorage.setItem(LS.proUnlocked, String(proUnlocked));
   localStorage.setItem(LS.indexes,     JSON.stringify(indexes));
@@ -1575,6 +1584,11 @@ async function initSupabaseAuth() {
       closeAuthModal();
       refreshDropdown();
       render();
+      if (window._pendingProUnlock) {
+        window._pendingProUnlock = false;
+        const email = encodeURIComponent(u.email || "");
+        window.location.href = STRIPE_LINK + (email ? `?prefilled_email=${email}` : "");
+      }
     }
     if (event === "SIGNED_OUT") {
       proUnlocked = false;
@@ -1642,8 +1656,7 @@ function refreshDropdown(){
     opt.textContent = cat.label + (locked ? " 🔒" : "");
     select.appendChild(opt);
   });
-  const saved = localStorage.getItem(LS.selectedCat) || categories[0].key;
-  select.value = getCategoryByKey(saved).key;
+  select.value = getDefaultCategory().key;
 }
 
 function buildMenuCatList() {
@@ -1665,7 +1678,7 @@ function selectCatFromMenu(key) {
 }
 
 /** ===================== NAV + RENDER ===================== */
-let currentCategory = getCategoryByKey(localStorage.getItem(LS.selectedCat) || categories[0].key);
+let currentCategory = getDefaultCategory();
 let index = Number.isFinite(indexes[currentCategory.key]) ? indexes[currentCategory.key] : 0;
 
 select.addEventListener("change", () => {
@@ -1778,7 +1791,17 @@ function toggleFavFromUI(id){
   showToast(saved ? "⭐ ¡Guardada en favoritas!" : "Eliminada de favoritas");
 }
 
-function unlock(){ window.location.href = STRIPE_LINK; }
+function unlock(){
+  supabaseClient.auth.getSession().then(({ data: { session } }) => {
+    if (session) {
+      const email = encodeURIComponent(session.user.email || "");
+      window.location.href = STRIPE_LINK + (email ? `?prefilled_email=${email}` : "");
+    } else {
+      window._pendingProUnlock = true;
+      openAuthModal("signup");
+    }
+  });
+}
 
 /** ===================== ONBOARDING ===================== */
 (function initOnboarding(){
