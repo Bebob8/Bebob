@@ -142,13 +142,14 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
   padding-top:70px; padding-bottom:40px;
   min-height:100dvh;
   display:flex; flex-direction:column; align-items:center;
+  gap:0;
 }
 
 /* ── SELECT ── */
 select{
   display:block;
-  width:min(440px, 90vw);
-  margin:20px auto 14px;
+  width:min(440px, 92vw);
+  margin:20px auto 10px;
   padding:14px 44px 14px 18px;
   border:1px solid var(--border);
   border-radius:16px;
@@ -336,7 +337,7 @@ select:focus{ border-color:var(--red); }
 /* ── INLINE VERB SEARCH BAR ── */
 .verb-search-wrapper{
   width:min(480px,92vw);
-  margin-bottom:10px;
+  margin-bottom:12px;
 }
 .verb-search-row{
   position:relative;
@@ -352,11 +353,11 @@ select:focus{ border-color:var(--red); }
 }
 .verb-search-input{
   width:100%;
-  padding:11px 36px 11px 40px;
+  padding:13px 76px 13px 40px;
   border:1.5px solid rgba(0,0,0,.11);
   border-radius:14px;
   font-family:'Nunito',sans-serif;
-  font-size:14px;
+  font-size:15px;
   font-weight:700;
   color:var(--text);
   background:var(--white);
@@ -370,22 +371,42 @@ select:focus{ border-color:var(--red); }
   border-color:var(--red);
   box-shadow:0 0 0 3px rgba(232,99,90,.10);
 }
-.verb-search-clear{
+.verb-search-actions{
   position:absolute;
-  right:10px;
+  right:8px;
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+.verb-search-clear{
   background:none;
   border:none;
   color:#bbb;
   cursor:pointer;
-  width:24px; height:24px;
-  display:flex; align-items:center; justify-content:center;
+  width:26px; height:26px;
+  display:none;
+  align-items:center; justify-content:center;
   border-radius:6px;
-  font-size:13px;
+  font-size:14px;
   font-weight:800;
   font-family:'Nunito',sans-serif;
   transition:background .12s, color .12s;
 }
+.verb-search-clear.visible{ display:flex; }
 .verb-search-clear:hover{ background:var(--red-light); color:var(--red); }
+.verb-search-go{
+  background:var(--red);
+  border:none;
+  color:#fff;
+  cursor:pointer;
+  width:34px; height:34px;
+  display:flex;
+  align-items:center; justify-content:center;
+  border-radius:10px;
+  transition:opacity .15s;
+  flex-shrink:0;
+}
+.verb-search-go:active{ opacity:.75; }
 
 /* ── INLINE SEARCH RESULTS ── */
 .isearch-card{
@@ -604,7 +625,15 @@ select:focus{ border-color:var(--red); }
       <input type="text" id="verbSearchInput" class="verb-search-input"
         placeholder="Buscar verbo (ej: tener, speak, to go)"
         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-      <button class="verb-search-clear" id="verbSearchClear" type="button" style="display:none">✕</button>
+      <div class="verb-search-actions">
+        <button class="verb-search-clear" id="verbSearchClear" type="button">✕</button>
+        <button class="verb-search-go" id="verbSearchGo" type="button" aria-label="Buscar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
   <div id="content"></div>
@@ -919,7 +948,7 @@ const categories = [
 const GERUNDIO_PRONOUNS = ["Gerundio","Participio","—","—","—","—"];
 
 // ── STATE ──
-let isPro = localStorage.getItem("bebob_pro") === "true";
+let isPro = localStorage.getItem("bebob_pro") === "true" || localStorage.getItem("bevocab_proUnlocked") === "true";
 let currentCat = null;
 let currentIdx = 0;
 let favs = JSON.parse(localStorage.getItem(NS+"favs") || "[]");
@@ -1644,7 +1673,7 @@ function clearVerbSearch(){
   const inp = document.getElementById("verbSearchInput");
   const clr = document.getElementById("verbSearchClear");
   if (inp) inp.value = "";
-  if (clr) clr.style.display = "none";
+  if (clr) clr.classList.remove("visible");
   searchActive = false;
   searchQuery  = "";
   render();
@@ -1842,7 +1871,7 @@ async function initSupabaseAuthC() {
   document.getElementById("authForgotBtnC")?.addEventListener("click", async () => {
     const email = document.getElementById("authEmailC").value.trim();
     if (!email) { showAuthMsgC("Ingresa tu correo primero."); return; }
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: 'https://mybebob.com' });
     if (!error) showAuthMsgC("¡Correo de recuperación enviado! Revisa tu bandeja.", "success");
     else showAuthMsgC(error.message);
   });
@@ -1897,23 +1926,46 @@ initSupabaseAuthC();
     ? "Buscar verbo (ej: tener, ir, venir)"
     : "Search verb (ex: tener, ir, venir)";
 
-  inp.addEventListener("input", function(){
-    clr.style.display = inp.value.trim() ? "flex" : "none";
-    if (!inp.value.trim()){
+  const goBtn = document.getElementById("verbSearchGo");
+  let searchDebounce = null;
+
+  function triggerSearch(){
+    const v = inp.value.trim();
+    if (!v){
       searchActive = false;
       searchQuery  = "";
       render();
+      return;
     }
+    searchActive = true;
+    searchQuery  = v.toLowerCase();
+    render();
+  }
+
+  inp.addEventListener("input", function(){
+    const hasVal = inp.value.trim().length > 0;
+    clr.classList.toggle("visible", hasVal);
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(triggerSearch, 300);
   });
 
   inp.addEventListener("keydown", function(e){
     if (e.key === "Enter"){
-      const v = inp.value.trim();
-      if (!v) return;
-      searchActive = true;
-      searchQuery  = v.toLowerCase();
-      render();
+      clearTimeout(searchDebounce);
+      triggerSearch();
+      inp.blur();
     }
+  });
+
+  if (goBtn) goBtn.addEventListener("click", function(){
+    clearTimeout(searchDebounce);
+    triggerSearch();
+    inp.blur();
+  });
+
+  if (clr) clr.addEventListener("click", function(){
+    clearTimeout(searchDebounce);
+    clearVerbSearch();
   });
 })();
 </script>

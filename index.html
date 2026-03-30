@@ -433,6 +433,26 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
   text-underline-offset:3px;
 }
 .manage-link:hover{ color:var(--red); }
+.footer-social{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  margin:14px 0 4px;
+}
+.footer-social a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--soft);
+  text-decoration:none;
+  opacity:.8;
+  transition:opacity .15s, color .15s;
+}
+.footer-social a:hover{ opacity:1; color:var(--red); }
+.footer-social svg{ flex-shrink:0; }
 
 @media(max-width:700px){
   .hero{ padding:88px 20px 28px; }
@@ -504,7 +524,7 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 <!-- ABOUT -->
 <section class="about">
   <div class="about-inner">
-    <img class="about-photo" src="isabel.jpg" alt="Isabel Roman"
+    <img class="about-photo" src="Isabel.jpg" alt="Isabel Roman"
       onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
     <div class="about-photo-placeholder" style="display:none;">👩</div>
     <div class="about-text">
@@ -512,7 +532,7 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
       <p data-key="about-p2">I'm a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner — excitement, frustration, and the moment it finally clicks.</p>
       <p class="about-highlight" data-key="about-p3">After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.</p>
       <p data-key="about-p4">Outside of teaching, I'm into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach, calm, open, and genuinely human. Feel at home in new conversations. I'm here to help you get there.</p>
-      <a class="book-btn" data-key="book-btn" href="https://wa.me/17824095620?text=Hi%20Isabel!%20I'd%20like%20to%20book%20a%2050-minute%20conversation%20session." target="_blank">💬 Book a session — $25</a>
+      <a class="book-btn" data-key="book-btn" href="https://wa.me/17824095620?text=Hi%20Isabel!%20I'd%20like%20to%20book%20a%2050-minute%20conversation%20session." target="_blank">💬 Book a session — $25 USD</a>
       <div class="about-meta">
         <span class="book-note" data-key="book-note">50 min · video call</span>
         <a class="social-link" href="https://www.instagram.com/mybebob?igsh=aTExMms5NTZtM2tu&utm_source=qr" target="_blank">
@@ -528,6 +548,14 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
   <img src="bebob.png" alt="bebob" />
   <p>mybebob.com</p>
   <a class="manage-link" data-key="footer-manage" href="https://billing.stripe.com/p/login/dRm6oH7Ak8ce71F8KXdUY00" target="_blank">Manage or cancel subscription</a>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/mybebob?igsh=aTExMms5NTZtM2tu&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      @mybebob
+    </a>
+  </div>
   <p class="footer-copy" data-key="footer-copy">Bebob 2026 © All rights reserved</p>
 </footer>
 
@@ -543,7 +571,7 @@ const T = {
     'about-p2':     'I\'m a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner — excitement, frustration, and the moment it finally clicks.',
     'about-p3':     'After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.',
     'about-p4':     'Outside of teaching, I\'m into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach, calm, open, and genuinely human. Feel at home in new conversations. I\'m here to help you get there.',
-    'book-btn':     '💬 Book a session — $25',
+    'book-btn':     '💬 Book a session — $25 USD',
     'book-note':    '50 min · video call',
     'footer-manage':'Manage or cancel subscription',
     'footer-copy':  'Bebob 2026 © All rights reserved',
@@ -558,7 +586,7 @@ const T = {
     'about-p2':     'Soy hablante nativa de español de Medellín, Colombia, y también hablo inglés, italiano básico y francés. Sé lo que se siente ser principiante — la emoción, la frustración, y el momento en que todo encaja.',
     'about-p3':     'Después de más de 3 años enseñando, creé esta app sencilla con frases y palabras prácticas que usas en el día a día, tanto en inglés como en español latinoamericano.',
     'about-p4':     'Fuera de las clases, me gustan el yoga, la naturaleza, los animales y cualquier excusa para viajar. Esa curiosidad define cómo enseño: tranquila, abierta y genuinamente humana. Que las conversaciones nuevas se sientan como en casa. Estoy aquí para ayudarte a llegar.',
-    'book-btn':     '💬 Reservar sesión — $25',
+    'book-btn':     '💬 Reservar sesión — $25 USD',
     'book-note':    '50 min · videollamada',
     'footer-manage':'Gestionar o cancelar suscripción',
     'footer-copy':  'Bebob 2026 © Todos los derechos reservados',
@@ -676,7 +704,7 @@ async function sendHomeReset() {
   if (!sbHome) return;
   const email = document.getElementById('homeAuthEmail').value.trim();
   if (!email) { document.getElementById('homeAuthError').textContent = 'Enter your email first.'; return; }
-  const { error } = await sbHome.auth.resetPasswordForEmail(email);
+  const { error } = await sbHome.auth.resetPasswordForEmail(email, { redirectTo: 'https://mybebob.com' });
   document.getElementById('homeAuthError').style.color = error ? 'var(--red)' : '#22c55e';
   document.getElementById('homeAuthError').textContent = error ? error.message : 'Reset email sent — check your inbox.';
 }

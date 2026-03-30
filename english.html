@@ -1636,7 +1636,7 @@ async function initSupabaseAuth() {
   document.getElementById("authForgotBtn")?.addEventListener("click", async () => {
     const email = document.getElementById("authEmail").value.trim();
     if (!email) { showAuthMsg("Enter your email address first."); return; }
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: 'https://mybebob.com' });
     if (!error) showAuthMsg("Password reset email sent! Check your inbox.", "success");
     else showAuthMsg(error.message);
   });

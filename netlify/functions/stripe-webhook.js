@@ -36,14 +36,20 @@ exports.handler = async (event) => {
   const sig = event.headers["stripe-signature"];
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
 
-  if (!verifyStripeSignature(event.body, sig, secret)) {
+  // Netlify may base64-encode the raw body — decode it first so the
+  // HMAC is computed on the exact bytes Stripe signed.
+  const rawBody = event.isBase64Encoded
+    ? Buffer.from(event.body, "base64").toString("utf8")
+    : event.body;
+
+  if (!verifyStripeSignature(rawBody, sig, secret)) {
     console.error("Invalid Stripe signature");
     return { statusCode: 400, body: "Invalid signature" };
   }
 
   let stripeEvent;
   try {
-    stripeEvent = JSON.parse(event.body);
+    stripeEvent = JSON.parse(rawBody);
   } catch (err) {
     return { statusCode: 400, body: "Invalid JSON" };
   }
