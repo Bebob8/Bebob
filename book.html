@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book a session – bebob</title>
+<meta name="description" content="Book a 1-on-1 conversation session with Isabel. 50 minutes, video call. $25 USD." />
+<link rel="canonical" href="https://mybebob.com/book.html" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css" />
+<style>
+:root{
+  --red:       #E8635A;
+  --red-light: #FEF0EF;
+  --bg:        #f9f9f9;
+  --white:     #ffffff;
+  --text:      #1a1a1a;
+  --soft:      #888;
+  --border:    rgba(0,0,0,.08);
+  --radius:    16px;
+  --shadow:    0 2px 16px rgba(0,0,0,.07);
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100dvh; }
+
+.page{ max-width:560px; margin:0 auto; padding:88px 20px 60px; }
+
+.book-header{ text-align:center; margin-bottom:32px; }
+.book-header h1{ font-size:26px; font-weight:900; color:var(--text); margin-bottom:6px; }
+.book-header p{ font-size:14px; font-weight:600; color:var(--soft); }
+.session-tag{
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--red-light); color:var(--red);
+  font-size:13px; font-weight:800;
+  padding:6px 14px; border-radius:999px; margin-bottom:16px;
+}
+
+.card{ background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin-bottom:16px; }
+.card-title{ font-size:13px; font-weight:800; color:var(--soft); text-transform:uppercase; letter-spacing:.5px; margin-bottom:16px; }
+
+/* DATE GRID */
+.date-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:8px; }
+.date-btn{
+  background:var(--bg); border:1.5px solid var(--border); border-radius:12px;
+  padding:10px 6px; text-align:center; cursor:pointer; transition:all .15s; font-family:'Nunito',sans-serif;
+}
+.date-btn:hover{ border-color:var(--red); background:var(--red-light); }
+.date-btn.active{ background:var(--red); border-color:var(--red); color:#fff; }
+.date-btn .d-name{ font-size:11px; font-weight:700; opacity:.7; display:block; }
+.date-btn .d-num{ font-size:20px; font-weight:900; display:block; }
+.date-btn .d-mon{ font-size:11px; font-weight:700; opacity:.7; display:block; }
+.date-btn.active .d-name,.date-btn.active .d-mon{ opacity:.85; }
+
+/* TIME GRID */
+.time-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; }
+.time-btn{
+  background:var(--bg); border:1.5px solid var(--border); border-radius:10px;
+  padding:10px 8px; text-align:center; cursor:pointer;
+  font-family:'Nunito',sans-serif; font-size:14px; font-weight:800;
+  color:var(--text); transition:all .15s;
+}
+.time-btn:hover{ border-color:var(--red); background:var(--red-light); }
+.time-btn.active{ background:var(--red); border-color:var(--red); color:#fff; }
+
+/* FORM */
+.field{ margin-bottom:14px; }
+.field label{ display:block; font-size:12px; font-weight:800; color:var(--soft); margin-bottom:5px; text-transform:uppercase; letter-spacing:.4px; }
+.field input,.field textarea{
+  width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px;
+  font-family:'Nunito',sans-serif; font-size:15px; font-weight:600;
+  color:var(--text); background:var(--white); outline:none; transition:border-color .15s; -webkit-appearance:none;
+}
+.field input:focus,.field textarea:focus{ border-color:var(--red); }
+.field textarea{ resize:vertical; min-height:72px; }
+
+.selected-summary{
+  background:var(--red-light); border-radius:10px; padding:12px 14px; margin-bottom:16px;
+  font-size:14px; font-weight:700; color:var(--red);
+}
+
+/* PAYMENT SELECTION */
+.pay-title{ font-size:15px; font-weight:800; color:var(--text); margin-bottom:6px; text-align:center; }
+.pay-sub{ font-size:13px; font-weight:600; color:var(--soft); text-align:center; margin-bottom:20px; }
+.pay-options{ display:flex; flex-direction:column; gap:12px; }
+.pay-btn{
+  display:flex; align-items:center; gap:14px;
+  padding:16px 18px; border-radius:14px; border:1.5px solid var(--border);
+  background:var(--white); cursor:pointer; transition:all .15s;
+  font-family:'Nunito',sans-serif; text-decoration:none; width:100%;
+}
+.pay-btn:hover{ border-color:var(--red); box-shadow:0 2px 12px rgba(232,99,90,.12); }
+.pay-btn.stripe{ background:var(--red); border-color:var(--red); }
+.pay-btn.stripe .pay-label,.pay-btn.stripe .pay-desc{ color:#fff; }
+.pay-icon{ width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:20px; background:rgba(255,255,255,.2); }
+.pay-btn:not(.stripe) .pay-icon{ background:var(--red-light); }
+.pay-info{ flex:1; text-align:left; }
+.pay-label{ font-size:15px; font-weight:900; color:var(--text); display:block; }
+.pay-desc{ font-size:12px; font-weight:600; color:var(--soft); display:block; margin-top:2px; }
+.pay-arrow{ font-size:18px; color:rgba(255,255,255,.7); }
+.pay-btn:not(.stripe) .pay-arrow{ color:var(--soft); }
+
+/* WISE PENDING */
+.wise-pending{
+  background:#f0faf5; border:1.5px solid #b2dfdb; border-radius:14px;
+  padding:20px; text-align:center; display:none;
+}
+.wise-pending.show{ display:block; }
+.wise-pending h3{ font-size:16px; font-weight:900; color:#1a6b55; margin-bottom:8px; }
+.wise-pending p{ font-size:13px; font-weight:600; color:#2d8c6e; margin-bottom:14px; line-height:1.5; }
+.wise-link-btn{
+  display:inline-block; background:#1a6b55; color:#fff;
+  padding:12px 28px; border-radius:12px; font-family:'Nunito',sans-serif;
+  font-size:14px; font-weight:800; text-decoration:none; transition:opacity .15s;
+}
+.wise-link-btn:hover{ opacity:.88; }
+
+/* STATES */
+.loading{ text-align:center; padding:24px 0; color:var(--soft); font-size:14px; font-weight:700; }
+.empty-msg{ text-align:center; color:var(--soft); font-size:14px; font-weight:700; padding:16px 0; }
+
+/* SUCCESS */
+.success-screen{ text-align:center; padding:40px 20px; display:none; }
+.success-screen.show{ display:block; }
+.success-icon{ font-size:56px; margin-bottom:16px; }
+.success-screen h2{ font-size:22px; font-weight:900; margin-bottom:8px; }
+.success-screen p{ font-size:14px; font-weight:600; color:var(--soft); margin-bottom:6px; line-height:1.5; }
+.success-when{ font-size:18px; font-weight:900; color:var(--red); margin:12px 0 16px; }
+.back-link{ display:inline-block; margin-top:20px; font-size:13px; font-weight:700; color:var(--soft); text-decoration:underline; cursor:pointer; }
+
+/* CANCEL */
+.cancel-screen{ text-align:center; padding:40px 20px; display:none; }
+.cancel-screen.show{ display:block; }
+
+.err-msg{ color:var(--red); font-size:13px; font-weight:700; margin-top:10px; display:none; }
+</style>
+</head>
+<body>
+
+<div class="app-header-wrapper">
+  <header class="app-header" data-back="index.html">
+    <div class="header-center-title">Book a session</div>
+  </header>
+</div>
+
+<main class="page">
+
+  <!-- CANCEL SCREEN -->
+  <div class="card cancel-screen" id="cancelScreen">
+    <div style="font-size:48px;margin-bottom:12px;">🗓️</div>
+    <h2 id="cancelMsg" style="font-size:20px;font-weight:900;margin-bottom:8px;">Cancelling…</h2>
+    <p id="cancelSub" style="color:var(--soft);font-size:14px;font-weight:600;"></p>
+    <a class="back-link" href="index.html">← Back to bebob</a>
+  </div>
+
+  <!-- SUCCESS AFTER STRIPE PAYMENT -->
+  <div class="success-screen" id="paidScreen">
+    <div class="success-icon">🎉</div>
+    <h2>Payment confirmed!</h2>
+    <div class="success-when" id="paidWhen"></div>
+    <p>Check your inbox — a confirmation email and Google Calendar invite are on their way.</p>
+    <p style="margin-top:8px;">See you soon! 👋</p>
+    <a class="back-link" href="index.html">← Back to bebob</a>
+  </div>
+
+  <!-- BOOKING FLOW -->
+  <div id="bookingFlow">
+
+    <div class="book-header">
+      <div class="session-tag">💬 50 min · Video call · $25 USD</div>
+      <h1>Book a session with Isabel</h1>
+      <p>Pick a day and time that works for you.</p>
+    </div>
+
+    <!-- STEP 1: DATE -->
+    <div class="card" id="dateCard">
+      <div class="card-title">1 — Choose a day</div>
+      <div class="loading" id="loadingDates">Loading availability…</div>
+      <div class="date-grid" id="dateGrid" style="display:none"></div>
+    </div>
+
+    <!-- STEP 2: TIME -->
+    <div class="card" id="timeCard" style="display:none">
+      <div class="card-title" id="timesTitle">2 — Choose a time</div>
+      <div class="time-grid" id="timeGrid"></div>
+    </div>
+
+    <!-- STEP 3: DETAILS -->
+    <div class="card" id="formCard" style="display:none">
+      <div class="card-title">3 — Your details</div>
+      <div class="selected-summary" id="selectedSummary"></div>
+      <div class="field">
+        <label>Your name</label>
+        <input type="text" id="fname" placeholder="Maria Garcia" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="femail" placeholder="maria@email.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label>Notes (optional)</label>
+        <textarea id="fnotes" placeholder="Anything you'd like to focus on…"></textarea>
+      </div>
+      <p class="err-msg" id="formError"></p>
+    </div>
+
+    <!-- STEP 4: PAYMENT -->
+    <div class="card" id="payCard" style="display:none">
+      <div class="card-title">4 — Pay to confirm</div>
+      <p class="pay-sub">Choose your payment method. Your slot will be held once you pay.</p>
+
+      <div class="pay-options">
+        <!-- STRIPE -->
+        <button class="pay-btn stripe" id="stripeBtn" onclick="payWithStripe()">
+          <div class="pay-icon">💳</div>
+          <div class="pay-info">
+            <span class="pay-label">Card payment — Stripe</span>
+            <span class="pay-desc">Credit / debit card · Secure · Instant confirmation</span>
+          </div>
+          <span class="pay-arrow">→</span>
+        </button>
+
+        <!-- WISE -->
+        <button class="pay-btn" id="wiseBtn" onclick="payWithWise()">
+          <div class="pay-icon" style="background:var(--red-light);">🌍</div>
+          <div class="pay-info">
+            <span class="pay-label" style="color:var(--text);">Bank transfer — Wise</span>
+            <span class="pay-desc">Best for US · No card fees · Wise account</span>
+          </div>
+          <span class="pay-arrow" style="color:var(--soft);">→</span>
+        </button>
+      </div>
+
+      <!-- WISE INSTRUCTIONS (shown after clicking Wise) -->
+      <div class="wise-pending" id="wisePending">
+        <h3>Almost done! 🙌</h3>
+        <p>Complete your payment via Wise. Once sent, Isabel will confirm your session by email within a few hours.</p>
+        <a id="wiseLinkBtn" href="https://wise.com/pay/r/P_cuKm_2yOfx0_8" target="_blank" rel="noopener" class="wise-link-btn">
+          Pay $25 USD via Wise →
+        </a>
+        <p style="margin-top:14px;font-size:11px;color:#2d8c6e;">Your slot is reserved while payment is pending.</p>
+      </div>
+    </div>
+
+  </div><!-- /bookingFlow -->
+</main>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────
+const SCRIPT_URL  = "https://script.google.com/macros/s/AKfycbzhdN-vXnYAmLMHoFWSKOprpVYXkf-F1eTmbEaVPSDqcbvykQeJmQgZhGmJnG9ypsOI/exec";
+const STRIPE_LINK = "https://buy.stripe.com/cNi14n9Isakmeu75yLdUY06";
+const WISE_LINK   = "https://wise.com/pay/r/P_cuKm_2yOfx0_8";
+
+// ── STATE ──
+let allSlots     = [];
+let selectedSlot = null;
+
+// ── INIT ──────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", function () {
+  const p = new URLSearchParams(location.search);
+
+  // After Stripe payment redirect
+  if (p.get("paid") === "1") {
+    showPaidScreen();
+    return;
+  }
+  // Cancel link
+  if (p.get("action") === "cancel" && p.get("token")) {
+    showCancelScreen(p.get("token"));
+    return;
+  }
+
+  loadSlots();
+});
+
+// ── LOAD AVAILABLE SLOTS ──────────────────────────────
+async function loadSlots() {
+  try {
+    const res  = await fetch(SCRIPT_URL + "?action=slots");
+    const data = await res.json();
+    allSlots   = data.slots || [];
+    renderDates();
+  } catch (e) {
+    document.getElementById("loadingDates").textContent = "Could not load availability. Please try again later.";
+  }
+}
+
+// ── RENDER DATES ──────────────────────────────────────
+function renderDates() {
+  const grid = document.getElementById("dateGrid");
+  const load = document.getElementById("loadingDates");
+  const dateMap = {};
+  allSlots.forEach(s => { if (!dateMap[s.date]) dateMap[s.date] = s.label; });
+  const dates = Object.keys(dateMap);
+
+  if (!dates.length) {
+    load.textContent = "No availability right now. Check back soon.";
+    return;
+  }
+
+  load.style.display = "none";
+  grid.style.display = "grid";
+  const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  dates.forEach(date => {
+    const d   = new Date(date + "T12:00:00");
+    const btn = document.createElement("button");
+    btn.className    = "date-btn";
+    btn.dataset.date = date;
+    btn.innerHTML    =
+      "<span class='d-name'>" + days[d.getDay()]  + "</span>" +
+      "<span class='d-num'>"  + d.getDate()        + "</span>" +
+      "<span class='d-mon'>"  + mons[d.getMonth()] + "</span>";
+    btn.onclick = () => selectDate(date, btn);
+    grid.appendChild(btn);
+  });
+}
+
+// ── SELECT DATE ────────────────────────────────────────
+function selectDate(date, btn) {
+  document.querySelectorAll(".date-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  selectedSlot = null;
+
+  const slots = allSlots.filter(s => s.date === date);
+  document.getElementById("timesTitle").textContent = "2 — " + (slots[0]?.label || date);
+  const grid = document.getElementById("timeGrid");
+  grid.innerHTML = "";
+  slots.forEach(slot => {
+    const b = document.createElement("button");
+    b.className = "time-btn";
+    b.textContent = slot.tlabel;
+    b.onclick = () => selectSlot(slot, b);
+    grid.appendChild(b);
+  });
+
+  document.getElementById("timeCard").style.display = "block";
+  document.getElementById("formCard").style.display = "none";
+  document.getElementById("payCard").style.display  = "none";
+  document.getElementById("timeCard").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+// ── SELECT SLOT ────────────────────────────────────────
+function selectSlot(slot, btn) {
+  document.querySelectorAll(".time-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  selectedSlot = slot;
+  document.getElementById("selectedSummary").textContent = "📅 " + slot.label + " at " + slot.tlabel + " · 50 min";
+  document.getElementById("formCard").style.display = "block";
+  document.getElementById("payCard").style.display  = "block";
+  document.getElementById("formCard").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+// ── VALIDATE FORM ──────────────────────────────────────
+function validateForm() {
+  const name  = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+  const err   = document.getElementById("formError");
+  err.style.display = "none";
+  if (!name)        { showErr("Please enter your name.");          return false; }
+  if (!email)       { showErr("Please enter your email address."); return false; }
+  if (!selectedSlot){ showErr("Please select a time slot.");       return false; }
+  return true;
+}
+
+function showErr(msg) {
+  const el = document.getElementById("formError");
+  el.textContent  = msg;
+  el.style.display = "block";
+  el.scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+// ── PAY WITH STRIPE ────────────────────────────────────
+async function payWithStripe() {
+  if (!validateForm()) return;
+  const name  = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+  const notes = document.getElementById("fnotes").value.trim();
+
+  document.getElementById("stripeBtn").textContent = "Preparing…";
+  document.getElementById("stripeBtn").disabled    = true;
+
+  // Hold the slot in Google Calendar
+  try {
+    const body = new URLSearchParams({
+      action: "book", name, email, notes,
+      datetime: selectedSlot.datetime,
+      method: "stripe"
+    });
+    await fetch(SCRIPT_URL, { method:"POST", body });
+  } catch(e) { /* continue even if script unreachable */ }
+
+  // Redirect to Stripe with email prefilled
+  const stripeUrl = STRIPE_LINK + "?prefilled_email=" + encodeURIComponent(email);
+  window.location.href = stripeUrl;
+}
+
+// ── PAY WITH WISE ──────────────────────────────────────
+async function payWithWise() {
+  if (!validateForm()) return;
+  const name  = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+  const notes = document.getElementById("fnotes").value.trim();
+
+  document.getElementById("wiseBtn").disabled = true;
+
+  // Hold the slot and send emails
+  try {
+    const body = new URLSearchParams({
+      action: "book", name, email, notes,
+      datetime: selectedSlot.datetime,
+      method: "wise"
+    });
+    await fetch(SCRIPT_URL, { method:"POST", body });
+  } catch(e) { /* continue */ }
+
+  // Show Wise instructions
+  document.getElementById("wisePending").classList.add("show");
+  document.getElementById("wisePending").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+// ── SUCCESS AFTER STRIPE ───────────────────────────────
+function showPaidScreen() {
+  document.getElementById("bookingFlow").style.display = "none";
+  document.getElementById("paidScreen").classList.add("show");
+  // Try to retrieve stored booking details
+  const stored = sessionStorage.getItem("bebob_booking");
+  if (stored) {
+    document.getElementById("paidWhen").textContent = "📅 " + stored;
+    sessionStorage.removeItem("bebob_booking");
+  }
+}
+
+// ── CANCEL ─────────────────────────────────────────────
+async function showCancelScreen(token) {
+  document.getElementById("bookingFlow").style.display = "none";
+  document.getElementById("cancelScreen").classList.add("show");
+  try {
+    const res  = await fetch(SCRIPT_URL + "?action=cancel&token=" + encodeURIComponent(token));
+    const data = await res.json();
+    document.getElementById("cancelMsg").textContent =
+      data.success ? "Session cancelled" : "Couldn't cancel";
+    document.getElementById("cancelSub").textContent =
+      data.success ? "Your session has been removed from the calendar." : (data.error || "Please contact Isabel directly.");
+  } catch(e) {
+    document.getElementById("cancelMsg").textContent = "Something went wrong";
+    document.getElementById("cancelSub").textContent = "Please contact Isabel directly.";
+  }
+}
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

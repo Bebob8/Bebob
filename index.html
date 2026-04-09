@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>bebob – Real-life Spanish & English Vocabulary</title>
-<meta name="description" content="Learn Spanish and English the way people actually speak it. Real-life vocabulary, Colombian slang, phrasal verbs, and verb conjugations. Taught by Isabel, a native Colombian woman from Medellín." />
-<meta name="keywords" content="learn Spanish, Colombian Spanish, Medellín Spanish, paisa accent, paisa Spanish, Colombian woman teacher, Spanish vocabulary, English for Spanish speakers, learn English, Spanish slang, Colombian slang, phrasal verbs, Spanish conjugations, language learning, learn Spanish with a Colombian" />
+<title>bebob – Learn Colombian Spanish & English | Native Medellín Teacher</title>
+<meta name="description" content="Learn real-life Spanish and English with Isabel, a native Colombian teacher from Medellín. Paisa slang, everyday vocabulary, verb conjugations. Not textbook — real language." />
+<meta name="keywords" content="Colombian Spanish app, learn Spanish with Colombian teacher, Medellín Spanish accent, paisa Spanish dialect, paisa Spanish lessons, real-life Spanish vocabulary app, learn English from native Colombian teacher, English vocabulary app for Spanish speakers, Colombian Spanish online, Spanish and English vocabulary app, learn Colombian Spanish, paisa accent learning, conversational Spanish phrases, Colombian slang app, Spanish verb conjugation Colombian, learn Spanish from Medellín, real conversation Spanish vocabulary, English for Spanish speakers app, bebob" />
 <meta name="author" content="Isabel Roman" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://mybebob.com/" />
-<meta property="og:title" content="bebob – Real-life Spanish & English Vocabulary" />
-<meta property="og:description" content="Learn Spanish and English the way people actually speak it." />
+<meta property="og:title" content="bebob – Learn Colombian Spanish & English | Native Medellín Teacher" />
+<meta property="og:description" content="Real-life Spanish and English with a native Colombian teacher from Medellín. Paisa slang, everyday vocabulary, verb conjugations — not textbook, real language." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mybebob.com/" />
 <meta property="og:image" content="https://mybebob.com/bebob.png" />
@@ -433,6 +433,89 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
   text-underline-offset:3px;
 }
 .manage-link:hover{ color:var(--red); }
+
+/* ── TESTIMONIALS ── */
+.testimonials{
+  padding:32px 20px 24px;
+  background:#fff;
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.testi-carousel{ position:relative; max-width:560px; margin:0 auto; }
+.testi-card{
+  display:none;
+  background:var(--bg);
+  border-radius:20px;
+  padding:24px 24px 20px;
+  animation:fadeIn .4s ease;
+}
+.testi-card.active{ display:block; }
+@keyframes fadeIn{ from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+.testi-stars{ color:var(--red); font-size:16px; letter-spacing:2px; margin-bottom:12px; }
+.testi-text{
+  font-size:15px; font-weight:600; color:var(--text);
+  line-height:1.6; margin-bottom:16px; font-style:italic;
+}
+.testi-author{ display:flex; align-items:center; gap:10px; }
+.testi-avatar{
+  width:38px; height:38px; border-radius:50%;
+  background:var(--red-light);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; flex-shrink:0;
+}
+.testi-name{ font-size:14px; font-weight:800; color:var(--text); }
+.testi-dots{
+  display:flex; justify-content:center; gap:6px; margin-top:16px;
+}
+.testi-dot{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--border); border:none; cursor:pointer;
+  padding:0; transition:background .2s, transform .2s;
+}
+.testi-dot.active{ background:var(--red); transform:scale(1.2); }
+
+/* ── WHATSAPP BUBBLE ── */
+.wa-bubble{
+  position:fixed;
+  bottom:24px; right:24px;
+  z-index:500;
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none;
+}
+.wa-bubble-icon{
+  width:52px; height:52px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 16px rgba(37,211,102,.35);
+  transition:transform .2s, box-shadow .2s;
+  flex-shrink:0;
+}
+.wa-bubble:hover .wa-bubble-icon{
+  transform:scale(1.08);
+  box-shadow:0 6px 20px rgba(37,211,102,.45);
+}
+.wa-bubble-label{
+  background:#fff;
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:12px; font-weight:800;
+  color:var(--text);
+  box-shadow:0 2px 12px rgba(0,0,0,.10);
+  white-space:nowrap;
+  opacity:0;
+  transform:translateX(8px);
+  transition:opacity .2s, transform .2s;
+  pointer-events:none;
+}
+.wa-bubble:hover .wa-bubble-label{
+  opacity:1;
+  transform:translateX(0);
+}
+@media(max-width:480px){
+  .wa-bubble{ bottom:16px; right:16px; }
+  .wa-bubble-label{ display:none; }
+}
 .footer-social{
   display:flex;
   justify-content:center;
@@ -531,16 +614,70 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
       <h2 data-key="about-h2">Hi, I'm Isabel 🇨🇴</h2>
       <p data-key="about-p2">I'm a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner — excitement, frustration, and the moment it finally clicks.</p>
       <p class="about-highlight" data-key="about-p3">After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.</p>
-      <p data-key="about-p4">Outside of teaching, I'm into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach, calm, open, and genuinely human. Feel at home in new conversations. I'm here to help you get there.</p>
-      <a class="book-btn" data-key="book-btn" href="https://wa.me/17824095620?text=Hi%20Isabel!%20I'd%20like%20to%20book%20a%2050-minute%20conversation%20session." target="_blank">💬 Book a session — $25 USD</a>
+      <p data-key="about-p4">Outside of teaching, I'm into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach -calm, open, and genuinely human. I want you to feel at home in new conversations. I'm here to help you get there.</p>
+      <a class="book-btn" data-key="book-btn" href="book.html">💬 Book a session — $25 USD</a>
       <div class="about-meta">
         <span class="book-note" data-key="book-note">50 min · video call</span>
-        <a class="social-link" href="https://www.instagram.com/mybebob?igsh=aTExMms5NTZtM2tu&utm_source=qr" target="_blank">
+        <a class="social-link" href="https://www.instagram.com/mybebob?igsh=aTExMms5NTZtM2tu&utm_source=qr" target="_blank" rel="noopener">
           <i class="fab fa-instagram"></i> @mybebob
         </a>
       </div>
     </div>
   </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2 class="section-title" data-key="testi-title">Testimonials</h2>
+  <div class="testi-carousel" id="testiCarousel">
+
+    <div class="testi-card active">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Isabel is very understanding and supports whatever your learning pace is - she makes me feel comfortable to get it wrong."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🇬🇧</div>
+        <span class="testi-name">Emma</span>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Isabel is an amazing teacher! I've been learning with her for 6 months and our classes are always productive, fun and full of new material. Her energy and ability to adapt made me consistent in my learning. VAMOS!!!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🇮🇪</div>
+        <span class="testi-name">Kieran</span>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Isabel helped me in improving my conversational skills and feeling comfortable while speaking. Isabel is fun to work with!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🇳🇱</div>
+        <span class="testi-name">Bart</span>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Isa, you are very good."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🇺🇸</div>
+        <span class="testi-name">Ricardo</span>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I enjoy learning with Isabel. She's a great teacher. She's patient and encouraging. I enjoy her method of teaching, and my Spanish is improving with each session."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🇺🇸</div>
+        <span class="testi-name">Juelle</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="testi-dots" id="testiDots"></div>
 </section>
 
 <!-- FOOTER -->
@@ -570,9 +707,10 @@ const T = {
     'about-p1':     'Languages have always been my way of connecting with people and I love helping others find that confidence too.',
     'about-p2':     'I\'m a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner — excitement, frustration, and the moment it finally clicks.',
     'about-p3':     'After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.',
-    'about-p4':     'Outside of teaching, I\'m into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach, calm, open, and genuinely human. Feel at home in new conversations. I\'m here to help you get there.',
+    'about-p4':     'Outside of teaching, I\'m into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach -calm, open, and genuinely human. I want you to feel at home in new conversations. I\'m here to help you get there.',
     'book-btn':     '💬 Book a session — $25 USD',
     'book-note':    '50 min · video call',
+    'testi-title':  'Testimonials',
     'footer-manage':'Manage or cancel subscription',
     'footer-copy':  'Bebob 2026 © All rights reserved',
   },
@@ -585,9 +723,10 @@ const T = {
     'about-p1':     'Los idiomas siempre han sido mi forma de conectar con las personas, y me encanta ayudar a otros a encontrar esa confianza también.',
     'about-p2':     'Soy hablante nativa de español de Medellín, Colombia, y también hablo inglés, italiano básico y francés. Sé lo que se siente ser principiante — la emoción, la frustración, y el momento en que todo encaja.',
     'about-p3':     'Después de más de 3 años enseñando, creé esta app sencilla con frases y palabras prácticas que usas en el día a día, tanto en inglés como en español latinoamericano.',
-    'about-p4':     'Fuera de las clases, me gustan el yoga, la naturaleza, los animales y cualquier excusa para viajar. Esa curiosidad define cómo enseño: tranquila, abierta y genuinamente humana. Que las conversaciones nuevas se sientan como en casa. Estoy aquí para ayudarte a llegar.',
+    'about-p4':     'Fuera de las clases, me gustan el yoga, la naturaleza, los animales y cualquier excusa para viajar. Esa curiosidad define cómo enseño: tranquila, abierta y genuinamente humana. Que las conversaciones nuevas se sientan como en casa. Estoy aquí para ayudarte a llegar alhí.',
     'book-btn':     '💬 Reservar sesión — $25 USD',
     'book-note':    '50 min · videollamada',
+    'testi-title':  'Testimonios',
     'footer-manage':'Gestionar o cancelar suscripción',
     'footer-copy':  'Bebob 2026 © Todos los derechos reservados',
   }
@@ -745,5 +884,52 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 });
 </script>
+
+<!-- TESTIMONIALS SCRIPT -->
+<script>
+(function(){
+  const cards = document.querySelectorAll(".testi-card");
+  const dotsEl = document.getElementById("testiDots");
+  let current = 0, timer;
+
+  // Build dots
+  cards.forEach((_,i) => {
+    const d = document.createElement("button");
+    d.className = "testi-dot" + (i===0?" active":"");
+    d.setAttribute("aria-label","Testimonial "+(i+1));
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n){
+    cards[current].classList.remove("active");
+    dotsEl.children[current].classList.remove("active");
+    current = (n + cards.length) % cards.length;
+    cards[current].classList.add("active");
+    dotsEl.children[current].classList.add("active");
+    resetTimer();
+  }
+
+  function resetTimer(){
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 6000);
+  }
+
+  resetTimer();
+})();
+</script>
+
+<!-- WHATSAPP BUBBLE -->
+<a class="wa-bubble"
+   href="https://wa.me/17824095620?text=Hi%20Isabel!%20I%20have%20a%20question%20about%20bebob."
+   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="wa-bubble-label">Any questions? 💬</span>
+  <div class="wa-bubble-icon">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.532 5.854L.054 23.25a.75.75 0 00.916.916l5.396-1.478A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.725 9.725 0 01-4.95-1.355l-.355-.211-3.685 1.008 1.008-3.683-.211-.356A9.725 9.725 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+    </svg>
+  </div>
+</a>
 </body>
 </html>
