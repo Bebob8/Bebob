@@ -1588,11 +1588,6 @@ function getCategoryByKey(key){
 }
 
 function getDefaultCategory(){
-  const saved = localStorage.getItem(LS.selectedCat);
-  if (saved) {
-    const cat = getCategoryByKey(saved);
-    if (!cat.pro || proUnlocked) return cat;
-  }
   return categories.find(c => !c.pro) || categories[0];
 }
 
@@ -1633,9 +1628,9 @@ function getProSummaryHTML(){
   return `
     <div class="pill">Unlock ${proCount} PRO categories</div>
     <ul class="pro-summary">
-      <li>✅ Full BeVocab library — all categories unlocked</li>
-      <li>✅ Full BeConjugations — all 19 tenses</li>
-      <li>✅ Full BeEnglish — all categories unlocked</li>
+      <li>✅ Full BeVocab library · all categories unlocked</li>
+      <li>✅ Full BeConjugations · all 19 tenses</li>
+      <li>✅ Full BeEnglish · all categories unlocked</li>
       <li>⭐ Save favorites and review anytime</li>
     </ul>
   `;
@@ -1896,7 +1891,6 @@ let index = 0;
 select.addEventListener("change", () => {
   currentCategory = getCategoryByKey(select.value);
   index = 0;
-  localStorage.setItem(LS.selectedCat, currentCategory.key);
   render();
 });
 
@@ -1909,7 +1903,7 @@ function renderPaywall(){
   content.innerHTML = `
     <div class="lock-box">
       <h2>🔒 PRO Content</h2>
-      <p>Unlock <b>BeVocab + BeConjugations + BeEnglish</b> for <b>$9.99/year</b> — cancel anytime.</p>
+      <p>Unlock <b>BeVocab + BeConjugations + BeEnglish</b> for <b>$9.99/year</b> · cancel anytime.</p>
       ${getProSummaryHTML()}
       <button class="unlock-btn" id="unlockBtn" type="button">Unlock Everything – $9.99/year</button>
       <div class="note">One payment. All three apps. Activates automatically.</div>

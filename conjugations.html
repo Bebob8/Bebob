@@ -650,7 +650,7 @@ const NS = "beconjugations_";
 const categories = [
   // ══ FREE ══
   {
-    key:"presenteAR", label:"Presente — -AR regulares", emoji:"🟢", pro:false,
+    key:"presenteAR", label:"Presente · -AR regulares", labelEn:"Present · -AR regular", emoji:"🟢", pro:false,
     tense:"Presente de Indicativo",
     items:[
       {verb:"hablar",  en:"to speak",   emoji:"🗣️",  conj:["hablo","hablas","habla","hablamos","habláis","hablan"],         irreg:[]},
@@ -666,7 +666,7 @@ const categories = [
     ]
   },
   {
-    key:"presenteERIR", label:"Presente — -ER/-IR regulares", emoji:"🟡", pro:false,
+    key:"presenteERIR", label:"Presente · -ER/-IR regulares", labelEn:"Present · -ER/-IR regular", emoji:"🟡", pro:false,
     tense:"Presente de Indicativo",
     items:[
       {verb:"comer",   en:"to eat",     emoji:"🍽️",  conj:["como","comes","come","comemos","coméis","comen"],               irreg:[]},
@@ -684,7 +684,7 @@ const categories = [
 
   // ══ PRO ══
   {
-    key:"presenteIrreg", label:"Presente — irregulares frecuentes", emoji:"🔴", pro:true,
+    key:"presenteIrreg", label:"Presente · irregulares frecuentes", labelEn:"Present · common irregulars", emoji:"🔴", pro:true,
     tense:"Presente de Indicativo",
     items:[
       {verb:"ser",   en:"to be (permanent)", emoji:"✨", conj:["soy","eres","es","somos","sois","son"],              irreg:[0,1,2,3,4,5]},
@@ -700,7 +700,7 @@ const categories = [
     ]
   },
   {
-    key:"preteritoAR", label:"Pretérito indefinido — -AR", emoji:"⏮️", pro:true,
+    key:"preteritoAR", label:"Pretérito indefinido · -AR", labelEn:"Simple Past · -AR", emoji:"⏮️", pro:true,
     tense:"Pretérito Indefinido",
     items:[
       {verb:"hablar",  en:"to speak",   emoji:"🗣️",  conj:["hablé","hablaste","habló","hablamos","hablasteis","hablaron"],    irreg:[]},
@@ -716,7 +716,7 @@ const categories = [
     ]
   },
   {
-    key:"preteritoERIR", label:"Pretérito indefinido — -ER/-IR", emoji:"⏮️", pro:true,
+    key:"preteritoERIR", label:"Pretérito indefinido · -ER/-IR", labelEn:"Simple Past · -ER/-IR", emoji:"⏮️", pro:true,
     tense:"Pretérito Indefinido",
     items:[
       {verb:"comer",   en:"to eat",     emoji:"🍽️",  conj:["comí","comiste","comió","comimos","comisteis","comieron"],       irreg:[]},
@@ -732,7 +732,7 @@ const categories = [
     ]
   },
   {
-    key:"preteritoIrreg", label:"Pretérito indefinido — irregulares", emoji:"🔴", pro:true,
+    key:"preteritoIrreg", label:"Pretérito indefinido · irregulares", labelEn:"Simple Past · irregulars", emoji:"🔴", pro:true,
     tense:"Pretérito Indefinido",
     items:[
       {verb:"ser/ir", en:"to be / to go",   emoji:"✨", conj:["fui","fuiste","fue","fuimos","fuisteis","fueron"],           irreg:[0,1,2,3,4,5]},
@@ -748,7 +748,7 @@ const categories = [
     ]
   },
   {
-    key:"imperfectoAR", label:"Pretérito imperfecto — -AR", emoji:"🕰️", pro:true,
+    key:"imperfectoAR", label:"Pretérito imperfecto · -AR", labelEn:"Imperfect · -AR", emoji:"🕰️", pro:true,
     tense:"Pretérito Imperfecto",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablaba","hablabas","hablaba","hablábamos","hablabais","hablaban"],irreg:[]},
@@ -764,7 +764,7 @@ const categories = [
     ]
   },
   {
-    key:"imperfectoERIR", label:"Pretérito imperfecto — -ER/-IR", emoji:"🕰️", pro:true,
+    key:"imperfectoERIR", label:"Pretérito imperfecto · -ER/-IR", labelEn:"Imperfect · -ER/-IR", emoji:"🕰️", pro:true,
     tense:"Pretérito Imperfecto",
     items:[
       {verb:"comer",   en:"to eat",    emoji:"🍽️", conj:["comía","comías","comía","comíamos","comíais","comían"],irreg:[]},
@@ -780,7 +780,7 @@ const categories = [
     ]
   },
   {
-    key:"imperfectoIrreg", label:"Pretérito imperfecto — irregulares", emoji:"🔴", pro:true,
+    key:"imperfectoIrreg", label:"Pretérito imperfecto · irregulares", labelEn:"Imperfect · irregulars", emoji:"🔴", pro:true,
     tense:"Pretérito Imperfecto",
     items:[
       {verb:"ser",  en:"to be",  emoji:"✨", conj:["era","eras","era","éramos","erais","eran"],    irreg:[0,1,2,3,4,5]},
@@ -789,7 +789,7 @@ const categories = [
     ]
   },
   {
-    key:"futuro", label:"Futuro simple", emoji:"🔮", pro:true,
+    key:"futuro", label:"Futuro simple", labelEn:"Simple Future", emoji:"🔮", pro:true,
     tense:"Futuro Simple de Indicativo",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablaré","hablarás","hablará","hablaremos","hablaréis","hablarán"],irreg:[]},
@@ -805,7 +805,7 @@ const categories = [
     ]
   },
   {
-    key:"condicional", label:"Condicional simple", emoji:"🤔", pro:true,
+    key:"condicional", label:"Condicional simple", labelEn:"Conditional", emoji:"🤔", pro:true,
     tense:"Condicional Simple",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablaría","hablarías","hablaría","hablaríamos","hablaríais","hablarían"],irreg:[]},
@@ -821,7 +821,7 @@ const categories = [
     ]
   },
   {
-    key:"presentePerf", label:"Pretérito perfecto compuesto", emoji:"✅", pro:true,
+    key:"presentePerf", label:"Pretérito perfecto compuesto", labelEn:"Present Perfect", emoji:"✅", pro:true,
     tense:"Pretérito Perfecto Compuesto (haber + participio)",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["he hablado","has hablado","ha hablado","hemos hablado","habéis hablado","han hablado"],irreg:[]},
@@ -837,7 +837,7 @@ const categories = [
     ]
   },
   {
-    key:"pluscuamperf", label:"Pretérito pluscuamperfecto", emoji:"⏪", pro:true,
+    key:"pluscuamperf", label:"Pretérito pluscuamperfecto", labelEn:"Past Perfect", emoji:"⏪", pro:true,
     tense:"Pretérito Pluscuamperfecto",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["había hablado","habías hablado","había hablado","habíamos hablado","habíais hablado","habían hablado"],irreg:[]},
@@ -851,7 +851,7 @@ const categories = [
     ]
   },
   {
-    key:"subjuntivoPresente", label:"Subjuntivo presente", emoji:"🌀", pro:true,
+    key:"subjuntivoPresente", label:"Subjuntivo presente", labelEn:"Present Subjunctive", emoji:"🌀", pro:true,
     tense:"Presente de Subjuntivo",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hable","hables","hable","hablemos","habléis","hablen"],irreg:[]},
@@ -867,7 +867,7 @@ const categories = [
     ]
   },
   {
-    key:"subjuntivoImperfecto", label:"Subjuntivo imperfecto", emoji:"🌀", pro:true,
+    key:"subjuntivoImperfecto", label:"Subjuntivo imperfecto", labelEn:"Imperfect Subjunctive", emoji:"🌀", pro:true,
     tense:"Pretérito Imperfecto de Subjuntivo",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablara","hablaras","hablara","habláramos","hablarais","hablaran"],irreg:[]},
@@ -881,7 +881,7 @@ const categories = [
     ]
   },
   {
-    key:"imperativo", label:"Imperativo (comandos)", emoji:"⚡", pro:true,
+    key:"imperativo", label:"Imperativo (comandos)", labelEn:"Imperative (commands)", emoji:"⚡", pro:true,
     tense:"Imperativo",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["—","habla","hable","hablemos","hablad","hablen"],irreg:[]},
@@ -897,7 +897,7 @@ const categories = [
     ]
   },
   {
-    key:"gerundioParti", label:"Gerundio y participio", emoji:"🔤", pro:true,
+    key:"gerundioParti", label:"Gerundio y participio", labelEn:"Gerund & Participle", emoji:"🔤", pro:true,
     tense:"Gerundio · Participio",
     items:[
       {verb:"hablar",  en:"to speak",  emoji:"🗣️", conj:["hablando","hablado","—","—","—","—"],irreg:[]},
@@ -913,7 +913,7 @@ const categories = [
     ]
   },
   {
-    key:"reflexivos", label:"Verbos reflexivos", emoji:"🪞", pro:true,
+    key:"reflexivos", label:"Verbos reflexivos", labelEn:"Reflexive Verbs", emoji:"🪞", pro:true,
     tense:"Presente de Indicativo (reflexivo)",
     items:[
       {verb:"levantarse",en:"to get up",     emoji:"🌅", conj:["me levanto","te levantas","se levanta","nos levantamos","os levantáis","se levantan"],irreg:[]},
@@ -929,7 +929,7 @@ const categories = [
     ]
   },
   {
-    key:"gustarVerbs", label:"Verbos tipo 'gustar'", emoji:"❤️", pro:true,
+    key:"gustarVerbs", label:"Verbos tipo 'gustar'", labelEn:"Verbs like 'gustar'", emoji:"❤️", pro:true,
     tense:"Presente de Indicativo",
     items:[
       {verb:"gustar",   en:"to like",        emoji:"👍", conj:["me gusta(n)","te gusta(n)","le gusta(n)","nos gusta(n)","os gusta(n)","les gusta(n)"],irreg:[0,1,2,3,4,5]},
@@ -1075,7 +1075,8 @@ function refreshDropdown(){
     const opt = document.createElement("option");
     opt.value = cat.key;
     const lock = cat.pro && !isPro ? " 🔒" : "";
-    opt.textContent = cat.emoji + " " + cat.label + lock;
+    const catLabel = getSearchLang() === "en" && cat.labelEn ? cat.labelEn : cat.label;
+    opt.textContent = cat.emoji + " " + catLabel + lock;
     sel.appendChild(opt);
   });
   if (currentCat) sel.value = currentCat.key;
@@ -1651,7 +1652,7 @@ function renderInlineSearch(){
       <div class="isearch-pro-lock">
         <div class="lock-icon">🔒</div>
         <p>+${lockedCount} ${lang==="es" ? "tiempos más disponibles con PRO" : "more tenses available with PRO"}</p>
-        <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish — $9.99/${lang==="es"?"año":"year"} →</a>
+        <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish · $9.99/${lang==="es"?"año":"year"} →</a>
       </div>`;
   }
 
@@ -1723,7 +1724,7 @@ function renderSearchResults(result, raw) {
     html += `<div class="pro-lock-card">
       <div class="lock-icon">🔒</div>
       <p>+${lockedCount} tiempos más disponibles con PRO<br><span style="font-weight:700;font-size:13px">Futuro, Condicional, Subjuntivo, Imperativo y más</span></p>
-      <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish — $9.99/año →</a>
+      <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish · $9.99/año →</a>
     </div>`;
   }
   html += `</div>`;

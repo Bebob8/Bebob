@@ -52,7 +52,7 @@ body.fade-out{ opacity:0; }
   z-index:300;
   background:#fff;
   border-radius:20px;
-  box-shadow:0 4px 4px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.05);
+  box-shadow:0 1px 4px rgba(0,0,0,.04);
   border:1px solid rgba(0,0,0,.06);
   display:flex;
   align-items:center;
@@ -60,6 +60,14 @@ body.fade-out{ opacity:0; }
   padding:0 18px;
   min-height:62px;
   gap:12px;
+  transition:background .3s, box-shadow .3s, border-color .3s, backdrop-filter .3s;
+}
+.home-header.scrolled{
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 6px rgba(0,0,0,.04);
+  border-color:rgba(255,255,255,.3);
 }
 .home-logo{
   display:flex;
@@ -128,6 +136,7 @@ body.fade-out{ opacity:0; }
   letter-spacing:.2px;
 }
 .home-btn-solid:hover{ opacity:.88; }
+.home-btn-green{ background:#0be1a1 !important; border-color:#0be1a1 !important; color:#000 !important; }
 .home-user-area{ display:none; align-items:center; gap:8px; }
 .home-user-chip{
   font-size:13px;
@@ -222,6 +231,9 @@ body.fade-out{ opacity:0; }
   margin-top:4px;
   padding:13px;
   font-size:15px;
+  background:#0be1a1 !important;
+  border-color:#0be1a1 !important;
+  color:#000 !important;
 }
 .home-modal-switch{
   margin-top:16px;
@@ -282,49 +294,62 @@ body.fade-out{ opacity:0; }
   margin-bottom:36px;
 }
 
-/* ── CHOICE BUTTONS ── */
-.choice-row{
-  display:flex;
-  gap:14px;
-  justify-content:center;
-  flex-wrap:wrap;
+/* ── HERO BUTTON GRID ── */
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  max-width:500px;
+  margin:24px auto 0;
 }
-.choice-btn{
+.hero-btn{
   display:flex;
   align-items:center;
-  gap:10px;
+  justify-content:center;
+  gap:9px;
   font-family:'Nunito',sans-serif;
-  font-size:17px;
+  font-size:16px;
   font-weight:900;
-  padding:18px 50px;
+  padding:0 12px;
+  height:64px;
   border-radius:18px;
-  border:1px solid transparent;
-  cursor:pointer;
   text-decoration:none;
   letter-spacing:.2px;
+  cursor:pointer;
   transition:transform .15s, box-shadow .15s, opacity .15s;
-  min-width:200px;
-  justify-content:center;
+  border:2px solid transparent;
 }
-.choice-btn:hover{ transform:translateY(-3px); }
+.hero-btn:hover{ transform:translateY(-2px); opacity:.9; }
 .choice-es{
-  background:var(--red);
-  color:#fff;
-  box-shadow:0 2px 24px rgba(232,99,90,.28);
+  background:#fff;
+  color:#000;
+  border-color:var(--red);
+  box-shadow:0 4px 16px rgba(0,0,0,.06);
 }
-.choice-es:hover{ box-shadow:0 10px 32px rgba(232,99,90,.38); }
+.choice-es:hover{ box-shadow:0 8px 24px rgba(0,0,0,.10); }
 .choice-en{
   background:#fff;
   color:var(--text);
-  border-color:var(--border);
+  border-color:var(--red);
   box-shadow:0 4px 16px rgba(0,0,0,.06);
 }
 .choice-en:hover{ border-color:var(--red-mid); box-shadow:0 8px 24px rgba(0,0,0,.10); }
+.hero-btn-book{
+  background:#fff;
+  color:#000;
+  border-color:var(--red);
+  box-shadow:0 4px 16px rgba(0,0,0,.06);
+}
+.hero-btn-pkg{
+  background:#fff;
+  color:#000;
+  border-color:var(--red);
+  box-shadow:0 4px 16px rgba(0,0,0,.06);
+}
 .choice-flag{ font-size:22px; }
 
 /* ── ABOUT ── */
 .about{
-  border-top:1px solid var(--border);
   padding:48px 24px 52px;
 }
 .about-inner{
@@ -377,18 +402,60 @@ body.fade-out{ opacity:0; }
 }
 .book-btn{
   display:inline-block;
-  background:var(--red);
-  color:#fff;
+  background:#0be1a1;
+  color:#000;
   font-family:'Nunito',sans-serif;
   font-size:16px;
   font-weight:800;
   padding:11px 22px;
   border-radius:12px;
+  border:2px solid #0be1a1;
   text-decoration:none;
   letter-spacing:.2px;
   transition:opacity .15s;
 }
-.book-btn:hover{ opacity:.88; }
+.book-btn:hover{ opacity:.85; }
+.pkg-btn{
+  display:inline-block;
+  background:#0be1a1;
+  color:#000;
+  font-family:'Nunito',sans-serif;
+  font-size:15px;
+  font-weight:800;
+  padding:10px 20px;
+  border-radius:12px;
+  border:2px solid #0be1a1;
+  text-decoration:none;
+  letter-spacing:.2px;
+  transition:opacity .15s;
+  margin-left:8px;
+}
+.pkg-btn:hover{ opacity:.88; }
+.about-btns{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.about-btns .book-btn,
+.about-btns .pkg-btn{
+  flex:1;
+  min-width:140px;
+  text-align:center;
+  margin-left:0;
+}
+@media(max-width:420px){
+  .about-btns{
+    flex-direction:column;
+    align-items:center;
+  }
+  .about-btns .book-btn,
+  .about-btns .pkg-btn{
+    width:100%;
+    max-width:280px;
+    flex:none;
+  }
+}
 .about-meta{
   display:flex;
   align-items:center;
@@ -416,7 +483,6 @@ body.fade-out{ opacity:0; }
 /* ── FOOTER ── */
 footer{
   background:#fff;
-  border-top:1px solid var(--border);
   padding:20px 24px;
   text-align:center;
 }
@@ -438,7 +504,6 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 .testimonials{
   padding:32px 20px 24px;
   background:#fff;
-  border-top:1px solid var(--border);
   text-align:center;
 }
 .testi-carousel{ position:relative; max-width:560px; margin:0 auto; }
@@ -473,6 +538,49 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
   padding:0; transition:background .2s, transform .2s;
 }
 .testi-dot.active{ background:var(--red); transform:scale(1.2); }
+
+/* ── INSTAGRAM BUBBLE ── */
+.ig-bubble{
+  position:fixed;
+  bottom:88px; right:24px;
+  z-index:500;
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none;
+}
+.ig-bubble-icon{
+  width:52px; height:52px;
+  background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 16px rgba(214,36,159,.35);
+  transition:transform .2s, box-shadow .2s;
+  flex-shrink:0;
+}
+.ig-bubble:hover .ig-bubble-icon{
+  transform:scale(1.08);
+  box-shadow:0 6px 20px rgba(214,36,159,.45);
+}
+.ig-bubble-label{
+  background:#fff;
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:12px; font-weight:800;
+  color:var(--text);
+  box-shadow:0 2px 12px rgba(0,0,0,.10);
+  white-space:nowrap;
+  opacity:0;
+  transform:translateX(8px);
+  transition:opacity .2s, transform .2s;
+  pointer-events:none;
+}
+.ig-bubble:hover .ig-bubble-label{
+  opacity:1;
+  transform:translateX(0);
+}
+@media(max-width:480px){
+  .ig-bubble{ bottom:80px; right:16px; }
+  .ig-bubble-label{ display:none; }
+}
 
 /* ── WHATSAPP BUBBLE ── */
 .wa-bubble{
@@ -536,10 +644,26 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 }
 .footer-social a:hover{ opacity:1; color:var(--red); }
 .footer-social svg{ flex-shrink:0; }
+.ig-pill{
+  display:inline-flex !important;
+  align-items:center;
+  gap:8px;
+  background:#0be1a1 !important;
+  color:#000 !important;
+  border:1.5px solid #0be1a1;
+  border-radius:99px;
+  padding:8px 18px;
+  font-size:13px !important;
+  font-weight:800 !important;
+  opacity:1 !important;
+  transition:opacity .15s !important;
+}
+.ig-pill:hover{ opacity:.85 !important; }
 
 @media(max-width:700px){
   .hero{ padding:88px 20px 28px; }
-  .choice-btn{ min-width:100%; }
+  .hero-grid{ max-width:100%; gap:10px; }
+  .hero-btn{ font-size:14px; padding:0 8px; height:56px; }
   .about-meta{ justify-content:center; }
   .home-header{ left:10px; right:10px; top:8px; padding:0 14px; min-height:56px; }
   .home-logo img{ height:36px; }
@@ -558,10 +682,10 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 <header class="home-header">
   <a class="home-logo" href="index.html"><img src="bebob.png" alt="bebob" /></a>
   <div class="home-nav-right">
-    <button class="home-lang-btn" id="langToggle" onclick="toggleLang()">EN | ES</button>
+    <button class="home-lang-btn" id="langToggle" onclick="toggleLang()">ES</button>
     <div class="home-auth-btns" id="homeAuthBtns">
       <button class="home-btn-ghost" onclick="openHomeAuth('signin')">Login</button>
-      <button class="home-btn-solid" onclick="openHomeAuth('signup')">Sign up</button>
+      <button class="home-btn-solid home-btn-green" onclick="openHomeAuth('signup')">Sign up</button>
     </div>
     <div class="home-user-area" id="homeUserArea">
       <span class="home-user-chip" id="homeUserChip"></span>
@@ -584,23 +708,25 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
   <button class="home-btn-solid home-modal-submit" id="homeAuthSubmit" onclick="submitHomeAuth()">Sign in</button>
   <p class="home-modal-switch">
     <span id="homeModalSwitchText">Don't have an account?</span>
-    <button onclick="switchHomeAuthMode()">Sign up</button>
+    <button id="homeModalSwitchBtn" onclick="switchHomeAuthMode()">Sign up</button>
   </p>
 </div>
 
 <!-- HERO -->
 <section class="hero">
-  <h1 data-key="hero-h1">A vocabulary app for <span>real life.</span></h1>
-  <p class="hero-sub" data-key="hero-sub">Real-life vocabulary, everyday communication.</p>
-  <div class="choice-row">
-    <a class="choice-btn choice-es go" href="spanish-hub.html">
+  <h1 data-key="hero-h1">Your local vocabulary for <span>Spanish & English</span> 🇨🇴🇺🇸</h1>
+  <p class="hero-sub" data-key="hero-sub">Real Colombian Spanish and everyday English.</p>
+  <div class="hero-grid">
+    <a class="hero-btn choice-es go" href="spanish-hub.html">
       <span class="choice-flag">🇨🇴</span>
       <span data-key="cta-es">Learn Spanish</span>
     </a>
-    <a class="choice-btn choice-en go" href="english-hub.html">
+    <a class="hero-btn choice-en go" href="english-hub.html">
       <span class="choice-flag">🇺🇸</span>
       <span data-key="cta-en">Learn English</span>
     </a>
+    <a class="hero-btn hero-btn-book" href="book.html">🗣️ <span data-key="hero-book">Book 1:1 Session</span></a>
+    <a class="hero-btn hero-btn-pkg" href="packages.html">📦 <span data-key="hero-pkg">Buy a Package</span></a>
   </div>
 </section>
 
@@ -612,15 +738,17 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
     <div class="about-photo-placeholder" style="display:none;">👩</div>
     <div class="about-text">
       <h2 data-key="about-h2">Hi, I'm Isabel 🇨🇴</h2>
-      <p data-key="about-p2">I'm a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner — excitement, frustration, and the moment it finally clicks.</p>
-      <p class="about-highlight" data-key="about-p3">After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.</p>
-      <p data-key="about-p4">Outside of teaching, I'm into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach -calm, open, and genuinely human. I want you to feel at home in new conversations. I'm here to help you get there.</p>
-      <a class="book-btn" data-key="book-btn" href="book.html">💬 Book a session — $25 USD</a>
+      <div style="margin-bottom:12px;"><p data-key="about-p2" style="display:inline;">I'm a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner · excitement, frustration, and the moment it finally clicks.</p><button onclick="toggleAbout()" id="aboutToggle" style="background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:var(--red);padding:0 0 0 5px;display:inline;transition:opacity .15s;">read more ↓</button></div>
+      <div id="aboutMore" style="overflow:hidden; max-height:0; opacity:0; transition:max-height .4s ease, opacity .3s ease;">
+        <p class="about-highlight" data-key="about-p3">After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.</p>
+        <p data-key="about-p4">Outside of teaching, I'm into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach · calm, open, and genuinely human. I want you to feel at home in new conversations. I'm here to help you get there.</p>
+      </div>
+      <div class="about-btns">
+        <a class="book-btn" data-key="book-btn" href="book.html">🗣️ Speak Up → 1:1 Session</a>
+        <a class="pkg-btn" data-key="pkg-btn" href="packages.html">📦 Buy a package</a>
+      </div>
       <div class="about-meta">
         <span class="book-note" data-key="book-note">50 min · video call</span>
-        <a class="social-link" href="https://www.instagram.com/mybebob?igsh=aTExMms5NTZtM2tu&utm_source=qr" target="_blank" rel="noopener">
-          <i class="fab fa-instagram"></i> @mybebob
-        </a>
       </div>
     </div>
   </div>
@@ -633,7 +761,7 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 
     <div class="testi-card active">
       <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Isabel is very understanding and supports whatever your learning pace is - she makes me feel comfortable to get it wrong."</p>
+      <p class="testi-text" data-key="testi-emma">"Isabel is very understanding and supports whatever your learning pace is — she makes me feel comfortable to get it wrong."</p>
       <div class="testi-author">
         <div class="testi-avatar">🇬🇧</div>
         <span class="testi-name">Emma</span>
@@ -642,7 +770,7 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 
     <div class="testi-card">
       <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Isabel is an amazing teacher! I've been learning with her for 6 months and our classes are always productive, fun and full of new material. Her energy and ability to adapt made me consistent in my learning. VAMOS!!!"</p>
+      <p class="testi-text" data-key="testi-kieran">"Isabel is an amazing teacher! I've been learning with her for 6 months and our classes are always productive, fun and full of new material. Her energy and ability to adapt made me consistent in my learning. VAMOS!!!"</p>
       <div class="testi-author">
         <div class="testi-avatar">🇮🇪</div>
         <span class="testi-name">Kieran</span>
@@ -651,7 +779,7 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 
     <div class="testi-card">
       <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Isabel helped me in improving my conversational skills and feeling comfortable while speaking. Isabel is fun to work with!"</p>
+      <p class="testi-text" data-key="testi-bart">"Isabel helped me in improving my conversational skills and feeling comfortable while speaking. Isabel is fun to work with!"</p>
       <div class="testi-author">
         <div class="testi-avatar">🇳🇱</div>
         <span class="testi-name">Bart</span>
@@ -660,19 +788,19 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 
     <div class="testi-card">
       <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Isa, you are very good."</p>
+      <p class="testi-text" data-key="testi-juelle">"I enjoy learning with Isabel. She's a great teacher. She's patient and encouraging. I enjoy her method of teaching, and my Spanish is improving with each session."</p>
       <div class="testi-author">
         <div class="testi-avatar">🇺🇸</div>
-        <span class="testi-name">Ricardo</span>
+        <span class="testi-name">Juelle</span>
       </div>
     </div>
 
     <div class="testi-card">
       <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"I enjoy learning with Isabel. She's a great teacher. She's patient and encouraging. I enjoy her method of teaching, and my Spanish is improving with each session."</p>
+      <p class="testi-text" data-key="testi-david">"I loved Isabel's teaching style and the bebob platform. Everything is super clear, she's incredibly patient and always available when you need her 🫶 The attitude, patience, and knowledge have always been wonderful! Loved it!"</p>
       <div class="testi-author">
-        <div class="testi-avatar">🇺🇸</div>
-        <span class="testi-name">Juelle</span>
+        <div class="testi-avatar">🇨🇴</div>
+        <span class="testi-name">David</span>
       </div>
     </div>
 
@@ -684,13 +812,15 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 <footer>
   <img src="bebob.png" alt="bebob" />
   <p>mybebob.com</p>
-  <a class="manage-link" data-key="footer-manage" href="https://billing.stripe.com/p/login/dRm6oH7Ak8ce71F8KXdUY00" target="_blank">Manage or cancel subscription</a>
+  <a class="manage-link" data-key="footer-manage" href="https://billing.stripe.com/p/login/dRm6oH7Ak8ce71F8KXdUY00" target="_blank">My account</a>
+  <br>
+  <a class="manage-link" href="terms.html">Terms & Conditions</a>
   <div class="footer-social">
-    <a href="https://www.instagram.com/mybebob?igsh=aTExMms5NTZtM2tu&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <a href="https://www.instagram.com/mybebob?igsh=aTExMms5NTZtM2tu&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram" class="ig-pill">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
       </svg>
-      @mybebob
+      <span>Follow along · @mybebob</span>
     </a>
   </div>
   <p class="footer-copy" data-key="footer-copy">Bebob 2026 © All rights reserved</p>
@@ -699,35 +829,77 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 <script>
 const T = {
   en: {
-    'hero-h1':      'A vocabulary app for <span>real life.</span>',
-    'hero-sub':     'Real-life vocabulary, everyday communication.',
+    'hero-h1':      'Your local vocabulary for <span>Spanish & English</span> 🇨🇴🇺🇸',
+    'hero-sub':     'Real Colombian Spanish and everyday English.',
     'cta-es':       'Learn Spanish',
     'cta-en':       'Learn English',
     'about-h2':     'Hi, I\'m Isabel 🇨🇴',
     'about-p1':     'Languages have always been my way of connecting with people and I love helping others find that confidence too.',
-    'about-p2':     'I\'m a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner — excitement, frustration, and the moment it finally clicks.',
+    'about-p2':     'I\'m a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner · excitement, frustration, and the moment it finally clicks.',
     'about-p3':     'After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.',
-    'about-p4':     'Outside of teaching, I\'m into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach -calm, open, and genuinely human. I want you to feel at home in new conversations. I\'m here to help you get there.',
-    'book-btn':     '💬 Book a session — $25 USD',
+    'about-p4':     'Outside of teaching, I\'m into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach · calm, open, and genuinely human. I want you to feel at home in new conversations. I\'m here to help you get there.',
+    'book-btn':     '🗣️ Speak Up → 1:1 Session',
+    'pkg-btn':      '📦 Buy a package',
     'book-note':    '50 min · video call',
     'testi-title':  'Testimonials',
-    'footer-manage':'Manage or cancel subscription',
+    'testi-emma':   '"Isabel is very understanding and supports whatever your learning pace is — she makes me feel comfortable to get it wrong."',
+    'testi-kieran': '"Isabel is an amazing teacher! I\'ve been learning with her for 6 months and our classes are always productive, fun and full of new material. Her energy and ability to adapt made me consistent in my learning. VAMOS!!!"',
+    'testi-bart':   '"Isabel helped me in improving my conversational skills and feeling comfortable while speaking. Isabel is fun to work with!"',
+    'testi-juelle': '"I enjoy learning with Isabel. She\'s a great teacher. She\'s patient and encouraging. I enjoy her method of teaching, and my Spanish is improving with each session."',
+    'testi-david':  '"I loved Isabel\'s teaching style and the bebob platform. Everything is super clear, she\'s incredibly patient and always available when you need her 🫶 The attitude, patience, and knowledge have always been wonderful! Loved it!"',
+    'hero-book':          'Book 1:1 Session',
+    'hero-pkg':           'Buy a Package',
+    'modal-signin-title': 'Sign in to bebob',
+    'modal-signin-sub':   'Welcome back',
+    'modal-signin-btn':   'Sign in',
+    'modal-signup-title': 'Create your account',
+    'modal-signup-sub':   'Start learning today',
+    'modal-signup-btn':   'Create account',
+    'modal-no-account':   "Don't have an account?",
+    'modal-has-account':  'Already have an account?',
+    'modal-signup-link':  'Sign up',
+    'modal-signin-link':  'Sign in',
+    'modal-email':        'Email',
+    'modal-password':     'Password',
+    'modal-forgot':       'Forgot password?',
+    'footer-manage':'My account',
     'footer-copy':  'Bebob 2026 © All rights reserved',
   },
   es: {
-    'hero-h1':      'Una app de vocabulario para <span>la vida real.</span>',
-    'hero-sub':     'Vocabulario de la vida real, comunicación del día a día.',
+    'hero-h1':      'Tu vocabulario local para <span>español e inglés</span> 🇨🇴🇺🇸',
+    'hero-sub':     'Español colombiano real e inglés cotidiano.',
     'cta-es':       'Aprender español',
     'cta-en':       'Aprender inglés',
     'about-h2':     'Hola, soy Isabel 🇨🇴',
     'about-p1':     'Los idiomas siempre han sido mi forma de conectar con las personas, y me encanta ayudar a otros a encontrar esa confianza también.',
-    'about-p2':     'Soy hablante nativa de español de Medellín, Colombia, y también hablo inglés, italiano básico y francés. Sé lo que se siente ser principiante — la emoción, la frustración, y el momento en que todo encaja.',
+    'about-p2':     'Soy hablante nativa de español de Medellín, Colombia, y también hablo inglés, italiano básico y francés básico. Sé lo que se siente ser principiante · la emoción, la frustración, y el momento en que todo encaja.',
     'about-p3':     'Después de más de 3 años enseñando, creé esta app sencilla con frases y palabras prácticas que usas en el día a día, tanto en inglés como en español latinoamericano.',
-    'about-p4':     'Fuera de las clases, me gustan el yoga, la naturaleza, los animales y cualquier excusa para viajar. Esa curiosidad define cómo enseño: tranquila, abierta y genuinamente humana. Que las conversaciones nuevas se sientan como en casa. Estoy aquí para ayudarte a llegar alhí.',
-    'book-btn':     '💬 Reservar sesión — $25 USD',
+    'about-p4':     'Fuera de las clases, me gustan el yoga, la naturaleza, los animales y cualquier excusa para viajar. Esa curiosidad define cómo enseño: tranquila, abierta y genuinamente humana. Que las conversaciones nuevas se sientan como en casa. Estoy aquí para ayudarte a llegar ahí.',
+    'hero-book':    'Reservar Sesión 1:1',
+    'hero-pkg':     'Comprar Paquete',
+    'book-btn':     '🗣️ Reservar → Sesión 1:1',
+    'pkg-btn':      '📦 Comprar paquete',
     'book-note':    '50 min · videollamada',
     'testi-title':  'Testimonios',
-    'footer-manage':'Gestionar o cancelar suscripción',
+    'testi-emma':   '"Isabel es muy comprensiva y apoya cualquier ritmo de aprendizaje. Me hace sentir cómoda al equivocarme."',
+    'testi-kieran': '"¡Isabel es una maestra increíble! Llevo 6 meses aprendiendo con ella y nuestras clases siempre son productivas, divertidas y llenas de material nuevo. Su energía y capacidad de adaptación me hicieron constante en mi aprendizaje. ¡VAMOS!!!"',
+    'testi-bart':   '"Isabel me ayudó a mejorar mis habilidades de conversación y a sentirme cómodo al hablar. ¡Es muy agradable aprender con ella!"',
+    'testi-juelle': '"Disfruto aprender con Isabel. Es una gran maestra. Es paciente y motivadora. Me gusta su método de enseñanza, y mi español mejora con cada sesión."',
+    'testi-david':  '"¡Me encantó la forma de enseñanza de Isa y la plataforma de bebob! Enseña súper claro, es súper paciente y siempre está disponible cuando uno la necesita 🫶 La actitud, la paciencia y el conocimiento siempre han sido maravillosos. ¡Me encantó!"',
+    'modal-signin-title': 'Inicia sesión en bebob',
+    'modal-signin-sub':   'Bienvenida de nuevo',
+    'modal-signin-btn':   'Iniciar sesión',
+    'modal-signup-title': 'Crea tu cuenta',
+    'modal-signup-sub':   'Empieza a aprender hoy',
+    'modal-signup-btn':   'Crear cuenta',
+    'modal-no-account':   '¿No tienes cuenta?',
+    'modal-has-account':  '¿Ya tienes cuenta?',
+    'modal-signup-link':  'Regístrate',
+    'modal-signin-link':  'Inicia sesión',
+    'modal-email':        'Correo electrónico',
+    'modal-password':     'Contraseña',
+    'modal-forgot':       '¿Olvidaste tu contraseña?',
+    'footer-manage':'Mi cuenta',
     'footer-copy':  'Bebob 2026 © Todos los derechos reservados',
   }
 };
@@ -748,7 +920,7 @@ document.querySelectorAll('a.go').forEach(a => {
 function applyLang(l) {
   lang = l;
   const btn = document.getElementById('langToggle');
-  if (btn) btn.textContent = lang === 'es' ? 'ES | EN' : 'EN | ES';
+  if (btn) btn.textContent = lang === 'es' ? 'EN' : 'ES';
   document.querySelectorAll('[data-key]').forEach(el => {
     const v = T[lang][el.getAttribute('data-key')];
     if (v !== undefined) el.innerHTML = v;
@@ -793,10 +965,15 @@ let homeAuthMode = 'signin';
 function openHomeAuth(mode) {
   homeAuthMode = mode;
   const isSignin = mode === 'signin';
-  document.getElementById('homeModalTitle').textContent = isSignin ? 'Sign in to bebob' : 'Create your account';
-  document.getElementById('homeModalSub').textContent   = isSignin ? 'Welcome back' : 'Start learning today';
-  document.getElementById('homeAuthSubmit').textContent = isSignin ? 'Sign in' : 'Create account';
-  document.getElementById('homeModalSwitchText').textContent = isSignin ? "Don't have an account?" : 'Already have an account?';
+  const t = T[lang] || T['en'];
+  document.getElementById('homeModalTitle').textContent = isSignin ? t['modal-signin-title'] : t['modal-signup-title'];
+  document.getElementById('homeModalSub').textContent   = isSignin ? t['modal-signin-sub']   : t['modal-signup-sub'];
+  document.getElementById('homeAuthSubmit').textContent = isSignin ? t['modal-signin-btn']   : t['modal-signup-btn'];
+  document.getElementById('homeModalSwitchText').textContent = isSignin ? t['modal-no-account'] : t['modal-has-account'];
+  document.getElementById('homeModalSwitchBtn').textContent  = isSignin ? t['modal-signup-link'] : t['modal-signin-link'];
+  document.getElementById('homeAuthEmail').placeholder = t['modal-email'];
+  document.getElementById('homeAuthPwd').placeholder   = t['modal-password'];
+  document.getElementById('homeModalForgot').textContent = t['modal-forgot'];
   document.getElementById('homeModalForgot').style.display = isSignin ? 'block' : 'none';
   document.getElementById('homeAuthError').textContent = '';
   document.getElementById('homeModalOverlay').style.display = 'block';
@@ -872,6 +1049,26 @@ function showHomeToast(msg) {
   setTimeout(() => t.remove(), 3200);
 }
 
+function toggleAbout() {
+  const box = document.getElementById('aboutMore');
+  const btn = document.getElementById('aboutToggle');
+  const open = box.style.maxHeight !== '0px' && box.style.maxHeight !== '';
+  if (open) {
+    box.style.maxHeight = '0';
+    box.style.opacity   = '0';
+    btn.textContent     = 'read more ↓';
+  } else {
+    box.style.maxHeight = '400px';
+    box.style.opacity   = '1';
+    btn.textContent     = 'read less ↑';
+  }
+}
+
+window.addEventListener('scroll', () => {
+  document.querySelector('.home-header')
+    .classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
 document.addEventListener('DOMContentLoaded', async () => {
   applyLang(detectLang());
   requestAnimationFrame(() => document.body.classList.add('visible'));
@@ -918,6 +1115,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   resetTimer();
 })();
 </script>
+
+<!-- INSTAGRAM BUBBLE -->
+<a class="ig-bubble" href="https://www.instagram.com/mybebob" target="_blank" rel="noopener" aria-label="Follow on Instagram">
+  <span class="ig-bubble-label">Follow along 📸</span>
+  <div class="ig-bubble-icon">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+    </svg>
+  </div>
+</a>
 
 <!-- WHATSAPP BUBBLE -->
 <a class="wa-bubble"

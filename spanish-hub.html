@@ -123,21 +123,23 @@ body.fade-out{ opacity:0; }
 .tool-tags{
   display:flex;
   flex-wrap:wrap;
-  gap:6px;
+  gap:2px;
   margin-bottom:20px;
 }
 .tag{
-  background:var(--red-light);
+  font-size:12px;
+  font-weight:700;
   color:var(--red);
-  font-size:11px;
-  font-weight:800;
-  padding:3px 10px;
-  border-radius:999px;
+}
+.tag + .tag::before{
+  content:'· ';
+  color:var(--soft);
+  font-weight:400;
 }
 .tool-cta{
   display:block;
-  background:var(--red);
-  color:#fff;
+  background:#0be1a1;
+  color:#000;
   font-family:'Nunito',sans-serif;
   font-size:15px;
   font-weight:900;
@@ -145,7 +147,9 @@ body.fade-out{ opacity:0; }
   border-radius:14px;
   text-align:center;
   letter-spacing:.2px;
+  transition:opacity .15s;
 }
+.tool-cta:hover{ opacity:.88; }
 .tool-free{
   text-align:center;
   font-size:12px;
@@ -198,7 +202,7 @@ footer p{
 <section class="hub-hero">
   <div class="hub-label" data-key="hub-label">🇨🇴 Spanish</div>
   <h1 data-key="hub-h1">Choose your <span>starting point</span></h1>
-  <p data-key="hub-sub">Both tools are free to start — and unlock together with one plan.</p>
+  <p data-key="hub-sub">Both tools are free to start · and unlock together with one plan.</p>
 </section>
 
 <section class="tools">
@@ -206,7 +210,7 @@ footer p{
   <a class="tool-card go" href="spanish.html">
     <div class="tool-icon">🇨🇴</div>
     <h2>BeVocab</h2>
-    <p data-key="vocab-desc">Real phrases, Colombian slang, and expressions organized by situation — not by grammar rules.</p>
+    <p data-key="vocab-desc">Real phrases, Colombian slang, and expressions organized by situation · not by grammar rules.</p>
     <div class="tool-tags">
       <span class="tag" data-key="vocab-tag1">34 categories</span>
       <span class="tag" data-key="vocab-tag2">Slang & expressions</span>
@@ -241,8 +245,8 @@ const T = {
     'nav-back':   'Back',
     'hub-label':  '🇨🇴 Spanish',
     'hub-h1':     'Choose your <span>starting point</span>',
-    'hub-sub':    'Both tools are free to start — and unlock together with one plan.',
-    'vocab-desc': 'Real phrases, Colombian slang, and expressions organized by situation — not by grammar rules.',
+    'hub-sub':    'Both tools are free to start · and unlock together with one plan.',
+    'vocab-desc': 'Real phrases, Colombian slang, and expressions organized by situation · not by grammar rules.',
     'vocab-tag1': '34 categories',
     'vocab-tag2': 'Slang & expressions',
     'vocab-tag3': 'Audio',
@@ -258,8 +262,8 @@ const T = {
     'nav-back':   'Volver',
     'hub-label':  '🇨🇴 Español',
     'hub-h1':     'Elige tu <span>punto de partida</span>',
-    'hub-sub':    'Ambas herramientas son gratis para empezar — y se desbloquean juntas con un solo plan.',
-    'vocab-desc': 'Frases reales, slang colombiano y expresiones organizadas por situación — no por reglas gramaticales.',
+    'hub-sub':    'Ambas herramientas son gratis para empezar · y se desbloquean juntas con un solo plan.',
+    'vocab-desc': 'Frases reales, slang colombiano y expresiones organizadas por situación · no por reglas gramaticales.',
     'vocab-tag1': '34 categorías',
     'vocab-tag2': 'Slang y expresiones',
     'vocab-tag3': 'Audio',

@@ -4,21 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BeEnglish – Aprende Inglés Real para Hispanohablantes | App con Profe Colombiana</title>
-<meta name="description" content="App de inglés para hispanohablantes. Phrasal verbs, falsos amigos, slang canadiense — enseñado por profesora nativa colombiana. Inglés real, no de libro. 4 categorías gratis." />
-<meta name="keywords" content="app inglés para hispanohablantes, aprender inglés con profesora colombiana, inglés real para latinos, phrasal verbs para hispanohablantes, falsos amigos inglés español, slang canadiense explicado, inglés conversacional para hispanohablantes, vocabulario inglés vida real, app bilingüe español inglés, aprende inglés desde español, inglés colombiano, bebob BeEnglish, learn English from native Colombian teacher, English vocabulary app Spanish speakers" />
+<meta name="description" content="App de inglés para hispanohablantes. Phrasal verbs, falsos amigos, slang americano — enseñado por profesora nativa colombiana. Inglés real, no de libro. 4 categorías gratis." />
+<meta name="keywords" content="app inglés para hispanohablantes, aprender inglés con profesora colombiana, inglés real para latinos, phrasal verbs para hispanohablantes, falsos amigos inglés español, slang americano explicado, inglés conversacional para hispanohablantes, vocabulario inglés vida real, app bilingüe español inglés, aprende inglés desde español, inglés colombiano, bebob BeEnglish, learn English from native Colombian teacher, English vocabulary app Spanish speakers" />
 <meta name="author" content="Isabel Roman" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://mybebob.com/english.html" />
 <!-- Open Graph -->
 <meta property="og:title" content="BeEnglish – Aprende Inglés Real para Hispanohablantes | Profe Colombiana" />
-<meta property="og:description" content="Phrasal verbs, falsos amigos, slang canadiense — por profesora nativa colombiana. Inglés real, no de libro. 4 categorías gratis." />
+<meta property="og:description" content="Phrasal verbs, falsos amigos, slang americano — por profesora nativa colombiana. Inglés real, no de libro. 4 categorías gratis." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mybebob.com/english.html" />
 <meta property="og:image" content="https://mybebob.com/bebob.png" />
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="BeEnglish – Aprende inglés real para hispanohablantes" />
-<meta name="twitter:description" content="Phrasal verbs, falsos amigos, slang canadiense y pronunciación. Inglés como se habla de verdad." />
+<meta name="twitter:description" content="Phrasal verbs, falsos amigos, slang americano y pronunciación. Inglés como se habla de verdad." />
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nav.css" />
 <style>
@@ -667,7 +667,7 @@ const categories = [
   },
   {
     key:"canadianEnglish",
-    label:"🍁 Inglés canadiense",
+    label:"🌎 Inglés americano",
     pro:true,
     items:[
       {en:"Eh?",es:"¿Verdad? / ¿No? (muy canadiense)",emoji:"🍁",hint:"EI"},
@@ -1360,11 +1360,6 @@ function getCategoryByKey(key){
 }
 
 function getDefaultCategory(){
-  const saved = localStorage.getItem(LS.selectedCat);
-  if (saved) {
-    const cat = getCategoryByKey(saved);
-    if (!cat.pro || proUnlocked) return cat;
-  }
   return categories.find(c => !c.pro) || categories[0];
 }
 
@@ -1400,9 +1395,9 @@ function getProSummaryHTML(){
   return `
     <div class="pill">Desbloquea ${getProCount()} categorías PRO</div>
     <ul class="pro-summary">
-      <li>✅ BeEnglish completo — todas las categorías</li>
-      <li>✅ BeVocab completo — todo el vocabulario español</li>
-      <li>✅ BeConjugations — los 19 tiempos verbales</li>
+      <li>✅ BeEnglish completo · todas las categorías</li>
+      <li>✅ BeVocab completo · todo el vocabulario español</li>
+      <li>✅ BeConjugations · los 19 tiempos verbales</li>
       <li>⭐ Guarda tus favoritas y repásalas cuando quieras</li>
     </ul>
   `;
@@ -1684,7 +1679,6 @@ let index = 0;
 select.addEventListener("change", () => {
   currentCategory = getCategoryByKey(select.value);
   index = 0;
-  localStorage.setItem(LS.selectedCat, currentCategory.key);
   render();
 });
 

@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Learn English for Spanish Speakers – bebob | Native Colombian Teacher</title>
-<meta name="description" content="English vocabulary app for Spanish speakers. Phrasal verbs, false friends, Canadian slang — taught by a native Colombian teacher. Real English, not textbook." />
-<meta name="keywords" content="learn English for Spanish speakers, English app for Latinos, English vocabulary Spanish speakers, phrasal verbs hispanohablantes, learn English native Colombian teacher, English app bilingüe, real English for Spanish speakers, Canadian English for Latinos, English conversation for Spanish speakers, aprender inglés app" />
+<meta name="description" content="English vocabulary app for Spanish speakers. Phrasal verbs, false friends, American slang — taught by a native Colombian teacher. Real English, not textbook." />
+<meta name="keywords" content="learn English for Spanish speakers, English app for Latinos, English vocabulary Spanish speakers, phrasal verbs hispanohablantes, learn English native Colombian teacher, English app bilingüe, real English for Spanish speakers, American English for Latinos, English conversation for Spanish speakers, aprender inglés app" />
 <link rel="canonical" href="https://mybebob.com/english-hub.html" />
 <meta property="og:title" content="Learn English for Spanish Speakers – bebob | Native Colombian Teacher" />
-<meta property="og:description" content="Real English for Spanish speakers. Phrasal verbs, false friends, Canadian slang — by a native Colombian teacher. Not textbook, real language." />
+<meta property="og:description" content="Real English for Spanish speakers. Phrasal verbs, false friends, American slang — by a native Colombian teacher. Not textbook, real language." />
 <meta property="og:url" content="https://mybebob.com/english-hub.html" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://mybebob.com/bebob.png" />
@@ -120,21 +120,23 @@ body.fade-out{ opacity:0; }
 .tool-tags{
   display:flex;
   flex-wrap:wrap;
-  gap:6px;
+  gap:2px;
   margin-bottom:22px;
 }
 .tag{
-  background:var(--red-light);
+  font-size:12px;
+  font-weight:700;
   color:var(--red);
-  font-size:11px;
-  font-weight:800;
-  padding:3px 10px;
-  border-radius:999px;
+}
+.tag + .tag::before{
+  content:'· ';
+  color:var(--soft);
+  font-weight:400;
 }
 .tool-cta{
   display:block;
-  background:var(--red);
-  color:#fff;
+  background:#0be1a1;
+  color:#000;
   font-family:'Nunito',sans-serif;
   font-size:16px;
   font-weight:900;
@@ -142,7 +144,9 @@ body.fade-out{ opacity:0; }
   border-radius:14px;
   text-align:center;
   letter-spacing:.2px;
+  transition:opacity .15s;
 }
+.tool-cta:hover{ opacity:.88; }
 .tool-free{
   text-align:center;
   font-size:12px;
@@ -197,7 +201,7 @@ footer p{
   <a class="tool-card go" href="english.html">
     <div class="tool-icon">🇺🇸</div>
     <h2>BeEnglish</h2>
-    <p data-key="eng-desc">Phrasal verbs, false friends, Canadian slang, and pronunciation — organized by real-life situations, not grammar chapters.</p>
+    <p data-key="eng-desc">Phrasal verbs, false friends, American slang, and pronunciation · all through real-life situations, not grammar.</p>
     <div class="tool-tags">
       <span class="tag" data-key="eng-tag1">31 categories</span>
       <span class="tag" data-key="eng-tag2">Phrasal verbs</span>
@@ -220,7 +224,7 @@ const T = {
     'hub-label': '🇺🇸 English',
     'hub-h1':    'English the way <span>people actually speak it</span>',
     'hub-sub':   'For Spanish speakers who want to sound natural, not textbook-perfect.',
-    'eng-desc':  'Phrasal verbs, false friends, Canadian slang, and pronunciation — organized by real-life situations, not grammar chapters.',
+    'eng-desc':  'Phrasal verbs, false friends, American slang, and pronunciation · all through real-life situations, not grammar.',
     'eng-tag1':  '31 categories',
     'eng-tag2':  'Phrasal verbs',
     'eng-tag3':  'Pronunciation',
@@ -233,7 +237,7 @@ const T = {
     'hub-label': '🇺🇸 Inglés',
     'hub-h1':    'Inglés como <span>la gente lo habla de verdad</span>',
     'hub-sub':   'Para hispanohablantes que quieren sonar naturales, no perfectos.',
-    'eng-desc':  'Phrasal verbs, falsos amigos, slang canadiense y pronunciación — organizados por situaciones reales, no por capítulos de gramática.',
+    'eng-desc':  'Phrasal verbs, falsos amigos, slang americano y pronunciación · organizados por situaciones reales, no por capítulos de gramática.',
     'eng-tag1':  '31 categorías',
     'eng-tag2':  'Phrasal verbs',
     'eng-tag3':  'Pronunciación',

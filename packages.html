@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Session Packages – bebob</title>
+<meta name="description" content="Buy a session package with Isabel and save. Real Colombian Spanish and everyday English · 1-on-1, video call. Sessions never expire." />
+<link rel="canonical" href="https://mybebob.com/packages.html" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css" />
+<style>
+:root {
+  --red:         #E8635A;
+  --red-light:   #FEF0EF;
+  --red-mid:     #F4A9A5;
+  --bg:          #f5f5f5;
+  --white:       #ffffff;
+  --text:        #1a1a1a;
+  --soft:        #6b6b6b;
+  --border:      rgba(0,0,0,.08);
+  --shadow:      0 6px 32px rgba(232,99,90,.10);
+  --radius:      20px;
+  --green:       #0be1a1;
+  --green-light: #eaf7f3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 88px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── HEADER ── */
+.page-header {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+.page-header h1 {
+  font-size: 1.75rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.page-header h1 span { color: var(--red); }
+.page-header p {
+  font-size: 0.9rem;
+  color: var(--soft);
+  font-weight: 600;
+}
+
+/* ── PACKAGES ── */
+.pricing {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 24px 28px;
+  box-shadow: 0 2px 16px rgba(0,0,0,.05);
+}
+.pricing-grid {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pricing-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 16px 20px;
+  flex: 1;
+  min-width: 168px;
+  max-width: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  transition: box-shadow .2s, transform .2s;
+}
+.pricing-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.pricing-card.featured {
+  border-color: var(--green);
+  box-shadow: var(--shadow);
+  background: var(--green-light);
+}
+.pricing-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green);
+  color: #000;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.pricing-emoji   { font-size: 1.8rem; margin-top: 4px; margin-bottom: 2px; }
+.pricing-name    { font-size: 0.88rem; font-weight: 900; text-align: center; line-height: 1.2; }
+.pricing-sessions{ font-size: 0.74rem; color: var(--soft); font-weight: 600; margin-top: 2px; }
+.pricing-price   { font-size: 2rem; font-weight: 900; color: var(--green); line-height: 1; margin: 8px 0 2px; }
+.pricing-per     { font-size: 0.72rem; color: var(--soft); font-weight: 600; }
+.pricing-save {
+  font-size: 0.72rem; font-weight: 800; color: var(--green);
+  background: var(--green-light); padding: 2px 10px;
+  border-radius: 20px; margin-top: 4px;
+}
+.pricing-card.featured .pricing-save { background: var(--white); }
+.pricing-btn {
+  display: block; width: 100%;
+  background: var(--green); color: #000;
+  text-align: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem; font-weight: 800;
+  padding: 10px 0; border-radius: 12px;
+  text-decoration: none; margin-top: 14px;
+  transition: opacity .15s;
+}
+.pricing-btn:hover { opacity: .82; }
+
+.pricing-single {
+  text-align: center; margin-top: 20px;
+  font-size: 0.82rem; color: var(--soft); font-weight: 600;
+}
+.pricing-single a { color: #0be1a1; font-weight: 700; text-decoration: none; }
+
+.fomo-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.fomo-row p { font-size: 14px; font-weight: 800; }
+.fomo-row p .fomo-emoji { font-size: 20px; vertical-align: middle; margin-right: 3px; line-height: 1; }
+.fomo-urgent { color: var(--red); }
+.fomo-social  { color: var(--green); }
+
+/* ── GUARANTEE ── */
+.guarantee-line {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 0 4px;
+}
+.guarantee-line strong { color: var(--red); }
+
+/* ── NO EXPIRY MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-box {
+  background: var(--white);
+  border-radius: 24px;
+  max-width: 400px;
+  width: 100%;
+  padding: 32px 28px 28px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  text-align: center;
+}
+.modal-close {
+  position: absolute; top: 14px; right: 16px;
+  background: none; border: none; font-size: 20px;
+  cursor: pointer; color: #aaa; line-height: 1;
+}
+.modal-icon   { font-size: 2.5rem; margin-bottom: 12px; }
+.modal-title  { font-size: 1.1rem; font-weight: 900; margin-bottom: 8px; color: var(--green); }
+.modal-lead   { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.modal-body   { font-size: 0.85rem; color: var(--soft); font-weight: 600; line-height: 1.6; margin-bottom: 24px; }
+.modal-btn {
+  background: var(--green); color: #000;
+  border: none; border-radius: 14px;
+  padding: 13px 32px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 800;
+  cursor: pointer; width: 100%;
+  transition: opacity .15s;
+}
+.modal-btn:hover { opacity: .88; }
+
+@media (max-width: 540px) {
+  .pricing-grid { flex-direction: column; align-items: center; }
+  .pricing-card { max-width: 100%; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header" data-back="index.html">
+  <div class="nav-left">
+    <button class="nav-back" type="button" aria-label="Back">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 5 5 12 12 19"/></svg>
+    </button>
+  </div>
+  <div class="nav-center">
+    <span id="pkg-nav-title" style="font-size:15px;font-weight:800;color:#1a1a1a;">Packages</span>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="page-header">
+    <h1 id="pkg-h1">One step closer to <span>that conversation.</span> 🇨🇴🇺🇸</h1>
+  </div>
+
+  <div class="pricing">
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="pricing-emoji">🪖</div>
+        <div class="pricing-name" id="pkg1-name">Starter Survival</div>
+        <div class="pricing-sessions" id="pkg1-sessions">4 sessions</div>
+        <div class="pricing-price">$88</div>
+        <div class="pricing-per" id="pkg1-per">$22 per session</div>
+        <div class="pricing-save" id="pkg1-save">Save $12</div>
+        <a class="pricing-btn" id="pkg1-btn" href="https://buy.stripe.com/28E9AT8Eo3VY2Lp6CPdUY0a" target="_blank">This is mine</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge" id="pkg-badge">Most popular ⭐</div>
+        <div class="pricing-emoji">🥇</div>
+        <div class="pricing-name" id="pkg2-name">The Winner's Path</div>
+        <div class="pricing-sessions" id="pkg2-sessions">8 sessions</div>
+        <div class="pricing-price">$168</div>
+        <div class="pricing-per" id="pkg2-per">$21 per session</div>
+        <div class="pricing-save" id="pkg2-save">Save $32</div>
+        <a class="pricing-btn" id="pkg2-btn" href="https://buy.stripe.com/5kQ3cv1bWdwy0Dh5yLdUY0b" target="_blank">This is mine</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-emoji">🏆</div>
+        <div class="pricing-name" id="pkg3-name">You're Almost There</div>
+        <div class="pricing-sessions" id="pkg3-sessions">12 sessions</div>
+        <div class="pricing-price">$240</div>
+        <div class="pricing-per" id="pkg3-per">$20 per session</div>
+        <div class="pricing-save" id="pkg3-save">Save $60</div>
+        <a class="pricing-btn" id="pkg3-btn" href="https://buy.stripe.com/3cI14n3k4fEGclZd1ddUY0c" target="_blank">This is mine</a>
+      </div>
+
+    </div>
+
+    <p class="pricing-single" id="pkg-single">Just one session? <a href="book.html">Book for $25 →</a></p>
+
+    <div class="fomo-row">
+      <p class="fomo-urgent"><span class="fomo-emoji">⚡</span> <span id="pkg-fomo1">Sessions book fast</span></p>
+      <p class="fomo-social"><span class="fomo-emoji">✨</span> <span id="pkg-fomo2">Real progress, first session</span></p>
+    </div>
+  </div>
+
+  <p class="guarantee-line" id="pkg-guarantee">🛡️ Not happy after your first session? <strong>Full refund · no questions asked.</strong></p>
+
+</div>
+
+<!-- NO EXPIRY MODAL -->
+<div id="noExpiryModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon">🕊️</div>
+    <h3 class="modal-title" id="modal-title">Sessions never expire</h3>
+    <p class="modal-lead" id="modal-lead">No automatic renewal. No deadlines.</p>
+    <p class="modal-body" id="modal-body">Your sessions are yours · use them at your own pace, whenever you're ready. No surprises, no auto-charges.</p>
+    <button class="modal-btn" id="modal-btn" onclick="closeModal()">Show me the packages</button>
+  </div>
+</div>
+
+<script>
+const PKG_T = {
+  en: {
+    'nav-title':      'Packages',
+    'h1':             'One step closer to <span>that conversation.</span> 🇨🇴🇺🇸',
+    'badge':          'Most popular ⭐',
+    'pkg1-name':      'Starter Survival',
+    'pkg1-sessions':  '4 sessions',
+    'pkg1-per':       '$22 per session',
+    'pkg1-save':      'Save $12',
+    'pkg2-name':      "The Winner's Path",
+    'pkg2-sessions':  '8 sessions',
+    'pkg2-per':       '$21 per session',
+    'pkg2-save':      'Save $32',
+    'pkg3-name':      "You're Almost There",
+    'pkg3-sessions':  '12 sessions',
+    'pkg3-per':       '$20 per session',
+    'pkg3-save':      'Save $60',
+    'cta':            'This is mine',
+    'single':         'Just one session? <a href="book.html">Book for $25 →</a>',
+    'fomo1':          'Sessions book fast',
+    'fomo2':          'Real progress, first session',
+    'guarantee':      '🛡️ Not happy after your first session? <strong>Full refund · no questions asked.</strong>',
+    'modal-title':    'Sessions never expire',
+    'modal-lead':     'No automatic renewal. No deadlines.',
+    'modal-body':     "Your sessions are yours · use them at your own pace, whenever you're ready. No surprises, no auto-charges.",
+    'modal-btn':      'Show me the packages',
+  },
+  es: {
+    'nav-title':      'Paquetes',
+    'h1':             'Un paso más cerca de <span>esa conversación.</span> 🇨🇴🇺🇸',
+    'badge':          'Más popular ⭐',
+    'pkg1-name':      'Inicio Seguro',
+    'pkg1-sessions':  '4 sesiones',
+    'pkg1-per':       '$22 por sesión',
+    'pkg1-save':      'Ahorra $12',
+    'pkg2-name':      'El Camino del Ganador',
+    'pkg2-sessions':  '8 sesiones',
+    'pkg2-per':       '$21 por sesión',
+    'pkg2-save':      'Ahorra $32',
+    'pkg3-name':      'Ya Casi Llegas',
+    'pkg3-sessions':  '12 sesiones',
+    'pkg3-per':       '$20 por sesión',
+    'pkg3-save':      'Ahorra $60',
+    'cta':            'Este es el mío',
+    'single':         '¿Solo una sesión? <a href="book.html">Reserva por $25 →</a>',
+    'fomo1':          'Las sesiones se reservan rápido',
+    'fomo2':          'Progreso real, desde la primera sesión',
+    'guarantee':      '🛡️ ¿No estás satisfecho/a después de tu primera sesión? <strong>Reembolso total · sin preguntas.</strong>',
+    'modal-title':    'Las sesiones no vencen',
+    'modal-lead':     'Sin renovación automática. Sin fechas límite.',
+    'modal-body':     'Tus sesiones son tuyas · úsalas a tu ritmo, cuando estés listo/a. Sin sorpresas, sin cobros automáticos.',
+    'modal-btn':      'Mostrarme los paquetes',
+  }
+};
+
+function applyPkgLang() {
+  const lang = localStorage.getItem('bebob_lang') === 'es' ? 'es' : 'en';
+  const T = PKG_T[lang];
+  document.getElementById('pkg-nav-title').textContent = T['nav-title'];
+  document.getElementById('pkg-h1').innerHTML          = T['h1'];
+  document.getElementById('pkg-badge').textContent     = T['badge'];
+  document.getElementById('pkg1-name').textContent     = T['pkg1-name'];
+  document.getElementById('pkg1-sessions').textContent = T['pkg1-sessions'];
+  document.getElementById('pkg1-per').textContent      = T['pkg1-per'];
+  document.getElementById('pkg1-save').textContent     = T['pkg1-save'];
+  document.getElementById('pkg1-btn').textContent      = T['cta'];
+  document.getElementById('pkg2-name').textContent     = T['pkg2-name'];
+  document.getElementById('pkg2-sessions').textContent = T['pkg2-sessions'];
+  document.getElementById('pkg2-per').textContent      = T['pkg2-per'];
+  document.getElementById('pkg2-save').textContent     = T['pkg2-save'];
+  document.getElementById('pkg2-btn').textContent      = T['cta'];
+  document.getElementById('pkg3-name').textContent     = T['pkg3-name'];
+  document.getElementById('pkg3-sessions').textContent = T['pkg3-sessions'];
+  document.getElementById('pkg3-per').textContent      = T['pkg3-per'];
+  document.getElementById('pkg3-save').textContent     = T['pkg3-save'];
+  document.getElementById('pkg3-btn').textContent      = T['cta'];
+  document.getElementById('pkg-single').innerHTML      = T['single'];
+  document.getElementById('pkg-fomo1').textContent     = T['fomo1'];
+  document.getElementById('pkg-fomo2').textContent     = T['fomo2'];
+  document.getElementById('pkg-guarantee').innerHTML   = T['guarantee'];
+  document.getElementById('modal-title').textContent   = T['modal-title'];
+  document.getElementById('modal-lead').textContent    = T['modal-lead'];
+  document.getElementById('modal-body').textContent    = T['modal-body'];
+  document.getElementById('modal-btn').textContent     = T['modal-btn'];
+  document.documentElement.lang = lang;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  applyPkgLang();
+  setTimeout(() => {
+    document.getElementById('noExpiryModal').style.display = 'flex';
+  }, 600);
+});
+
+function closeModal() {
+  document.getElementById('noExpiryModal').style.display = 'none';
+}
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

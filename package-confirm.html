@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You're in! – bebob</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css" />
+<style>
+:root{
+  --red:       #E8635A;
+  --red-light: #FEF0EF;
+  --bg:        #f9f9f9;
+  --white:     #ffffff;
+  --text:      #1a1a1a;
+  --soft:      #888;
+  --border:    rgba(0,0,0,.08);
+  --radius:    16px;
+  --shadow:    0 2px 16px rgba(0,0,0,.07);
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100dvh; }
+
+.page{
+  max-width:480px;
+  margin:0 auto;
+  padding:88px 20px 60px;
+  text-align:center;
+}
+
+.confetti{ font-size:52px; margin-bottom:20px; }
+
+.pkg-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--red-light); color:var(--red);
+  font-size:13px; font-weight:800;
+  padding:6px 16px; border-radius:999px;
+  margin-bottom:24px;
+}
+
+h1{
+  font-size:28px;
+  font-weight:900;
+  line-height:1.2;
+  margin-bottom:10px;
+}
+
+.sub{
+  font-size:15px;
+  font-weight:600;
+  color:var(--soft);
+  margin-bottom:32px;
+  line-height:1.5;
+}
+
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px 20px;
+  margin-bottom:24px;
+  text-align:left;
+}
+
+.card-title{
+  font-size:12px;
+  font-weight:800;
+  color:var(--soft);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:14px;
+}
+
+.sessions-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--bg);
+  border-radius:12px;
+  padding:14px 16px;
+}
+
+.sessions-label{
+  font-size:14px;
+  font-weight:700;
+  color:var(--text);
+}
+
+.sessions-count{
+  font-size:22px;
+  font-weight:900;
+  color:var(--red);
+}
+
+.book-btn{
+  display:block;
+  width:100%;
+  background:var(--red);
+  color:#fff;
+  font-family:'Nunito',sans-serif;
+  font-size:16px;
+  font-weight:900;
+  padding:16px 20px;
+  border-radius:14px;
+  text-decoration:none;
+  text-align:center;
+  transition:opacity .15s;
+  margin-bottom:14px;
+}
+.book-btn:hover{ opacity:.88; }
+
+.back-link{
+  font-size:13px;
+  font-weight:700;
+  color:var(--soft);
+  text-decoration:none;
+}
+.back-link:hover{ color:var(--red); }
+
+.receipt-note{
+  font-size:12px;
+  font-weight:600;
+  color:#bbb;
+  margin-top:20px;
+  line-height:1.5;
+}
+.email-step input{
+  width:100%;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:13px 16px;
+  font-family:'Nunito',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  color:var(--text);
+  outline:none;
+  margin-bottom:10px;
+  transition:border-color .15s;
+}
+.email-step input:focus{ border-color:var(--red); }
+.email-step .err{ font-size:12px;font-weight:700;color:var(--red);margin-bottom:8px;display:none; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="confetti" id="pkgIcon">🎉</div>
+  <div class="pkg-badge" id="pkgBadge">Package confirmed</div>
+  <h1>You're officially in.<br>Let's get to work.</h1>
+  <p class="sub">Enter your email to activate your sessions.</p>
+
+  <div class="card">
+    <div class="card-title">Your package</div>
+    <div class="sessions-row">
+      <span class="sessions-label" id="pkgName">Sessions package</span>
+      <span class="sessions-count" id="pkgSessions"></span>
+    </div>
+  </div>
+
+  <!-- STEP 1: email activation -->
+  <div id="activateStep" class="email-step">
+    <input type="email" id="activateEmail" placeholder="Email you used for payment" autocomplete="email" />
+    <p class="err" id="activateErr"></p>
+    <button class="book-btn" onclick="activatePackage()" style="border:none;cursor:pointer;width:100%;">
+      Activate my sessions →
+    </button>
+  </div>
+
+  <!-- STEP 2: success (hidden until activation) -->
+  <div id="activatedStep" style="display:none;">
+    <a class="book-btn" href="book.html?pkg=1">Book my first session →</a>
+    <div style="background:#eaf7f3;border:1.5px solid #a8ddd0;border-radius:14px;padding:14px 16px;margin-top:4px;margin-bottom:14px;text-align:left;">
+      <p style="font-size:12px;font-weight:800;color:#1a6b55;margin-bottom:4px;">📌 Save your booking link</p>
+      <p style="font-size:12px;font-weight:600;color:#2d8c6e;line-height:1.5;">Use this link every time you want to book — no payment needed, it's covered by your package.</p>
+      <p style="font-size:12px;font-weight:900;color:#1a6b55;margin-top:8px;">mybebob.com/book.html?pkg=1</p>
+    </div>
+    <a class="back-link" href="index.html">← Back to bebob</a>
+    <p class="receipt-note">A receipt has been sent to your email.<br>Questions? hello@mybebob.com</p>
+  </div>
+
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9m4ko6mFeKDzPIx3S8Vf-x_phEcHw_CSpMyNZh-74I8yV5C0KstU6453ICH7Zmefp/exec";
+
+const packages = {
+  starter:  { name:'Starter Survival 🪖',  sessions:4,  icon:'🪖' },
+  winner:   { name:"The Winner's Path 🥇",  sessions:8,  icon:'🥇' },
+  champion: { name:"You're Almost There 🏆", sessions:12, icon:'🏆' },
+};
+
+const params = new URLSearchParams(window.location.search);
+const pkgKey = params.get('pkg');
+const pkg    = packages[pkgKey];
+
+if (pkg) {
+  document.getElementById('pkgIcon').textContent     = pkg.icon;
+  document.getElementById('pkgBadge').textContent    = pkg.name;
+  document.getElementById('pkgName').textContent     = pkg.name;
+  document.getElementById('pkgSessions').textContent = pkg.sessions + ' sessions';
+}
+
+async function activatePackage() {
+  const email = document.getElementById('activateEmail').value.trim();
+  const err   = document.getElementById('activateErr');
+  err.style.display = 'none';
+
+  if (!email || !email.includes('@')) {
+    err.textContent = 'Please enter a valid email.';
+    err.style.display = 'block';
+    return;
+  }
+  if (!pkg) {
+    err.textContent = 'Invalid package link. Please contact Isabel.';
+    err.style.display = 'block';
+    return;
+  }
+
+  const btn = document.querySelector('#activateStep .book-btn');
+  btn.textContent = 'Activating…';
+  btn.disabled = true;
+
+  const isTest = params.get('test') === '1' || location.protocol === 'file:';
+
+  try {
+    if (!isTest) {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: new URLSearchParams({
+          action: 'registerPackage',
+          email:  email,
+          pkg:    pkgKey,
+          total:  pkg.sessions,
+          method: params.get('method') || 'stripe'
+        })
+      });
+    }
+    sessionStorage.setItem('bebob_pkg_email', email);
+    document.getElementById('activateStep').style.display  = 'none';
+    document.getElementById('activatedStep').style.display = 'block';
+  } catch(e) {
+    btn.textContent = 'Activate my sessions →';
+    btn.disabled = false;
+    err.textContent = 'Something went wrong. Please try again.';
+    err.style.display = 'block';
+  }
+}
+</script>
+
+</body>
+</html>

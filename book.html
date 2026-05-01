@@ -78,6 +78,29 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
   font-size:14px; font-weight:700; color:var(--red);
 }
 
+/* PACKAGE CONFIRM CARD */
+.pkg-confirm-card{
+  background:var(--green-light,#eaf7f3);
+  border:1.5px solid #a8ddd0;
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  display:none;
+}
+.pkg-confirm-card.show{ display:block; }
+.pkg-confirm-card h3{ font-size:16px; font-weight:900; color:#1a6b55; margin-bottom:6px; }
+.pkg-confirm-card p{ font-size:13px; font-weight:600; color:#2d8c6e; margin-bottom:18px; line-height:1.5; }
+.pkg-confirm-btn{
+  display:block; width:100%;
+  background:var(--red); color:#fff;
+  border:none; border-radius:12px;
+  padding:14px 0;
+  font-family:'Nunito',sans-serif;
+  font-size:15px; font-weight:900;
+  cursor:pointer; transition:opacity .15s;
+}
+.pkg-confirm-btn:hover{ opacity:.88; }
+
 /* PAYMENT SELECTION */
 .pay-title{ font-size:15px; font-weight:800; color:var(--text); margin-bottom:6px; text-align:center; }
 .pay-sub{ font-size:13px; font-weight:600; color:var(--soft); text-align:center; margin-bottom:20px; }
@@ -114,6 +137,21 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
 }
 .wise-link-btn:hover{ opacity:.88; }
 
+/* ETRANSFER PENDING */
+.etransfer-pending{
+  background:#f0f4ff; border:1.5px solid #b2c4f0; border-radius:14px;
+  padding:20px; text-align:center; display:none; margin-top:16px;
+}
+.etransfer-pending.show{ display:block; }
+.etransfer-pending h3{ font-size:16px; font-weight:900; color:#1a3a6b; margin-bottom:8px; }
+.etransfer-pending p{ font-size:13px; font-weight:600; color:#2d4e8c; margin-bottom:10px; line-height:1.5; }
+.etransfer-detail{
+  background:#fff; border-radius:10px; padding:12px 16px;
+  margin-bottom:12px; text-align:left;
+}
+.etransfer-detail span{ display:block; font-size:12px; font-weight:700; color:#6b6b6b; text-transform:uppercase; letter-spacing:.4px; margin-bottom:2px; }
+.etransfer-detail strong{ font-size:15px; font-weight:900; color:#1a1a1a; }
+
 /* STATES */
 .loading{ text-align:center; padding:24px 0; color:var(--soft); font-size:14px; font-weight:700; }
 .empty-msg{ text-align:center; color:var(--soft); font-size:14px; font-weight:700; padding:16px 0; }
@@ -132,15 +170,53 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
 .cancel-screen.show{ display:block; }
 
 .err-msg{ color:var(--red); font-size:13px; font-weight:700; margin-top:10px; display:none; }
+
+/* ── RESCHEDULE BANNER ── */
+.reschedule-banner{
+  background:#FEF0EF; border:1.5px solid var(--red); border-radius:14px;
+  padding:14px 18px; margin-bottom:20px; display:none;
+  font-size:14px; font-weight:700; color:var(--red); text-align:center;
+}
+.reschedule-banner.show{ display:block; }
+.reschedule-confirm-btn{
+  width:100%; padding:16px; border-radius:14px; border:none;
+  background:var(--red); color:#fff; font-family:'Nunito',sans-serif;
+  font-size:16px; font-weight:900; cursor:pointer; margin-top:8px;
+  transition:opacity .15s;
+}
+.reschedule-confirm-btn:hover{ opacity:.88; }
+.reschedule-confirm-btn:disabled{ opacity:.5; cursor:default; }
+
+/* ── MONTH NAV ── */
+.month-nav{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:16px;
+}
+.month-nav-btn{
+  background:none; border:1.5px solid var(--border); border-radius:10px;
+  width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:all .15s; color:var(--text); flex-shrink:0;
+}
+.month-nav-btn:hover{ border-color:var(--red); color:var(--red); }
+.month-nav-btn:disabled{ opacity:.3; cursor:default; pointer-events:none; }
+.month-nav-title{
+  font-size:15px; font-weight:900; color:var(--text);
+}
 </style>
 </head>
 <body>
 
-<div class="app-header-wrapper">
-  <header class="app-header" data-back="index.html">
-    <div class="header-center-title">Book a session</div>
-  </header>
-</div>
+<header class="app-header" data-back="index.html">
+  <div class="nav-left">
+    <button class="nav-back" type="button" aria-label="Back">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 5 5 12 12 19"/></svg>
+    </button>
+  </div>
+  <div class="nav-center">
+    <span id="book-nav-title" style="font-size:15px;font-weight:800;color:#1a1a1a;">Book a session</span>
+  </div>
+  <div class="nav-right"></div>
+</header>
 
 <main class="page">
 
@@ -149,55 +225,93 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
     <div style="font-size:48px;margin-bottom:12px;">🗓️</div>
     <h2 id="cancelMsg" style="font-size:20px;font-weight:900;margin-bottom:8px;">Cancelling…</h2>
     <p id="cancelSub" style="color:var(--soft);font-size:14px;font-weight:600;"></p>
-    <a class="back-link" href="index.html">← Back to bebob</a>
+    <a class="back-link" id="cancel-back" href="index.html">← Back to bebob</a>
   </div>
 
   <!-- SUCCESS AFTER STRIPE PAYMENT -->
   <div class="success-screen" id="paidScreen">
     <div class="success-icon">🎉</div>
-    <h2>Payment confirmed!</h2>
+    <h2 id="paid-title">Payment confirmed!</h2>
     <div class="success-when" id="paidWhen"></div>
-    <p>Check your inbox — a confirmation email and Google Calendar invite are on their way.</p>
-    <p style="margin-top:8px;">See you soon! 👋</p>
-    <a class="back-link" href="index.html">← Back to bebob</a>
+    <p id="paid-inbox">Check your inbox — a confirmation email and Google Calendar invite are on their way.</p>
+    <p id="paid-seeyou" style="margin-top:8px;">See you soon! 👋</p>
+    <a class="back-link" id="paid-back" href="index.html">← Back to bebob</a>
+  </div>
+
+  <!-- PACKAGE EMAIL VERIFICATION (shown only when ?pkg=1) -->
+  <div id="pkgEmailStep" style="display:none;">
+    <div class="card">
+      <div class="card-title" id="pkg-verify-title">Verify your package</div>
+      <p id="pkg-verify-desc" style="font-size:13px;font-weight:600;color:var(--soft);margin-bottom:16px;">Enter the email you used when you bought your package.</p>
+      <div class="field">
+        <label id="pkg-email-label">Email address</label>
+        <input type="email" id="pkgEmailInput" placeholder="maria@email.com" autocomplete="email" />
+      </div>
+      <p class="err-msg" id="pkgEmailErr"></p>
+      <div id="pkgSessionsInfo" style="display:none;background:#eaf7f3;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:13px;font-weight:800;color:#1a6b55;"></div>
+      <button onclick="verifyPkgEmail()" style="display:block;width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:13px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;cursor:pointer;transition:opacity .15s;" id="pkgEmailBtn">Check my sessions →</button>
+    </div>
+    <div id="noPkgMsg" style="display:none;" class="card">
+      <p id="no-pkg-text" style="font-size:14px;font-weight:700;color:var(--text);text-align:center;margin-bottom:14px;">No active package found for this email.</p>
+      <a href="packages.html" id="buy-pkg-btn" style="display:block;text-align:center;background:var(--red);color:#fff;padding:13px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none;">Buy a package →</a>
+    </div>
   </div>
 
   <!-- BOOKING FLOW -->
-  <div id="bookingFlow">
+  <div id="bookingFlow" style="display:none;">
+
+    <!-- RESCHEDULE BANNER -->
+    <div class="reschedule-banner" id="rescheduleBanner">
+      📅 <span id="reschedule-banner-text">You're rescheduling — pick a new date and time below. No payment needed.</span>
+    </div>
 
     <div class="book-header">
-      <div class="session-tag">💬 50 min · Video call · $25 USD</div>
-      <h1>Book a session with Isabel</h1>
-      <p>Pick a day and time that works for you.</p>
+      <h1 id="book-h1">Book a session with Isabel</h1>
+      <p id="book-sub">Pick a day and time that works for you.</p>
+      <div class="session-tag" id="book-tag" style="margin-top:16px;">💬 50 min · Video call · $25 USD</div>
     </div>
 
     <!-- STEP 1: DATE -->
     <div class="card" id="dateCard">
-      <div class="card-title">1 — Choose a day</div>
-      <div class="loading" id="loadingDates">Loading availability…</div>
-      <div class="date-grid" id="dateGrid" style="display:none"></div>
+      <div class="card-title" id="step1-title">1 — Choose a day</div>
+      <div class="loading" id="loadingDates">
+        <span id="loadingQuote" style="display:block;font-size:14px;font-weight:800;color:var(--red);margin-bottom:6px;"></span>
+        <span id="loading-text">Loading availability…</span>
+      </div>
+      <div id="dateMonthView" style="display:none">
+        <div class="month-nav">
+          <button class="month-nav-btn" id="prevMonthBtn" onclick="changeMonth(-1)" aria-label="Previous month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="month-nav-title" id="monthTitle"></span>
+          <button class="month-nav-btn" id="nextMonthBtn" onclick="changeMonth(1)" aria-label="Next month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="date-grid" id="dateGrid"></div>
+      </div>
     </div>
 
     <!-- STEP 2: TIME -->
     <div class="card" id="timeCard" style="display:none">
-      <div class="card-title" id="timesTitle">2 — Choose a time</div>
+      <div class="card-title" id="step2-title">2 — Choose a time</div>
       <div class="time-grid" id="timeGrid"></div>
     </div>
 
     <!-- STEP 3: DETAILS -->
     <div class="card" id="formCard" style="display:none">
-      <div class="card-title">3 — Your details</div>
+      <div class="card-title" id="step3-title">3 — Your details</div>
       <div class="selected-summary" id="selectedSummary"></div>
       <div class="field">
-        <label>Your name</label>
+        <label id="label-name">Your name</label>
         <input type="text" id="fname" placeholder="Maria Garcia" autocomplete="name" />
       </div>
       <div class="field">
-        <label>Email address</label>
+        <label id="label-email">Email address</label>
         <input type="email" id="femail" placeholder="maria@email.com" autocomplete="email" />
       </div>
       <div class="field">
-        <label>Notes (optional)</label>
+        <label id="label-notes">Notes (optional)</label>
         <textarea id="fnotes" placeholder="Anything you'd like to focus on…"></textarea>
       </div>
       <p class="err-msg" id="formError"></p>
@@ -205,16 +319,33 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
 
     <!-- STEP 4: PAYMENT -->
     <div class="card" id="payCard" style="display:none">
-      <div class="card-title">4 — Pay to confirm</div>
-      <p class="pay-sub">Choose your payment method. Your slot will be held once you pay.</p>
+      <div class="card-title" id="payCardTitle">4 — Pay to confirm</div>
+      <p class="pay-sub" id="payCardSub">Choose your payment method. Your slot will be held once you pay.</p>
 
-      <div class="pay-options">
+      <!-- PACKAGE: shown instead of payment when ?pkg=1 -->
+      <div class="pkg-confirm-card" id="pkgConfirmCard">
+        <h3 id="pkg-covered-title">✅ Covered by your package</h3>
+        <p id="pkg-covered-desc">No payment needed — your session is included in your package.<br>Click below to confirm your slot.</p>
+        <button class="pkg-confirm-btn" id="pkg-confirm-btn" onclick="confirmPackageSession()">Confirm my session →</button>
+      </div>
+
+      <!-- RESCHEDULE CONFIRM (shown instead of payment when rescheduling) -->
+      <div id="rescheduleConfirmWrap" style="display:none;">
+        <p id="reschedule-already-paid" style="font-size:14px;font-weight:600;color:var(--soft);text-align:center;margin-bottom:12px;">
+          Your payment is already confirmed — just pick a new time.
+        </p>
+        <button class="reschedule-confirm-btn" id="rescheduleConfirmBtn" onclick="submitReschedule()">
+          Confirm new time →
+        </button>
+      </div>
+
+      <div class="pay-options" id="payOptions">
         <!-- STRIPE -->
         <button class="pay-btn stripe" id="stripeBtn" onclick="payWithStripe()">
           <div class="pay-icon">💳</div>
           <div class="pay-info">
-            <span class="pay-label">Card payment — Stripe</span>
-            <span class="pay-desc">Credit / debit card · Secure · Instant confirmation</span>
+            <span class="pay-label" id="stripe-label">Card payment · Stripe</span>
+            <span class="pay-desc" id="stripe-desc">Credit / debit card · Secure · Instant confirmation</span>
           </div>
           <span class="pay-arrow">→</span>
         </button>
@@ -223,39 +354,318 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
         <button class="pay-btn" id="wiseBtn" onclick="payWithWise()">
           <div class="pay-icon" style="background:var(--red-light);">🌍</div>
           <div class="pay-info">
-            <span class="pay-label" style="color:var(--text);">Bank transfer — Wise</span>
-            <span class="pay-desc">Best for US · No card fees · Wise account</span>
+            <span class="pay-label" id="wise-label" style="color:var(--text);">Bank transfer · Wise</span>
+            <span class="pay-desc" id="wise-desc">Best for US · No card fees · Wise account</span>
+          </div>
+          <span class="pay-arrow" style="color:var(--soft);">→</span>
+        </button>
+
+        <!-- ETRANSFER -->
+        <button class="pay-btn" id="etransferBtn" onclick="payWithEtransfer()">
+          <div class="pay-icon" style="background:#f0f4ff;">🍁</div>
+          <div class="pay-info">
+            <span class="pay-label" id="etransfer-label" style="color:var(--text);">Interac e-Transfer · Canada</span>
+            <span class="pay-desc" id="etransfer-desc">Best for Canada · Direct to bank · No fees</span>
           </div>
           <span class="pay-arrow" style="color:var(--soft);">→</span>
         </button>
       </div>
 
+      <p style="font-size:11px;font-weight:600;color:var(--soft);text-align:center;margin-top:14px;" id="terms-line">
+        By booking you agree to our <a href="terms.html" style="color:var(--soft);text-underline-offset:2px;">Terms & Conditions</a>
+      </p>
+
       <!-- WISE INSTRUCTIONS (shown after clicking Wise) -->
       <div class="wise-pending" id="wisePending">
-        <h3>Almost done! 🙌</h3>
-        <p>Complete your payment via Wise. Once sent, Isabel will confirm your session by email within a few hours.</p>
+        <div style="background:#1a6b55;color:#fff;border-radius:10px;padding:10px 16px;margin-bottom:16px;font-size:14px;font-weight:800;" id="wise-confirmed">
+          ✅ You're booked! Your slot is confirmed — just complete the payment below.
+        </div>
+        <h3 id="wise-title">Almost done! 🙌</h3>
+        <p id="wise-desc-text">Complete your payment via Wise. Once sent, Isabel will confirm your session by email within a few hours.</p>
         <a id="wiseLinkBtn" href="https://wise.com/pay/r/P_cuKm_2yOfx0_8" target="_blank" rel="noopener" class="wise-link-btn">
           Pay $25 USD via Wise →
         </a>
-        <p style="margin-top:14px;font-size:11px;color:#2d8c6e;">Your slot is reserved while payment is pending.</p>
+        <p style="margin-top:14px;font-size:11px;color:#2d8c6e;" id="wise-pending-note">Your slot is reserved while payment is pending.</p>
+        <a href="index.html" id="wise-back" style="display:inline-block;margin-top:14px;font-size:13px;font-weight:800;color:#1a6b55;text-decoration:underline;text-underline-offset:3px;">← Back to bebob</a>
       </div>
     </div>
+
+      <!-- ETRANSFER INSTRUCTIONS (shown after clicking e-Transfer) -->
+      <div class="etransfer-pending" id="etransferPending">
+        <div style="background:#1a3a6b;color:#fff;border-radius:10px;padding:10px 16px;margin-bottom:16px;font-size:14px;font-weight:800;" id="etransfer-confirmed">
+          ✅ You're booked! Your slot is confirmed — just send the payment below.
+        </div>
+        <h3 id="etransfer-title">Almost there! 🍁</h3>
+        <p id="etransfer-desc-text">Send your e-Transfer to the details below. Isabel will confirm your session by email within a few hours.</p>
+        <div class="etransfer-detail">
+          <span id="etransfer-sendto-label">Send to</span>
+          <strong>isabel.roman1497@gmail.com</strong>
+        </div>
+        <div class="etransfer-detail">
+          <span id="etransfer-amount-label">Amount</span>
+          <strong>$33 CAD</strong>
+        </div>
+        <div class="etransfer-detail" id="etransferRef">
+          <span id="etransfer-ref-label">Message / Reference</span>
+          <strong id="etransferRefText">Your name + bebob session</strong>
+        </div>
+        <p style="margin-top:4px;font-size:11px;color:#2d4e8c;" id="etransfer-pending-note">Your slot is reserved while payment is pending.</p>
+        <a href="index.html" id="etransfer-back" style="display:inline-block;margin-top:14px;font-size:13px;font-weight:800;color:#1a3a6b;text-decoration:underline;text-underline-offset:3px;">← Back to bebob</a>
+      </div>
 
   </div><!-- /bookingFlow -->
 </main>
 
 <script>
+// ── TRANSLATIONS ────────────────────────────────────────
+const BOOK_LANG = localStorage.getItem('bebob_lang') === 'es' ? 'es' : 'en';
+const BT = {
+  en: {
+    'nav-title':          'Book a session',
+    'h1':                 'Book a session with Isabel',
+    'sub':                'Pick a day and time that works for you.',
+    'tag':                '💬 50 min · Video call · $25 USD',
+    'step1':              '1 — Choose a day',
+    'step2':              '2 — Choose a time',
+    'step3':              '3 — Your details',
+    'loading':            'Loading availability…',
+    'label-name':         'Your name',
+    'label-email':        'Email address',
+    'label-notes':        'Notes (optional)',
+    'notes-placeholder':  'Anything you\'d like to focus on…',
+    'pay-title':          '4 — Pay to confirm',
+    'pay-sub':            'Choose your payment method. Your slot will be held once you pay.',
+    'pkg-covered-title':  '✅ Covered by your package',
+    'pkg-covered-desc':   'No payment needed — your session is included in your package. Click below to confirm your slot.',
+    'pkg-confirm-btn':    'Confirm my session →',
+    'reschedule-paid':    'Your payment is already confirmed — just pick a new time.',
+    'reschedule-btn':     'Confirm new time →',
+    'stripe-label':       'Card payment · Stripe',
+    'stripe-desc':        'Credit / debit card · Secure · Instant confirmation',
+    'wise-label':         'Bank transfer · Wise',
+    'wise-desc':          'Best for US · No card fees · Wise account',
+    'etransfer-label':    'Interac e-Transfer · Canada',
+    'etransfer-desc':     'Best for Canada · Direct to bank · No fees',
+    'terms':              'By booking you agree to our <a href="terms.html" style="color:var(--soft);text-underline-offset:2px;">Terms & Conditions</a>',
+    'wise-confirmed':     '✅ You\'re booked! Your slot is confirmed — just complete the payment below.',
+    'wise-title':         'Almost done! 🙌',
+    'wise-desc-text':     'Complete your payment via Wise. Once sent, Isabel will confirm your session by email within a few hours.',
+    'wise-pending-note':  'Your slot is reserved while payment is pending.',
+    'back':               '← Back to bebob',
+    'etransfer-confirmed':'✅ You\'re booked! Your slot is confirmed — just send the payment below.',
+    'etransfer-title':    'Almost there! 🍁',
+    'etransfer-desc-text':'Send your e-Transfer to the details below. Isabel will confirm your session by email within a few hours.',
+    'etransfer-sendto':   'Send to',
+    'etransfer-amount':   'Amount',
+    'etransfer-ref':      'Message / Reference',
+    'etransfer-note':     'Your slot is reserved while payment is pending.',
+    'paid-title':         'Payment confirmed!',
+    'paid-inbox':         'Check your inbox — a confirmation email and Google Calendar invite are on their way.',
+    'paid-seeyou':        'See you soon! 👋',
+    'pkg-verify-title':   'Verify your package',
+    'pkg-verify-desc':    'Enter the email you used when you bought your package.',
+    'pkg-email-label':    'Email address',
+    'pkg-email-btn':      'Check my sessions →',
+    'no-pkg-text':        'No active package found for this email.',
+    'buy-pkg-btn':        'Buy a package →',
+    'reschedule-banner':  'You\'re rescheduling — pick a new date and time below. No payment needed.',
+    'err-name':           'Please enter your name.',
+    'err-email':          'Please enter your email address.',
+    'err-slot':           'Please select a time slot.',
+    'err-valid-email':    'Please enter a valid email.',
+    'no-availability':    'No availability right now. Check back soon.',
+    'load-error':         'Could not load availability. Please try again later.',
+    'checking':           'Checking…',
+    'sessions-remaining': (n) => `✅ ${n} session${n !== 1 ? 's' : ''} remaining in your package`,
+    'view-slots':         'View available slots →',
+    'conn-error':         'Connection error — please try again.',
+    'confirming':         'Confirming…',
+    'preparing':          'Preparing…',
+    'rescheduling':       'Rescheduling…',
+    'rescheduled-title':  'Session rescheduled!',
+    'rescheduled-inbox':  'Check your inbox — a new confirmation is on its way.',
+    'something-wrong':    'Something went wrong. Please try again.',
+    'conn-error2':        'Connection error. Please try again.',
+    'cancelled':          'Session cancelled',
+    'cant-cancel':        'Couldn\'t cancel',
+    'cancel-success':     'Your session has been removed from the calendar.',
+    'cancel-contact':     'Please contact Isabel directly.',
+    'cancel-error':       'Something went wrong',
+  },
+  es: {
+    'nav-title':          'Reservar sesión',
+    'h1':                 'Reserva una sesión con Isabel',
+    'sub':                'Elige el día y la hora que mejor te vengan.',
+    'tag':                '💬 50 min · Videollamada · $25 USD',
+    'step1':              '1 — Elige un día',
+    'step2':              '2 — Elige una hora',
+    'step3':              '3 — Tus datos',
+    'loading':            'Cargando disponibilidad…',
+    'label-name':         'Tu nombre',
+    'label-email':        'Correo electrónico',
+    'label-notes':        'Notas (opcional)',
+    'notes-placeholder':  '¿En qué te gustaría enfocarte?',
+    'pay-title':          '4 — Pagar para confirmar',
+    'pay-sub':            'Elige tu método de pago. Tu lugar queda reservado una vez que pagues.',
+    'pkg-covered-title':  '✅ Cubierto por tu paquete',
+    'pkg-covered-desc':   'No necesitas pagar — esta sesión está incluida en tu paquete. Haz clic abajo para confirmar.',
+    'pkg-confirm-btn':    'Confirmar mi sesión →',
+    'reschedule-paid':    'Tu pago ya está confirmado — solo elige una nueva hora.',
+    'reschedule-btn':     'Confirmar nueva hora →',
+    'stripe-label':       'Tarjeta de crédito/débito · Stripe',
+    'stripe-desc':        'Tarjeta de crédito/débito · Seguro · Confirmación instantánea',
+    'wise-label':         'Transferencia bancaria · Wise',
+    'wise-desc':          'Ideal para EE.UU. · Sin comisiones · Cuenta Wise',
+    'etransfer-label':    'Interac e-Transfer · Canadá',
+    'etransfer-desc':     'Ideal para Canadá · Directo al banco · Sin comisiones',
+    'terms':              'Al reservar aceptas nuestros <a href="terms.html" style="color:var(--soft);text-underline-offset:2px;">Términos y Condiciones</a>',
+    'wise-confirmed':     '✅ ¡Reservado! Tu lugar está confirmado — solo completa el pago abajo.',
+    'wise-title':         '¡Casi listo! 🙌',
+    'wise-desc-text':     'Completa tu pago por Wise. Una vez enviado, Isabel confirmará tu sesión por correo en pocas horas.',
+    'wise-pending-note':  'Tu lugar está reservado mientras el pago está pendiente.',
+    'back':               '← Volver a bebob',
+    'etransfer-confirmed':'✅ ¡Reservado! Tu lugar está confirmado — solo envía el pago abajo.',
+    'etransfer-title':    '¡Ya casi! 🍁',
+    'etransfer-desc-text':'Envía tu e-Transfer a los datos de abajo. Isabel confirmará tu sesión por correo en pocas horas.',
+    'etransfer-sendto':   'Enviar a',
+    'etransfer-amount':   'Monto',
+    'etransfer-ref':      'Mensaje / Referencia',
+    'etransfer-note':     'Tu lugar está reservado mientras el pago está pendiente.',
+    'paid-title':         '¡Pago confirmado!',
+    'paid-inbox':         'Revisa tu correo — te llega una confirmación y una invitación de Google Calendar.',
+    'paid-seeyou':        '¡Nos vemos pronto! 👋',
+    'pkg-verify-title':   'Verifica tu paquete',
+    'pkg-verify-desc':    'Ingresa el correo que usaste cuando compraste tu paquete.',
+    'pkg-email-label':    'Correo electrónico',
+    'pkg-email-btn':      'Verificar mis sesiones →',
+    'no-pkg-text':        'No se encontró un paquete activo para este correo.',
+    'buy-pkg-btn':        'Comprar un paquete →',
+    'reschedule-banner':  'Estás reagendando — elige una nueva fecha y hora abajo. Sin costo adicional.',
+    'err-name':           'Por favor ingresa tu nombre.',
+    'err-email':          'Por favor ingresa tu correo electrónico.',
+    'err-slot':           'Por favor selecciona un horario.',
+    'err-valid-email':    'Por favor ingresa un correo válido.',
+    'no-availability':    'Sin disponibilidad por ahora. Vuelve pronto.',
+    'load-error':         'No se pudo cargar la disponibilidad. Intenta de nuevo más tarde.',
+    'checking':           'Verificando…',
+    'sessions-remaining': (n) => `✅ Te quedan ${n} sesión${n !== 1 ? 'es' : ''} en tu paquete`,
+    'view-slots':         'Ver horarios disponibles →',
+    'conn-error':         'Error de conexión — intenta de nuevo.',
+    'confirming':         'Confirmando…',
+    'preparing':          'Preparando…',
+    'rescheduling':       'Reagendando…',
+    'rescheduled-title':  '¡Sesión reagendada!',
+    'rescheduled-inbox':  'Revisa tu correo — llega una nueva confirmación.',
+    'something-wrong':    'Algo salió mal. Intenta de nuevo.',
+    'conn-error2':        'Error de conexión. Intenta de nuevo.',
+    'cancelled':          'Sesión cancelada',
+    'cant-cancel':        'No se pudo cancelar',
+    'cancel-success':     'Tu sesión fue eliminada del calendario.',
+    'cancel-contact':     'Comunícate directamente con Isabel.',
+    'cancel-error':       'Algo salió mal',
+  }
+};
+
+function bt(key) { return BT[BOOK_LANG][key] ?? BT['en'][key]; }
+
+function applyBookLang() {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+  const txt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  txt('book-nav-title',         bt('nav-title'));
+  txt('book-h1',                bt('h1'));
+  txt('book-sub',               bt('sub'));
+  txt('book-tag',               bt('tag'));
+  txt('step1-title',            bt('step1'));
+  txt('step2-title',            bt('step2'));
+  txt('step3-title',            bt('step3'));
+  txt('loading-text',           bt('loading'));
+  txt('label-name',             bt('label-name'));
+  txt('label-email',            bt('label-email'));
+  txt('label-notes',            bt('label-notes'));
+  const notesEl = document.getElementById('fnotes');
+  if (notesEl) notesEl.placeholder = bt('notes-placeholder');
+  txt('payCardTitle',           bt('pay-title'));
+  txt('payCardSub',             bt('pay-sub'));
+  txt('pkg-covered-title',      bt('pkg-covered-title'));
+  txt('pkg-covered-desc',       bt('pkg-covered-desc'));
+  txt('pkg-confirm-btn',        bt('pkg-confirm-btn'));
+  txt('reschedule-already-paid',bt('reschedule-paid'));
+  txt('rescheduleConfirmBtn',   bt('reschedule-btn'));
+  txt('stripe-label',           bt('stripe-label'));
+  txt('stripe-desc',            bt('stripe-desc'));
+  txt('wise-label',             bt('wise-label'));
+  txt('wise-desc',              bt('wise-desc'));
+  txt('etransfer-label',        bt('etransfer-label'));
+  txt('etransfer-desc',         bt('etransfer-desc'));
+  set('terms-line',             bt('terms'));
+  txt('wise-confirmed',         bt('wise-confirmed'));
+  txt('wise-title',             bt('wise-title'));
+  txt('wise-desc-text',         bt('wise-desc-text'));
+  txt('wise-pending-note',      bt('wise-pending-note'));
+  txt('wise-back',              bt('back'));
+  txt('etransfer-confirmed',    bt('etransfer-confirmed'));
+  txt('etransfer-title',        bt('etransfer-title'));
+  txt('etransfer-desc-text',    bt('etransfer-desc-text'));
+  txt('etransfer-sendto-label', bt('etransfer-sendto'));
+  txt('etransfer-amount-label', bt('etransfer-amount'));
+  txt('etransfer-ref-label',    bt('etransfer-ref'));
+  txt('etransfer-pending-note', bt('etransfer-note'));
+  txt('etransfer-back',         bt('back'));
+  txt('paid-title',             bt('paid-title'));
+  txt('paid-inbox',             bt('paid-inbox'));
+  txt('paid-seeyou',            bt('paid-seeyou'));
+  txt('paid-back',              bt('back'));
+  txt('cancel-back',            bt('back'));
+  txt('pkg-verify-title',       bt('pkg-verify-title'));
+  txt('pkg-verify-desc',        bt('pkg-verify-desc'));
+  txt('pkg-email-label',        bt('pkg-email-label'));
+  txt('pkgEmailBtn',            bt('pkg-email-btn'));
+  txt('no-pkg-text',            bt('no-pkg-text'));
+  txt('buy-pkg-btn',            bt('buy-pkg-btn'));
+  txt('reschedule-banner-text', bt('reschedule-banner'));
+  document.documentElement.lang = BOOK_LANG;
+}
+
+// Day/month names per language
+const DAYS_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DAYS_ES = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const MONS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MONS_ES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const MONS_SHORT_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONS_SHORT_ES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+
 // ── CONFIG ──────────────────────────────────────────────
 const SCRIPT_URL  = "https://script.google.com/macros/s/AKfycbz9m4ko6mFeKDzPIx3S8Vf-x_phEcHw_CSpMyNZh-74I8yV5C0KstU6453ICH7Zmefp/exec";
+
+const LOADING_QUOTES = BOOK_LANG === 'es' ? [
+  "Preparando la receta de tu éxito. 🍳",
+  "Toda gran conversación empieza por aparecer. ✨",
+  "Tu avance está a una sesión de distancia. 🏆",
+  "La fluidez se construye sesión a sesión. 📚",
+  "El mejor momento era ayer. El segundo mejor es ahora. 🚀",
+] : [
+  "Cooking the recipe for your success. 🍳",
+  "Every great conversation starts with showing up. ✨",
+  "Your breakthrough is one session away. 🏆",
+  "Fluency is built one session at a time. 📚",
+  "The best time to start was yesterday. The second best? Right now. 🚀",
+];
+(function() {
+  var el = document.getElementById('loadingQuote');
+  if (el) el.textContent = LOADING_QUOTES[Math.floor(Math.random() * LOADING_QUOTES.length)];
+})();
 const STRIPE_LINK = "https://buy.stripe.com/cNi14n9Isakmeu75yLdUY06";
 const WISE_LINK   = "https://wise.com/pay/r/P_cuKm_2yOfx0_8";
+const IS_PKG      = new URLSearchParams(window.location.search).get('pkg') === '1';
 
 // ── STATE ──
-let allSlots     = [];
-let selectedSlot = null;
+let allSlots        = [];
+let selectedSlot    = null;
+let rescheduleToken = null;
 
 // ── INIT ──────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", function () {
+  applyBookLang();
   const p = new URLSearchParams(location.search);
 
   // After Stripe payment redirect
@@ -268,8 +678,33 @@ document.addEventListener("DOMContentLoaded", function () {
     showCancelScreen(p.get("token"));
     return;
   }
+  // Reschedule link — already paid, just pick a new time
+  if (p.get("reschedule")) {
+    rescheduleToken = p.get("reschedule");
+    document.getElementById("rescheduleBanner").classList.add("show");
+    document.getElementById("rescheduleConfirmWrap").style.display = "block";
+    document.getElementById("payOptions").style.display      = "none";
+    document.getElementById("payCardSub").style.display      = "none";
+    document.getElementById("payCardTitle").textContent      = BOOK_LANG === 'es' ? '4 — Confirmar nueva hora' : '4 — Confirm new time';
+  }
 
-  loadSlots();
+  // Package booking — show email verification first
+  if (IS_PKG) {
+    document.getElementById("payCardTitle").textContent = bt('pay-title');
+    document.getElementById("payCardSub").style.display = "none";
+    document.getElementById("payOptions").style.display = "none";
+    document.getElementById("pkgConfirmCard").classList.add("show");
+
+    // Check if email already stored from package-confirm.html
+    const stored = sessionStorage.getItem("bebob_pkg_email");
+    if (stored) {
+      document.getElementById("pkgEmailInput").value = stored;
+    }
+    document.getElementById("pkgEmailStep").style.display = "block";
+  } else {
+    document.getElementById("bookingFlow").style.display = "block";
+    loadSlots();
+  }
 });
 
 // ── LOAD AVAILABLE SLOTS ──────────────────────────────
@@ -280,40 +715,77 @@ async function loadSlots() {
     allSlots   = data.slots || [];
     renderDates();
   } catch (e) {
-    document.getElementById("loadingDates").textContent = "Could not load availability. Please try again later.";
+    document.getElementById("loadingDates").textContent = bt('load-error');
   }
 }
 
 // ── RENDER DATES ──────────────────────────────────────
+const DAYS = BOOK_LANG === 'es' ? DAYS_ES : DAYS_EN;
+const MONS = BOOK_LANG === 'es' ? MONS_ES : MONS_EN;
+const MONS_SHORT = BOOK_LANG === 'es' ? MONS_SHORT_ES : MONS_SHORT_EN;
+
+let monthKeys   = [];  // ["2026-04", "2026-05", ...]
+let currentMonth = 0;  // index into monthKeys
+let datesByMonth = {}; // { "2026-04": ["2026-04-10", ...] }
+
 function renderDates() {
-  const grid = document.getElementById("dateGrid");
   const load = document.getElementById("loadingDates");
   const dateMap = {};
-  allSlots.forEach(s => { if (!dateMap[s.date]) dateMap[s.date] = s.label; });
-  const dates = Object.keys(dateMap);
+  allSlots.forEach(s => { if (!dateMap[s.date]) dateMap[s.date] = true; });
+  const dates = Object.keys(dateMap).sort();
 
   if (!dates.length) {
-    load.textContent = "No availability right now. Check back soon.";
+    load.textContent = bt('no-availability');
     return;
   }
 
-  load.style.display = "none";
-  grid.style.display = "grid";
-  const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  const mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-
+  // Group by month
+  datesByMonth = {};
   dates.forEach(date => {
+    const key = date.slice(0, 7); // "2026-04"
+    if (!datesByMonth[key]) datesByMonth[key] = [];
+    datesByMonth[key].push(date);
+  });
+  monthKeys    = Object.keys(datesByMonth).sort();
+  currentMonth = 0;
+
+  load.style.display = "none";
+  document.getElementById("dateMonthView").style.display = "block";
+  renderMonth();
+}
+
+function renderMonth() {
+  const key  = monthKeys[currentMonth];
+  const [yr, mo] = key.split("-").map(Number);
+  document.getElementById("monthTitle").textContent = MONS[mo - 1] + " " + yr;
+  document.getElementById("prevMonthBtn").disabled = currentMonth === 0;
+  document.getElementById("nextMonthBtn").disabled = currentMonth === monthKeys.length - 1;
+
+  const grid = document.getElementById("dateGrid");
+  grid.innerHTML = "";
+
+  datesByMonth[key].forEach(date => {
     const d   = new Date(date + "T12:00:00");
     const btn = document.createElement("button");
     btn.className    = "date-btn";
     btn.dataset.date = date;
     btn.innerHTML    =
-      "<span class='d-name'>" + days[d.getDay()]  + "</span>" +
-      "<span class='d-num'>"  + d.getDate()        + "</span>" +
-      "<span class='d-mon'>"  + mons[d.getMonth()] + "</span>";
+      "<span class='d-name'>" + DAYS[d.getDay()]       + "</span>" +
+      "<span class='d-num'>"  + d.getDate()              + "</span>" +
+      "<span class='d-mon'>"  + MONS_SHORT[d.getMonth()] + "</span>";
     btn.onclick = () => selectDate(date, btn);
     grid.appendChild(btn);
   });
+}
+
+function changeMonth(dir) {
+  currentMonth += dir;
+  renderMonth();
+  // Reset time/form if user navigates months
+  document.getElementById("timeCard").style.display = "none";
+  document.getElementById("formCard").style.display = "none";
+  document.getElementById("payCard").style.display  = "none";
+  selectedSlot = null;
 }
 
 // ── SELECT DATE ────────────────────────────────────────
@@ -323,7 +795,7 @@ function selectDate(date, btn) {
   selectedSlot = null;
 
   const slots = allSlots.filter(s => s.date === date);
-  document.getElementById("timesTitle").textContent = "2 — " + (slots[0]?.label || date);
+  document.getElementById("step2-title").textContent = (BOOK_LANG === 'es' ? '2 — ' : '2 — ') + (slots[0]?.label || date);
   const grid = document.getElementById("timeGrid");
   grid.innerHTML = "";
   slots.forEach(slot => {
@@ -357,9 +829,9 @@ function validateForm() {
   const email = document.getElementById("femail").value.trim();
   const err   = document.getElementById("formError");
   err.style.display = "none";
-  if (!name)        { showErr("Please enter your name.");          return false; }
-  if (!email)       { showErr("Please enter your email address."); return false; }
-  if (!selectedSlot){ showErr("Please select a time slot.");       return false; }
+  if (!name)        { showErr(bt('err-name'));       return false; }
+  if (!email)       { showErr(bt('err-email'));      return false; }
+  if (!selectedSlot){ showErr(bt('err-slot'));       return false; }
   return true;
 }
 
@@ -370,6 +842,79 @@ function showErr(msg) {
   el.scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
 
+// ── PACKAGE: VERIFY EMAIL ──────────────────────────────
+let pkgEmail = "";
+
+async function verifyPkgEmail() {
+  const input = document.getElementById("pkgEmailInput");
+  const err   = document.getElementById("pkgEmailErr");
+  const btn   = document.getElementById("pkgEmailBtn");
+  const email = input.value.trim();
+  err.textContent = "";
+
+  if (!email || !email.includes("@")) {
+    err.textContent = bt('err-valid-email');
+    return;
+  }
+
+  btn.textContent = bt('checking');
+  btn.disabled = true;
+
+  const isTest = new URLSearchParams(location.search).get("test") === "1" || location.protocol === "file:";
+
+  try {
+    const data = isTest
+      ? { found: true, remaining: 6, total: 8, used: 2, pkg: "winner" }
+      : await (await fetch(SCRIPT_URL + "?action=checkSessions&email=" + encodeURIComponent(email))).json();
+
+    if (!data.found || data.remaining <= 0) {
+      document.getElementById("pkgEmailStep").querySelector(".card").style.display = "none";
+      document.getElementById("noPkgMsg").style.display = "block";
+      return;
+    }
+
+    pkgEmail = email;
+    sessionStorage.setItem("bebob_pkg_email", email);
+
+    const info = document.getElementById("pkgSessionsInfo");
+    info.textContent = bt('sessions-remaining')(data.remaining);
+    info.style.display = "block";
+
+    btn.textContent = bt('view-slots');
+    btn.disabled = false;
+    btn.onclick = function() {
+      document.getElementById("pkgEmailStep").style.display = "none";
+      document.getElementById("bookingFlow").style.display  = "block";
+      loadSlots();
+    };
+  } catch(e) {
+    btn.textContent = bt('pkg-email-btn');
+    btn.disabled = false;
+    err.textContent = bt('conn-error');
+  }
+}
+
+// ── PACKAGE SESSION CONFIRM ────────────────────────────
+async function confirmPackageSession() {
+  if (!validateForm()) return;
+  const name  = document.getElementById("fname").value.trim();
+  const email = pkgEmail || document.getElementById("femail").value.trim();
+  const notes = document.getElementById("fnotes").value.trim();
+
+  const btn = document.querySelector(".pkg-confirm-btn");
+  btn.textContent = bt('confirming');
+  btn.disabled = true;
+
+  try {
+    await fetch(SCRIPT_URL, { method:"POST", body: new URLSearchParams({
+      action: "book", name, email, notes,
+      datetime: selectedSlot.datetime, method: "package"
+    }) });
+  } catch(e) { /* continue even if script unreachable */ }
+
+  showPaidScreen();
+}
+
 // ── PAY WITH STRIPE ────────────────────────────────────
 async function payWithStripe() {
   if (!validateForm()) return;
@@ -377,7 +922,7 @@ async function payWithStripe() {
   const email = document.getElementById("femail").value.trim();
   const notes = document.getElementById("fnotes").value.trim();
 
-  document.getElementById("stripeBtn").textContent = "Preparing…";
+  document.getElementById("stripeBtn").textContent = bt('preparing');
   document.getElementById("stripeBtn").disabled    = true;
 
   // Hold the slot in Google Calendar
@@ -396,7 +941,7 @@ async function payWithStripe() {
 }
 
 // ── PAY WITH WISE ──────────────────────────────────────
-async function payWithWise() {
+function payWithWise() {
   if (!validateForm()) return;
   const name  = document.getElementById("fname").value.trim();
   const email = document.getElementById("femail").value.trim();
@@ -404,19 +949,71 @@ async function payWithWise() {
 
   document.getElementById("wiseBtn").disabled = true;
 
-  // Hold the slot and send emails
-  try {
-    const body = new URLSearchParams({
-      action: "book", name, email, notes,
-      datetime: selectedSlot.datetime,
-      method: "wise"
-    });
-    await fetch(SCRIPT_URL, { method:"POST", body });
-  } catch(e) { /* continue */ }
-
-  // Show Wise instructions
+  // Show instructions immediately
   document.getElementById("wisePending").classList.add("show");
   document.getElementById("wisePending").scrollIntoView({ behavior:"smooth", block:"nearest" });
+
+  // Book in background
+  fetch(SCRIPT_URL, { method:"POST", body: new URLSearchParams({
+    action: "book", name, email, notes,
+    datetime: selectedSlot.datetime, method: "wise"
+  }) }).catch(() => {});
+}
+
+// ── PAY WITH ETRANSFER ────────────────────────────────
+function payWithEtransfer() {
+  if (!validateForm()) return;
+  const name  = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+  const notes = document.getElementById("fnotes").value.trim();
+
+  document.getElementById("etransferBtn").disabled = true;
+  document.getElementById("etransferRefText").textContent = name + " · bebob session";
+
+  // Show instructions immediately
+  document.getElementById("etransferPending").classList.add("show");
+  document.getElementById("etransferPending").scrollIntoView({ behavior:"smooth", block:"nearest" });
+
+  // Book in background
+  fetch(SCRIPT_URL, { method:"POST", body: new URLSearchParams({
+    action: "book", name, email, notes,
+    datetime: selectedSlot.datetime, method: "etransfer"
+  }) }).catch(() => {});
+}
+
+// ── RESCHEDULE ─────────────────────────────────────────
+async function submitReschedule() {
+  if (!validateForm()) return;
+  const name  = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+  const btn   = document.getElementById("rescheduleConfirmBtn");
+
+  btn.textContent = bt('rescheduling');
+  btn.disabled    = true;
+
+  try {
+    const body = new URLSearchParams({
+      action: "reschedule", token: rescheduleToken,
+      name, email, datetime: selectedSlot.datetime
+    });
+    const res  = await fetch(SCRIPT_URL, { method:"POST", body });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById("bookingFlow").style.display = "none";
+      document.getElementById("paidScreen").classList.add("show");
+      document.getElementById("paid-title").textContent = bt('rescheduled-title');
+      document.getElementById("paidWhen").textContent = "📅 " + data.display;
+      document.getElementById("paid-inbox").textContent = bt('rescheduled-inbox');
+    } else {
+      btn.textContent = bt('reschedule-btn');
+      btn.disabled    = false;
+      showErr(data.error || bt('something-wrong'));
+    }
+  } catch(e) {
+    btn.textContent = bt('reschedule-btn');
+    btn.disabled    = false;
+    showErr(bt('conn-error2'));
+  }
 }
 
 // ── SUCCESS AFTER STRIPE ───────────────────────────────
@@ -439,12 +1036,12 @@ async function showCancelScreen(token) {
     const res  = await fetch(SCRIPT_URL + "?action=cancel&token=" + encodeURIComponent(token));
     const data = await res.json();
     document.getElementById("cancelMsg").textContent =
-      data.success ? "Session cancelled" : "Couldn't cancel";
+      data.success ? bt('cancelled') : bt('cant-cancel');
     document.getElementById("cancelSub").textContent =
-      data.success ? "Your session has been removed from the calendar." : (data.error || "Please contact Isabel directly.");
+      data.success ? bt('cancel-success') : (data.error || bt('cancel-contact'));
   } catch(e) {
-    document.getElementById("cancelMsg").textContent = "Something went wrong";
-    document.getElementById("cancelSub").textContent = "Please contact Isabel directly.";
+    document.getElementById("cancelMsg").textContent = bt('cancel-error');
+    document.getElementById("cancelSub").textContent = bt('cancel-contact');
   }
 }
 </script>
