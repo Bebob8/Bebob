@@ -4,8 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Book a session – bebob</title>
-<meta name="description" content="Book a 1-on-1 conversation session with Isabel. 50 minutes, video call. $25 USD." />
+<meta name="description" content="Book a 1-on-1 conversation session with Isabel. 30 minutes, video call. $25 USD." />
 <link rel="canonical" href="https://mybebob.com/book.html" />
+<meta http-equiv="refresh" content="0;url=https://calendly.com/isabel-roman1497/new-meeting" />
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nav.css" />
 <style>
@@ -268,7 +269,7 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
     <div class="book-header">
       <h1 id="book-h1">Book a session with Isabel</h1>
       <p id="book-sub">Pick a day and time that works for you.</p>
-      <div class="session-tag" id="book-tag" style="margin-top:16px;">💬 50 min · Video call · $25 USD</div>
+      <div class="session-tag" id="book-tag" style="margin-top:16px;">💬 30 min · Video call · $25 USD</div>
     </div>
 
     <!-- STEP 1: DATE -->
@@ -317,7 +318,14 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
       <p class="err-msg" id="formError"></p>
     </div>
 
-    <!-- STEP 4: PAYMENT -->
+    <!-- STEP 4: FREE LESSON CONFIRM (shown when no payment needed) -->
+    <div class="card" id="freeConfirmCard" style="display:none">
+      <div class="card-title" id="freeStep4Title">4 — Confirm your lesson</div>
+      <p id="freeConfirmDesc" style="font-size:13px;font-weight:600;color:var(--soft);text-align:center;margin-bottom:20px;">No payment needed. Isabel will reach out by email to confirm the details.</p>
+      <button id="freeLessonBtn" onclick="submitFreeLesson()" style="display:block;width:100%;background:#0be1a1;color:#000;border:none;border-radius:12px;padding:14px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;cursor:pointer;transition:opacity .15s;">Confirm my free lesson →</button>
+    </div>
+
+    <!-- STEP 4: PAYMENT (single paid session or reschedule) -->
     <div class="card" id="payCard" style="display:none">
       <div class="card-title" id="payCardTitle">4 — Pay to confirm</div>
       <p class="pay-sub" id="payCardSub">Choose your payment method. Your slot will be held once you pay.</p>
@@ -422,9 +430,17 @@ const BOOK_LANG = localStorage.getItem('bebob_lang') === 'es' ? 'es' : 'en';
 const BT = {
   en: {
     'nav-title':          'Book a session',
+    'nav-title-free':     'Book a free lesson',
     'h1':                 'Book a session with Isabel',
+    'h1-free':            'Book your free lesson with Isabel',
     'sub':                'Pick a day and time that works for you.',
-    'tag':                '💬 50 min · Video call · $25 USD',
+    'tag':                '💬 30 min · Video call · $25 USD',
+    'tag-free':           '💬 30 min · Video call · Free',
+    'free-step4':         '4 — Confirm your lesson',
+    'free-confirm-desc':  'No payment needed. Isabel will reach out by email to confirm the details.',
+    'free-confirm-btn':   'Confirm my free lesson →',
+    'free-title':         'Lesson booked! 🎉',
+    'free-inbox':         'Check your inbox — Isabel will send you the session details soon.',
     'step1':              '1 — Choose a day',
     'step2':              '2 — Choose a time',
     'step3':              '3 — Your details',
@@ -494,9 +510,17 @@ const BT = {
   },
   es: {
     'nav-title':          'Reservar sesión',
+    'nav-title-free':     'Reservar clase gratis',
     'h1':                 'Reserva una sesión con Isabel',
+    'h1-free':            'Reserva tu clase gratis con Isabel',
     'sub':                'Elige el día y la hora que mejor te vengan.',
-    'tag':                '💬 50 min · Videollamada · $25 USD',
+    'tag':                '💬 30 min · Videollamada · $25 USD',
+    'tag-free':           '💬 30 min · Videollamada · Gratis',
+    'free-step4':         '4 — Confirma tu clase',
+    'free-confirm-desc':  'Sin costo. Isabel te escribirá por correo para confirmar los detalles.',
+    'free-confirm-btn':   'Confirmar mi clase gratis →',
+    'free-title':         '¡Clase reservada! 🎉',
+    'free-inbox':         'Revisa tu correo — Isabel te enviará los detalles de la sesión pronto.',
     'step1':              '1 — Elige un día',
     'step2':              '2 — Elige una hora',
     'step3':              '3 — Tus datos',
@@ -571,10 +595,13 @@ function bt(key) { return BT[BOOK_LANG][key] ?? BT['en'][key]; }
 function applyBookLang() {
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
   const txt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  txt('book-nav-title',         bt('nav-title'));
-  txt('book-h1',                bt('h1'));
+  txt('book-nav-title',         bt(IS_FREE ? 'nav-title-free' : 'nav-title'));
+  txt('book-h1',                bt(IS_FREE ? 'h1-free' : 'h1'));
   txt('book-sub',               bt('sub'));
-  txt('book-tag',               bt('tag'));
+  txt('book-tag',               bt(IS_FREE ? 'tag-free' : 'tag'));
+  txt('freeStep4Title',         bt('free-step4'));
+  txt('freeConfirmDesc',        bt('free-confirm-desc'));
+  txt('freeLessonBtn',          bt('free-confirm-btn'));
   txt('step1-title',            bt('step1'));
   txt('step2-title',            bt('step2'));
   txt('step3-title',            bt('step3'));
@@ -657,6 +684,8 @@ const LOADING_QUOTES = BOOK_LANG === 'es' ? [
 const STRIPE_LINK = "https://buy.stripe.com/cNi14n9Isakmeu75yLdUY06";
 const WISE_LINK   = "https://wise.com/pay/r/P_cuKm_2yOfx0_8";
 const IS_PKG      = new URLSearchParams(window.location.search).get('pkg') === '1';
+const IS_SINGLE   = new URLSearchParams(window.location.search).get('single') === '1';
+const IS_FREE     = !IS_PKG && !IS_SINGLE && !new URLSearchParams(window.location.search).get('reschedule');
 
 // ── STATE ──
 let allSlots        = [];
@@ -785,6 +814,7 @@ function changeMonth(dir) {
   document.getElementById("timeCard").style.display = "none";
   document.getElementById("formCard").style.display = "none";
   document.getElementById("payCard").style.display  = "none";
+  document.getElementById("freeConfirmCard").style.display = "none";
   selectedSlot = null;
 }
 
@@ -809,6 +839,7 @@ function selectDate(date, btn) {
   document.getElementById("timeCard").style.display = "block";
   document.getElementById("formCard").style.display = "none";
   document.getElementById("payCard").style.display  = "none";
+  document.getElementById("freeConfirmCard").style.display = "none";
   document.getElementById("timeCard").scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
 
@@ -817,9 +848,15 @@ function selectSlot(slot, btn) {
   document.querySelectorAll(".time-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   selectedSlot = slot;
-  document.getElementById("selectedSummary").textContent = "📅 " + slot.label + " at " + slot.tlabel + " · 50 min";
+  document.getElementById("selectedSummary").textContent = "📅 " + slot.label + " at " + slot.tlabel + " · 30 min";
   document.getElementById("formCard").style.display = "block";
-  document.getElementById("payCard").style.display  = "block";
+  if (IS_FREE) {
+    document.getElementById("freeConfirmCard").style.display = "block";
+    document.getElementById("payCard").style.display = "none";
+  } else {
+    document.getElementById("freeConfirmCard").style.display = "none";
+    document.getElementById("payCard").style.display = "block";
+  }
   document.getElementById("formCard").scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
 
@@ -909,6 +946,27 @@ async function confirmPackageSession() {
     await fetch(SCRIPT_URL, { method:"POST", body: new URLSearchParams({
       action: "book", name, email, notes,
       datetime: selectedSlot.datetime, method: "package"
+    }) });
+  } catch(e) { /* continue even if script unreachable */ }
+
+  showPaidScreen();
+}
+
+// ── FREE LESSON CONFIRM ────────────────────────────────
+async function submitFreeLesson() {
+  if (!validateForm()) return;
+  const name  = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+  const notes = document.getElementById("fnotes").value.trim();
+
+  const btn = document.getElementById("freeLessonBtn");
+  btn.textContent = bt('confirming');
+  btn.disabled    = true;
+
+  try {
+    await fetch(SCRIPT_URL, { method:"POST", body: new URLSearchParams({
+      action: "book", name, email, notes,
+      datetime: selectedSlot.datetime, method: "free"
     }) });
   } catch(e) { /* continue even if script unreachable */ }
 
@@ -1016,11 +1074,14 @@ async function submitReschedule() {
   }
 }
 
-// ── SUCCESS AFTER STRIPE ───────────────────────────────
+// ── SUCCESS SCREEN ─────────────────────────────────────
 function showPaidScreen() {
   document.getElementById("bookingFlow").style.display = "none";
   document.getElementById("paidScreen").classList.add("show");
-  // Try to retrieve stored booking details
+  if (IS_FREE) {
+    document.getElementById("paid-title").textContent = bt('free-title');
+    document.getElementById("paid-inbox").textContent = bt('free-inbox');
+  }
   const stored = sessionStorage.getItem("bebob_booking");
   if (stored) {
     document.getElementById("paidWhen").textContent = "📅 " + stored;

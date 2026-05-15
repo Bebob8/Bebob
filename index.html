@@ -17,7 +17,6 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="bebob – Real-life Spanish & English Vocabulary" />
 <meta name="twitter:description" content="Learn Spanish and English the way people actually speak it." />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="nav.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -35,7 +34,7 @@
 }
 *{ box-sizing:border-box; margin:0; padding:0; }
 body{
-  font-family:'Nunito', sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
@@ -89,7 +88,7 @@ body.fade-out{ opacity:0; }
   gap:8px;
 }
 .home-lang-btn{
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size:12px;
   font-weight:800;
   color:#6b6b6b;
@@ -105,7 +104,7 @@ body.fade-out{ opacity:0; }
 .home-lang-btn:hover{ border-color:var(--red); color:var(--red); }
 .home-auth-btns{ display:flex; align-items:center; gap:6px; }
 .home-btn-ghost{
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size:14px;
   font-weight:800;
   color:var(--red);
@@ -121,7 +120,7 @@ body.fade-out{ opacity:0; }
 }
 .home-btn-ghost:hover{ background:var(--red-light); }
 .home-btn-solid{
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size:14px;
   font-weight:800;
   color:#fff;
@@ -207,7 +206,7 @@ body.fade-out{ opacity:0; }
   width:100%;
   padding:13px 15px;
   margin-bottom:10px;
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size:14px;
   font-weight:700;
   border:1.5px solid var(--border);
@@ -245,7 +244,7 @@ body.fade-out{ opacity:0; }
   background:none;
   border:none;
   color:var(--red);
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size:13px;
   font-weight:800;
   cursor:pointer;
@@ -266,7 +265,7 @@ body.fade-out{ opacity:0; }
   margin:-4px 0 12px;
   background:none;
   border:none;
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 .home-modal-forgot:hover{ color:var(--red); }
 
@@ -287,9 +286,9 @@ body.fade-out{ opacity:0; }
 }
 .hero h1 span{ color:var(--red); }
 .hero-sub{
-  font-size:20px;
-  font-weight:600;
-  color:var(--soft);
+  font-size:16px;
+  font-weight:400;
+  color:var(--text);
   line-height:1.6;
   margin-bottom:36px;
 }
@@ -307,7 +306,7 @@ body.fade-out{ opacity:0; }
   align-items:center;
   justify-content:center;
   gap:9px;
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size:16px;
   font-weight:900;
   padding:0 12px;
@@ -347,6 +346,21 @@ body.fade-out{ opacity:0; }
   box-shadow:0 4px 16px rgba(0,0,0,.06);
 }
 .choice-flag{ font-size:22px; }
+.hero-free-trial{
+  display:inline-block;
+  margin-top:20px;
+  font-size:14px;
+  font-weight:700;
+  color:#000;
+  background:#0be1a1;
+  text-decoration:none;
+  border:2px solid #0be1a1;
+  padding:10px 24px;
+  border-radius:99px;
+  letter-spacing:.2px;
+  transition:opacity .15s;
+}
+.hero-free-trial:hover{ opacity:.88; }
 
 /* ── ABOUT ── */
 .about{
@@ -390,7 +404,7 @@ body.fade-out{ opacity:0; }
 }
 .about-text p{
   font-size:16px;
-  font-weight:600;
+  font-weight:400;
   color:var(--soft);
   line-height:1.8;
   margin-bottom:16px;
@@ -404,7 +418,7 @@ body.fade-out{ opacity:0; }
   display:inline-block;
   background:#0be1a1;
   color:#000;
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size:16px;
   font-weight:800;
   padding:11px 22px;
@@ -419,7 +433,7 @@ body.fade-out{ opacity:0; }
   display:inline-block;
   background:#0be1a1;
   color:#000;
-  font-family:'Nunito',sans-serif;
+  font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size:15px;
   font-weight:800;
   padding:10px 20px;
@@ -714,8 +728,8 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 
 <!-- HERO -->
 <section class="hero">
-  <h1 data-key="hero-h1">Your local vocabulary for <span>Spanish & English</span> 🇨🇴🇺🇸</h1>
-  <p class="hero-sub" data-key="hero-sub">Real Colombian Spanish and everyday English.</p>
+  <h1 data-key="hero-h1">Bebob <span>Vocabulary System</span></h1>
+  <p class="hero-sub" data-key="hero-sub">Speak Real Colombian Spanish and everyday English from day 1 through flashcards with images and sound</p>
   <div class="hero-grid">
     <a class="hero-btn choice-es go" href="spanish-hub.html">
       <span class="choice-flag">🇨🇴</span>
@@ -725,9 +739,10 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
       <span class="choice-flag">🇺🇸</span>
       <span data-key="cta-en">Learn English</span>
     </a>
-    <a class="hero-btn hero-btn-book" href="book.html">🗣️ <span data-key="hero-book">Book 1:1 Session</span></a>
+    <a class="hero-btn hero-btn-book" href="https://calendly.com/isabel-roman1497/new-meeting" target="_blank">🗣️ <span data-key="hero-book">Try a free lesson</span></a>
     <a class="hero-btn hero-btn-pkg" href="packages.html">📦 <span data-key="hero-pkg">Buy a Package</span></a>
   </div>
+  <a class="hero-free-trial go" href="spanish-hub.html" data-key="hero-trial">✨ Start free trial · no account needed</a>
 </section>
 
 <!-- ABOUT -->
@@ -738,17 +753,17 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
     <div class="about-photo-placeholder" style="display:none;">👩</div>
     <div class="about-text">
       <h2 data-key="about-h2">Hi, I'm Isabel 🇨🇴</h2>
-      <div style="margin-bottom:12px;"><p data-key="about-p2" style="display:inline;">I'm a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner · excitement, frustration, and the moment it finally clicks.</p><button onclick="toggleAbout()" id="aboutToggle" style="background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:var(--red);padding:0 0 0 5px;display:inline;transition:opacity .15s;">read more ↓</button></div>
+      <div style="margin-bottom:12px;"><p data-key="about-p2" style="display:inline;">I'm a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner · excitement, frustration, and the moment it finally clicks.</p><button onclick="toggleAbout()" id="aboutToggle" style="background:none;border:none;cursor:pointer;font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;font-weight:800;color:var(--red);padding:0 0 0 5px;display:inline;transition:opacity .15s;">read more ↓</button></div>
       <div id="aboutMore" style="overflow:hidden; max-height:0; opacity:0; transition:max-height .4s ease, opacity .3s ease;">
-        <p class="about-highlight" data-key="about-p3">After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.</p>
+        <p class="about-highlight" data-key="about-p3">After 3+ years of teaching, I created a simple vocabulary system featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.</p>
         <p data-key="about-p4">Outside of teaching, I'm into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach · calm, open, and genuinely human. I want you to feel at home in new conversations. I'm here to help you get there.</p>
       </div>
       <div class="about-btns">
-        <a class="book-btn" data-key="book-btn" href="book.html">🗣️ Speak Up → 1:1 Session</a>
+        <a class="book-btn" data-key="book-btn" href="https://calendly.com/isabel-roman1497/new-meeting" target="_blank">🗣️ Try a free lesson</a>
         <a class="pkg-btn" data-key="pkg-btn" href="packages.html">📦 Buy a package</a>
       </div>
       <div class="about-meta">
-        <span class="book-note" data-key="book-note">50 min · video call</span>
+        <span class="book-note" data-key="book-note">30 min · video call</span>
       </div>
     </div>
   </div>
@@ -829,25 +844,26 @@ footer p{ font-size:12px; font-weight:700; color:var(--soft); letter-spacing:.3p
 <script>
 const T = {
   en: {
-    'hero-h1':      'Your local vocabulary for <span>Spanish & English</span> 🇨🇴🇺🇸',
-    'hero-sub':     'Real Colombian Spanish and everyday English.',
+    'hero-h1':      'Bebob <span>Vocabulary System</span>',
+    'hero-sub':     'Speak Real Colombian Spanish and everyday English from day 1 through flash cards with images and sound',
+    'hero-trial':   '✨ Start free trial · no account needed',
     'cta-es':       'Learn Spanish',
     'cta-en':       'Learn English',
     'about-h2':     'Hi, I\'m Isabel 🇨🇴',
     'about-p1':     'Languages have always been my way of connecting with people and I love helping others find that confidence too.',
     'about-p2':     'I\'m a native Spanish speaker from Medellín, Colombia, and I also speak English, basic Italian and French. I know what it feels like to be a beginner · excitement, frustration, and the moment it finally clicks.',
-    'about-p3':     'After 3+ years of teaching, I created this simple app featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.',
+    'about-p3':     'After 3+ years of teaching, I created a simple vocabulary system featuring practical phrases and words that you use in everyday life in both English and Latin American Spanish.',
     'about-p4':     'Outside of teaching, I\'m into yoga, nature, animals, and any excuse to travel. That curiosity shapes how I teach · calm, open, and genuinely human. I want you to feel at home in new conversations. I\'m here to help you get there.',
-    'book-btn':     '🗣️ Speak Up → 1:1 Session',
+    'book-btn':     '🗣️ Try a free lesson',
     'pkg-btn':      '📦 Buy a package',
-    'book-note':    '50 min · video call',
+    'book-note':    '30 min · video call',
     'testi-title':  'Testimonials',
     'testi-emma':   '"Isabel is very understanding and supports whatever your learning pace is — she makes me feel comfortable to get it wrong."',
     'testi-kieran': '"Isabel is an amazing teacher! I\'ve been learning with her for 6 months and our classes are always productive, fun and full of new material. Her energy and ability to adapt made me consistent in my learning. VAMOS!!!"',
     'testi-bart':   '"Isabel helped me in improving my conversational skills and feeling comfortable while speaking. Isabel is fun to work with!"',
     'testi-juelle': '"I enjoy learning with Isabel. She\'s a great teacher. She\'s patient and encouraging. I enjoy her method of teaching, and my Spanish is improving with each session."',
     'testi-david':  '"I loved Isabel\'s teaching style and the bebob platform. Everything is super clear, she\'s incredibly patient and always available when you need her 🫶 The attitude, patience, and knowledge have always been wonderful! Loved it!"',
-    'hero-book':          'Book 1:1 Session',
+    'hero-book':          'Try a free lesson',
     'hero-pkg':           'Buy a Package',
     'modal-signin-title': 'Sign in to bebob',
     'modal-signin-sub':   'Welcome back',
@@ -866,20 +882,21 @@ const T = {
     'footer-copy':  'Bebob 2026 © All rights reserved',
   },
   es: {
-    'hero-h1':      'Tu vocabulario local para <span>español e inglés</span> 🇨🇴🇺🇸',
-    'hero-sub':     'Español colombiano real e inglés cotidiano.',
+    'hero-h1':      'Bebob <span>Vocabulary System</span>',
+    'hero-sub':     'Habla español colombiano real e inglés cotidiano desde el día 1 — con tarjetas de memoria con imágenes y sonido.',
+    'hero-trial':   '✨ Prueba gratis — sin cuenta',
     'cta-es':       'Aprender español',
     'cta-en':       'Aprender inglés',
     'about-h2':     'Hola, soy Isabel 🇨🇴',
     'about-p1':     'Los idiomas siempre han sido mi forma de conectar con las personas, y me encanta ayudar a otros a encontrar esa confianza también.',
     'about-p2':     'Soy hablante nativa de español de Medellín, Colombia, y también hablo inglés, italiano básico y francés básico. Sé lo que se siente ser principiante · la emoción, la frustración, y el momento en que todo encaja.',
-    'about-p3':     'Después de más de 3 años enseñando, creé esta app sencilla con frases y palabras prácticas que usas en el día a día, tanto en inglés como en español latinoamericano.',
+    'about-p3':     'Después de más de 3 años enseñando, creé un sistema de vocabulario sencillo con frases y palabras prácticas que usas en el día a día, tanto en inglés como en español latinoamericano.',
     'about-p4':     'Fuera de las clases, me gustan el yoga, la naturaleza, los animales y cualquier excusa para viajar. Esa curiosidad define cómo enseño: tranquila, abierta y genuinamente humana. Que las conversaciones nuevas se sientan como en casa. Estoy aquí para ayudarte a llegar ahí.',
-    'hero-book':    'Reservar Sesión 1:1',
+    'hero-book':    'Prueba una clase gratis',
     'hero-pkg':     'Comprar Paquete',
-    'book-btn':     '🗣️ Reservar → Sesión 1:1',
+    'book-btn':     '🗣️ Prueba una clase gratis',
     'pkg-btn':      '📦 Comprar paquete',
-    'book-note':    '50 min · videollamada',
+    'book-note':    '30 min · videollamada',
     'testi-title':  'Testimonios',
     'testi-emma':   '"Isabel es muy comprensiva y apoya cualquier ritmo de aprendizaje. Me hace sentir cómoda al equivocarme."',
     'testi-kieran': '"¡Isabel es una maestra increíble! Llevo 6 meses aprendiendo con ella y nuestras clases siempre son productivas, divertidas y llenas de material nuevo. Su energía y capacidad de adaptación me hicieron constante en mi aprendizaje. ¡VAMOS!!!"',
