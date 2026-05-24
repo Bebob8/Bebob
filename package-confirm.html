@@ -169,11 +169,11 @@ h1{
 
   <!-- STEP 2: success (hidden until activation) -->
   <div id="activatedStep" style="display:none;">
-    <a class="book-btn" href="https://calendly.com/isabel-roman1497/new-meeting" target="_blank">Book my first session →</a>
+    <a class="book-btn" href="https://calendly.com/isabel-roman1497/30min" target="_blank">Book my first session →</a>
     <div style="background:#eaf7f3;border:1.5px solid #a8ddd0;border-radius:14px;padding:14px 16px;margin-top:4px;margin-bottom:14px;text-align:left;">
       <p style="font-size:12px;font-weight:800;color:#1a6b55;margin-bottom:4px;">📌 Save your booking link</p>
       <p style="font-size:12px;font-weight:600;color:#2d8c6e;line-height:1.5;">Use this link every time you want to book — no payment needed, it's covered by your package.</p>
-      <p style="font-size:12px;font-weight:900;color:#1a6b55;margin-top:8px;">calendly.com/isabel-roman1497/new-meeting</p>
+      <p style="font-size:12px;font-weight:900;color:#1a6b55;margin-top:8px;">calendly.com/isabel-roman1497/30min</p>
     </div>
     <a class="back-link" href="index.html">← Back to bebob</a>
     <p class="receipt-note">A receipt has been sent to your email.<br>Questions? hello@mybebob.com</p>
@@ -239,7 +239,7 @@ async function activatePackage() {
     sessionStorage.setItem('bebob_pkg_email', email);
     document.getElementById('activateStep').style.display  = 'none';
     document.getElementById('activatedStep').style.display = 'block';
-    window.open('https://calendly.com/isabel-roman1497/new-meeting', '_blank');
+    window.open('https://calendly.com/isabel-roman1497/30min', '_blank');
   } catch(e) {
     btn.textContent = 'Activate my sessions →';
     btn.disabled = false;
