@@ -28,6 +28,101 @@ function verifyStripeSignature(payload, header, secret) {
   }
 }
 
+// Set the PRO bundle flags for an email in Supabase.
+// When unlocking and no profile exists yet, a placeholder profile is created
+// (it gets linked to the account when the person signs in with that email).
+async function setPro(email, value) {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const headers = {
+    "Content-Type": "application/json",
+    "apikey": supabaseKey,
+    "Authorization": `Bearer ${supabaseKey}`,
+    "Prefer": "return=representation"
+  };
+  const flags = {
+    pro_unlocked: value,
+    pro_conjugations: value,
+    pro_english: value
+  };
+
+  // Update existing profile
+  const updateRes = await fetch(
+    `${supabaseUrl}/rest/v1/profiles?email=eq.${encodeURIComponent(email)}`,
+    { method: "PATCH", headers, body: JSON.stringify(flags) }
+  );
+  const updated = await updateRes.json();
+
+  // If no rows updated, insert a placeholder profile (unlock only)
+  if (value && (!Array.isArray(updated) || updated.length === 0)) {
+    const insertRes = await fetch(`${supabaseUrl}/rest/v1/profiles`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ email, ...flags })
+    });
+    if (!insertRes.ok) {
+      throw new Error("Supabase insert error: " + (await insertRes.text()));
+    }
+  }
+}
+
+// Minimal Stripe API GET using the secret key (no npm needed)
+async function stripeGet(path) {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    headers: { "Authorization": `Bearer ${process.env.STRIPE_SECRET_KEY}` }
+  });
+  if (!res.ok) throw new Error(`Stripe API ${path}: ${res.status} ${await res.text()}`);
+  return res.json();
+}
+
+// Only the quarterly plan (every 3 months) is locked on cancellation.
+// Existing annual subscribers are never touched.
+function isQuarterly(subscription) {
+  return (subscription.items?.data || []).some(item => {
+    const r = item.price?.recurring;
+    return r && r.interval === "month" && r.interval_count === 3;
+  });
+}
+
+const LOCKING_STATUSES = ["canceled", "unpaid", "incomplete_expired"];
+
+async function handleSubscriptionChange(subscription) {
+  if (!isQuarterly(subscription)) return "Not quarterly — skipped";
+
+  if (!process.env.STRIPE_SECRET_KEY) {
+    console.error("STRIPE_SECRET_KEY missing — cannot look up the customer email");
+    return "No Stripe key — skipped";
+  }
+
+  const customer = await stripeGet(`customers/${subscription.customer}`);
+  const email = customer.email;
+  if (!email) {
+    console.error(`No email for customer ${subscription.customer}`);
+    return "No email — skipped";
+  }
+
+  if (subscription.status === "active") {
+    await setPro(email, true);
+    console.log(`PRO active (quarterly) for ${email}`);
+    return "Unlocked";
+  }
+
+  if (LOCKING_STATUSES.includes(subscription.status)) {
+    // Don't lock someone who still has another active subscription
+    const active = await stripeGet(`subscriptions?customer=${subscription.customer}&status=active&limit=10`);
+    if (active.data.some(s => s.id !== subscription.id)) {
+      console.log(`${email} still has another active subscription — kept PRO`);
+      return "Other active subscription — kept";
+    }
+    await setPro(email, false);
+    console.log(`PRO locked (quarterly ${subscription.status}) for ${email}`);
+    return "Locked";
+  }
+
+  // past_due etc.: keep access while Stripe retries the payment
+  return `Status ${subscription.status} — no change`;
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -42,7 +137,7 @@ exports.handler = async (event) => {
     ? Buffer.from(event.body, "base64").toString("utf8")
     : event.body;
 
-  if (!verifyStripeSignature(rawBody, sig, secret)) {
+  if (!sig || !verifyStripeSignature(rawBody, sig, secret)) {
     console.error("Invalid Stripe signature");
     return { statusCode: 400, body: "Invalid signature" };
   }
@@ -54,63 +149,29 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: "Invalid JSON" };
   }
 
-  if (stripeEvent.type === "checkout.session.completed") {
-    const session = stripeEvent.data.object;
-    const email = session.customer_details?.email || session.customer_email;
+  try {
+    if (stripeEvent.type === "checkout.session.completed") {
+      const session = stripeEvent.data.object;
+      const email = session.customer_details?.email || session.customer_email;
 
-    if (!email) {
-      console.error("No email in Stripe session");
-      return { statusCode: 200, body: "No email — skipped" };
+      if (!email) {
+        console.error("No email in Stripe session");
+        return { statusCode: 200, body: "No email — skipped" };
+      }
+
+      console.log(`Unlocking PRO for: ${email}`);
+      await setPro(email, true);
+      console.log(`PRO activated for ${email}`);
     }
 
-    console.log(`Unlocking PRO for: ${email}`);
-
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    const headers = {
-      "Content-Type": "application/json",
-      "apikey": supabaseKey,
-      "Authorization": `Bearer ${supabaseKey}`,
-      "Prefer": "return=representation"
-    };
-
-    // Update existing profile
-    const updateRes = await fetch(
-      `${supabaseUrl}/rest/v1/profiles?email=eq.${encodeURIComponent(email)}`,
-      {
-        method: "PATCH",
-        headers,
-        body: JSON.stringify({
-          pro_unlocked: true,
-          pro_conjugations: true,
-          pro_english: true
-        })
-      }
-    );
-
-    const updated = await updateRes.json();
-
-    // If no rows updated, insert a placeholder profile
-    if (!Array.isArray(updated) || updated.length === 0) {
-      const insertRes = await fetch(`${supabaseUrl}/rest/v1/profiles`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          email,
-          pro_unlocked: true,
-          pro_conjugations: true,
-          pro_english: true
-        })
-      });
-
-      if (!insertRes.ok) {
-        const err = await insertRes.text();
-        console.error("Supabase insert error:", err);
-        return { statusCode: 500, body: "DB insert error" };
-      }
+    if (stripeEvent.type === "customer.subscription.deleted" ||
+        stripeEvent.type === "customer.subscription.updated") {
+      const result = await handleSubscriptionChange(stripeEvent.data.object);
+      return { statusCode: 200, body: result };
     }
-
-    console.log(`PRO activated for ${email}`);
+  } catch (err) {
+    console.error(err);
+    return { statusCode: 500, body: "Webhook handler error" };
   }
 
   return { statusCode: 200, body: "OK" };
