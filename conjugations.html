@@ -19,24 +19,27 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="BeConjugations – Spanish Verb Conjugations Made Easy" />
 <meta name="twitter:description" content="Master every Spanish verb tense. Clear conjugation tables, audio, and irregular highlights." />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="nav.css" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --red:       #E8635A;
-  --red-light: #FEF0EF;
-  --red-mid:   #F4A9A5;
-  --bg:        #ffffff;
+  --red:       #fc520e;
+  --red-light: #FFEADF;
+  --red-mid:   #FDB08F;
+  --bg:        #fc520e;
   --white:     #ffffff;
   --text:      #1a1a1a;
   --soft:      #6b6b6b;
   --border:    rgba(0,0,0,.08);
-  --shadow:    0 6px 32px rgba(232,99,90,.10);
+  --shadow:    0 12px 40px rgba(0,0,0,.14);
   --radius:    20px;
 }
 *{ box-sizing:border-box; margin:0; padding:0; }
-body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+body{ font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
 
 /* Header styles live in nav.css */
 
@@ -92,7 +95,7 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
 }
 .menu-item{
   display:flex; align-items:center; gap:10px; padding:12px 20px;
-  font-family:'Nunito',sans-serif; font-size:15px; font-weight:700;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-size:15px; font-weight:700;
   color:var(--text); text-decoration:none;
   background:none; border:none; width:100%; text-align:left; cursor:pointer;
   transition:background .15s;
@@ -126,16 +129,16 @@ body{ font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); 
   cursor:pointer; font-weight:900; font-size:13px;
 }
 .auth-tabs-c{ display:flex; border-bottom:2px solid rgba(0,0,0,.08); margin-bottom:4px; }
-.auth-tab-c{ flex:1; background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-2px; padding:10px; font-size:14px; font-weight:700; color:#999; cursor:pointer; font-family:'Nunito',sans-serif; }
+.auth-tab-c{ flex:1; background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-2px; padding:10px; font-size:14px; font-weight:700; color:#999; cursor:pointer; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; }
 .auth-tab-c.active{ color:var(--red); border-bottom-color:var(--red); }
 .auth-form-c{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
-.auth-form-c input{ padding:11px 14px; border:1px solid rgba(0,0,0,.12); border-radius:10px; font-size:15px; width:100%; box-sizing:border-box; font-family:'Nunito',sans-serif; }
+.auth-form-c input{ padding:11px 14px; border:1px solid rgba(0,0,0,.12); border-radius:10px; font-size:15px; width:100%; box-sizing:border-box; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; }
 .auth-form-c input:focus{ outline:none; border-color:var(--red); }
-.auth-form-c button[type=submit]{ width:100%; padding:12px; font-size:15px; font-family:'Nunito',sans-serif; background:var(--red); color:#fff; border:none; border-radius:12px; font-weight:800; cursor:pointer; }
+.auth-form-c button[type=submit]{ width:100%; padding:12px; font-size:15px; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; background:var(--red); color:#fff; border:none; border-radius:12px; font-weight:800; cursor:pointer; }
 .auth-msg-c{ font-size:13px; padding:9px 13px; border-radius:8px; margin-top:4px; display:none; }
 .auth-msg-c.error{ background:#fff0f0; color:#c0392b; border:1px solid #ffcdd2; }
 .auth-msg-c.success{ background:#f0fff4; color:#27ae60; border:1px solid #b2dfdb; }
-.auth-link-c{ background:none; border:none; color:#999; font-size:12px; text-decoration:underline; cursor:pointer; padding:2px 0; font-family:'Nunito',sans-serif; margin-top:2px; }
+.auth-link-c{ background:none; border:none; color:#999; font-size:12px; text-decoration:underline; cursor:pointer; padding:2px 0; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; margin-top:2px; }
 
 /* ── MAIN ── */
 .app-main{
@@ -154,7 +157,7 @@ select{
   border:1px solid var(--border);
   border-radius:16px;
   background:var(--white);
-  font-family:'Nunito', sans-serif;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:15px; font-weight:800; color:var(--text);
   cursor:pointer; outline:none;
   box-shadow:0 2px 12px rgba(0,0,0,.06);
@@ -187,7 +190,7 @@ select:focus{ border-color:var(--red); }
 .speak-btn{
   background:none; border:2px solid var(--red-mid); color:var(--red);
   font-size:14px; padding:7px 16px; border-radius:999px; flex-shrink:0;
-  cursor:pointer; font-family:'Nunito',sans-serif; font-weight:800;
+  cursor:pointer; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-weight:800;
   transition:background .15s;
 }
 .speak-btn:hover{ background:var(--red-light); }
@@ -209,7 +212,7 @@ select:focus{ border-color:var(--red); }
 }
 .btn{
   padding:12px 22px; border:none; border-radius:14px;
-  font-family:'Nunito',sans-serif; font-size:14px; font-weight:800;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-size:14px; font-weight:800;
   cursor:pointer; letter-spacing:.2px; transition:transform .12s, opacity .15s;
 }
 .btn:active{ transform:scale(.96); }
@@ -235,7 +238,7 @@ select:focus{ border-color:var(--red); }
 .unlock-btn{
   display:block; width:100%; padding:14px 20px; margin-top:16px;
   background:var(--red); color:#fff; border:none; border-radius:14px;
-  font-family:'Nunito',sans-serif; font-size:15px; font-weight:900;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-size:15px; font-weight:900;
   cursor:pointer; transition:opacity .15s;
 }
 .unlock-btn:hover{ opacity:.88; }
@@ -278,19 +281,19 @@ select:focus{ border-color:var(--red); }
 .search-row{ display:flex; gap:10px; margin-bottom:10px; }
 .verb-input{
   flex:1; padding:13px 16px; border:2px solid var(--border);
-  border-radius:12px; font-family:'Nunito',sans-serif;
+  border-radius:12px; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:16px; font-weight:700; background:var(--white); color:var(--text);
   outline:none; transition:border-color .15s;
 }
 .verb-input:focus{ border-color:var(--red); }
 .search-go{
-  background:var(--red); color:#fff; font-family:'Nunito',sans-serif;
+  background:var(--red); color:#fff; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:15px; font-weight:800; padding:13px 20px;
   border-radius:12px; border:none; cursor:pointer; white-space:nowrap;
 }
 .search-close{
   display:block; width:100%; background:none; border:none;
-  font-family:'Nunito',sans-serif; font-size:13px; font-weight:700;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-size:13px; font-weight:700;
   color:var(--soft); cursor:pointer; padding:8px; text-align:center;
 }
 #search-results{ max-height:60vh; overflow-y:auto; }
@@ -302,7 +305,7 @@ select:focus{ border-color:var(--red); }
 .results-en{ font-size:15px; font-weight:700; color:var(--soft); }
 .results-speak{
   background:var(--red-light); border:none; border-radius:999px;
-  padding:6px 12px; cursor:pointer; font-family:'Nunito',sans-serif;
+  padding:6px 12px; cursor:pointer; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:13px; font-weight:800; color:var(--red); transition:opacity .15s;
 }
 .results-grid{
@@ -328,7 +331,7 @@ select:focus{ border-color:var(--red); }
 .pro-lock-card .lock-icon{ font-size:28px; margin-bottom:8px; }
 .pro-lock-card p{ font-size:14px; font-weight:800; color:var(--red); margin-bottom:12px; }
 .pro-lock-card a{
-  background:var(--red); color:#fff; font-family:'Nunito',sans-serif;
+  background:var(--red); color:#fff; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:13px; font-weight:800; padding:9px 18px;
   border-radius:10px; text-decoration:none; display:inline-block; transition:opacity .15s;
 }
@@ -356,7 +359,7 @@ select:focus{ border-color:var(--red); }
   padding:13px 76px 13px 40px;
   border:1.5px solid rgba(0,0,0,.11);
   border-radius:14px;
-  font-family:'Nunito',sans-serif;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:15px;
   font-weight:700;
   color:var(--text);
@@ -389,7 +392,7 @@ select:focus{ border-color:var(--red); }
   border-radius:6px;
   font-size:14px;
   font-weight:800;
-  font-family:'Nunito',sans-serif;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   transition:background .12s, color .12s;
 }
 .verb-search-clear.visible{ display:flex; }
@@ -506,7 +509,7 @@ select:focus{ border-color:var(--red); }
 .isearch-pro-lock p{ font-size:13px; font-weight:800; color:var(--red); margin-bottom:10px; }
 .isearch-pro-lock a{
   background:var(--red); color:#fff;
-  font-family:'Nunito',sans-serif;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:13px; font-weight:800;
   padding:9px 18px; border-radius:10px;
   text-decoration:none; display:inline-block; transition:opacity .15s;
@@ -641,7 +644,7 @@ select:focus{ border-color:var(--red); }
 
 <script>
 // ── CONSTANTS ──
-const STRIPE_LINK  = "https://buy.stripe.com/9B66oH2g078aclZbX9dUY02"; // bebob PRO bundle
+const STRIPE_LINK  = "https://buy.stripe.com/eVq8wPg6QboqclZd1ddUY0l"; // bebob PRO bundle · quarterly $19.99
 
 const PRONOUNS = ["yo","tú","él/ella","nosotros","vosotros","ellos/ellas"];
 const NS = "beconjugations_";
@@ -974,11 +977,13 @@ function updateStreak(){
 }
 
 // ── TOAST ──
-function showToast(msg){
+let _toastTimer = null;
+function showToast(msg, durationMs = 2000){
   const t = document.getElementById("toast");
+  clearTimeout(_toastTimer);
   t.textContent = msg;
   t.classList.add("show");
-  setTimeout(()=>t.classList.remove("show"), 2000);
+  _toastTimer = setTimeout(()=>t.classList.remove("show"), durationMs);
 }
 
 // ── MENU ──
@@ -1032,13 +1037,27 @@ async function syncProfile(user){
     }
 
     // Restore from any pro column — bundle means all or none
-    if (!isPro && (existing.pro_conjugations || existing.pro_unlocked || existing.pro_english)) {
+    const accountPro = existing.pro_conjugations || existing.pro_unlocked || existing.pro_english;
+    if (!isPro && accountPro) {
       isPro = true;
       localStorage.setItem("bebob_pro", "true");
       localStorage.setItem("bevocab_proUnlocked", "true");
+      localStorage.setItem("bebob_pro_src", "db");
       refreshDropdown();
       render();
       showToast("✅ ¡Acceso PRO restaurado!");
+    }
+
+    // PRO that came from the account follows the account: a cancelled
+    // subscription (webhook set the flags to false) locks again.
+    if (isPro && !accountPro && localStorage.getItem("bebob_pro_src") === "db") {
+      isPro = false;
+      localStorage.removeItem("bebob_pro");
+      localStorage.removeItem("bevocab_proUnlocked");
+      localStorage.removeItem("bebob_pro_src");
+      refreshDropdown();
+      render();
+      return;
     }
 
     // Write all 3 columns when pro
@@ -1053,17 +1072,26 @@ async function syncProfile(user){
 }
 
 // ── STRIPE / PAID ──
+// Stripe sends buyers back with ?paid=1. The URL alone doesn't unlock anything:
+// PRO is only granted once the webhook has marked the account in Supabase.
+let paidJustNow = false;
 function handlePaidParam(){
   const p = new URLSearchParams(location.search);
   if (p.get("paid") === "1"){
-    isPro = true;
-    localStorage.setItem("bebob_pro", "true");
-    localStorage.setItem("bevocab_proUnlocked", "true");
-    refreshDropdown();
-    render();
-    showToast("🎉 PRO activado! BeVocab + BeConjugations + BeEnglish desbloqueados.");
+    paidJustNow = true;
     history.replaceState({},"",location.pathname);
   }
+}
+
+async function waitForProFromAccount(user){
+  showToast("⏳ Confirmando tu pago…", 25000);
+  for (let i = 0; i < 10 && !isPro; i++){
+    await new Promise(r => setTimeout(r, 2000));
+    await syncProfile(user);
+  }
+  showToast(isPro
+    ? "🎉 ¡PRO activado! BeVocab + BeConjugations + BeEnglish desbloqueados."
+    : "Aún no pudimos confirmar tu pago. Recarga en un minuto o escríbenos por WhatsApp.", 6000);
 }
 
 // ── DROPDOWN ──
@@ -1158,8 +1186,8 @@ function render(){
     content.innerHTML = `
       <div class="lock-box">
         <h2>🔒 Categoría PRO</h2>
-        <p>Desbloquea <b>BeVocab + BeConjugations + BeEnglish</b> por <b>$9.99/año</b>.</p>
-        <button class="unlock-btn" id="unlockBtn" type="button">Desbloquear todo – $9.99/año</button>
+        <p>Desbloquea <b>BeVocab + BeConjugations + BeEnglish</b> por <b>$19.99 cada 3 meses</b>.</p>
+        <button class="unlock-btn" id="unlockBtn" type="button">Desbloquear todo – $19.99 / 3 meses</button>
         <p style="font-size:12px;color:var(--soft);margin-top:10px">Un pago. Las tres apps. Se activa automáticamente.</p>
       </div>`;
     document.getElementById("unlockBtn")?.addEventListener("click", unlock);
@@ -1652,7 +1680,7 @@ function renderInlineSearch(){
       <div class="isearch-pro-lock">
         <div class="lock-icon">🔒</div>
         <p>+${lockedCount} ${lang==="es" ? "tiempos más disponibles con PRO" : "more tenses available with PRO"}</p>
-        <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish · $9.99/${lang==="es"?"año":"year"} →</a>
+        <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish · $19.99 / ${lang==="es"?"3 meses":"3 months"} →</a>
       </div>`;
   }
 
@@ -1724,7 +1752,7 @@ function renderSearchResults(result, raw) {
     html += `<div class="pro-lock-card">
       <div class="lock-icon">🔒</div>
       <p>+${lockedCount} tiempos más disponibles con PRO<br><span style="font-weight:700;font-size:13px">Futuro, Condicional, Subjuntivo, Imperativo y más</span></p>
-      <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish · $9.99/año →</a>
+      <a href="#" onclick="event.preventDefault();unlock()">BeVocab + BeConjugations + BeEnglish · $19.99 / 3 meses →</a>
     </div>`;
   }
   html += `</div>`;
@@ -1800,6 +1828,11 @@ function renderMenuAuth(user) {
 async function initSupabaseAuthC() {
   const { data: { user } } = await supabaseClient.auth.getUser();
   renderMenuAuth(user || null);
+  if (user && paidJustNow && !isPro) waitForProFromAccount(user);
+  if (!user && paidJustNow) {
+    openAuthModalC("signin");
+    showAuthMsgC("Inicia sesión con el correo con el que pagaste para activar PRO.", "success");
+  }
 
   supabaseClient.auth.onAuthStateChange(async (event, session) => {
     if (event === "INITIAL_SESSION") return;

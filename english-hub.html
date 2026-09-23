@@ -12,14 +12,17 @@
 <meta property="og:url" content="https://mybebob.com/english-hub.html" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://mybebob.com/bebob.png" />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="nav.css" />
 <style>
 :root{
-  --red:       #E8635A;
-  --red-light: #FEF0EF;
-  --red-mid:   #F4A9A5;
-  --bg:        #ffffff;
+  --red:       #fc520e;
+  --red-light: #FFEADF;
+  --red-mid:   #FDB08F;
+  --bg:        #fc520e;
   --text:      #1a1a1a;
   --soft:      #6b6b6b;
   --border:    rgba(0,0,0,.08);
@@ -28,7 +31,7 @@
 }
 *{ box-sizing:border-box; margin:0; padding:0; }
 body{
-  font-family:'Nunito', sans-serif;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
@@ -48,9 +51,9 @@ body.fade-out{ opacity:0; }
 .hub-label{
   display:inline-block;
   font-size:13px;
-  font-weight:800;
-  color:var(--red);
-  background:var(--red-light);
+  font-weight:700;
+  color:#fff;
+  border:1.5px solid #fff;
   padding:5px 14px;
   border-radius:999px;
   letter-spacing:.4px;
@@ -58,17 +61,18 @@ body.fade-out{ opacity:0; }
   margin-bottom:16px;
 }
 .hub-hero h1{
-  font-size:clamp(24px, 5vw, 36px);
-  font-weight:900;
+  font-size:clamp(26px, 5vw, 40px);
+  font-weight:800;
   line-height:1.2;
-  letter-spacing:-.4px;
+  letter-spacing:-.01em;
   margin-bottom:10px;
+  color:#fff;
 }
-.hub-hero h1 span{ color:var(--red); }
+.hub-hero h1 span{ color:#FFE0C2; }
 .hub-hero p{
   font-size:15px;
-  font-weight:600;
-  color:var(--soft);
+  font-weight:400;
+  color:#fff;
   line-height:1.6;
 }
 
@@ -88,7 +92,7 @@ body.fade-out{ opacity:0; }
   padding:36px 32px;
   text-decoration:none;
   color:var(--text);
-  box-shadow:var(--shadow);
+  box-shadow:0 12px 40px rgba(0,0,0,.14);
   transition:transform .2s, box-shadow .2s, border-color .2s;
   display:flex;
   flex-direction:column;
@@ -96,8 +100,8 @@ body.fade-out{ opacity:0; }
 }
 .tool-card:hover{
   transform:translateY(-5px);
-  box-shadow:0 14px 48px rgba(232,99,90,.18);
-  border-color:var(--red-mid);
+  box-shadow:0 18px 50px rgba(0,0,0,.2);
+  border-color:#fff;
 }
 .tool-icon{
   font-size:40px;
@@ -111,8 +115,8 @@ body.fade-out{ opacity:0; }
 }
 .tool-card p{
   font-size:15px;
-  font-weight:600;
-  color:var(--soft);
+  font-weight:400;
+  color:var(--text);
   line-height:1.65;
   margin-bottom:22px;
   flex:1;
@@ -137,7 +141,7 @@ body.fade-out{ opacity:0; }
   display:block;
   background:#0be1a1;
   color:#000;
-  font-family:'Nunito',sans-serif;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:16px;
   font-weight:900;
   padding:15px 20px;
@@ -157,14 +161,13 @@ body.fade-out{ opacity:0; }
 
 /* ── FOOTER ── */
 footer{
-  border-top:1px solid var(--border);
   padding:20px 24px;
   text-align:center;
 }
 footer p{
   font-size:12px;
   font-weight:700;
-  color:var(--soft);
+  color:#fff;
   letter-spacing:.3px;
   text-transform:uppercase;
 }
@@ -194,7 +197,7 @@ footer p{
 <section class="hub-hero">
   <div class="hub-label" data-key="hub-label">🇺🇸 English</div>
   <h1 data-key="hub-h1">English the way <span>people actually speak it</span></h1>
-  <p data-key="hub-sub">For Spanish speakers who want to sound natural, not textbook-perfect.</p>
+  <p data-key="hub-sub">For Spanish speakers who want to sound natural.</p>
 </section>
 
 <section class="tools">
@@ -209,7 +212,7 @@ footer p{
       <span class="tag" data-key="eng-tag4">False friends</span>
     </div>
     <div class="tool-cta" data-key="eng-cta">Open BeEnglish →</div>
-    <p class="tool-free" data-key="eng-free">4 free categories · Full access $9.99/year</p>
+    <p class="tool-free" data-key="eng-free">4 free categories · Full access $19.99 every 3 months</p>
   </a>
 </section>
 
@@ -223,27 +226,27 @@ const T = {
     'nav-back':  'Back',
     'hub-label': '🇺🇸 English',
     'hub-h1':    'English the way <span>people actually speak it</span>',
-    'hub-sub':   'For Spanish speakers who want to sound natural, not textbook-perfect.',
+    'hub-sub':   'For Spanish speakers who want to sound natural.',
     'eng-desc':  'Phrasal verbs, false friends, American slang, and pronunciation · all through real-life situations, not grammar.',
     'eng-tag1':  '31 categories',
     'eng-tag2':  'Phrasal verbs',
     'eng-tag3':  'Pronunciation',
     'eng-tag4':  'False friends',
     'eng-cta':   'Open BeEnglish →',
-    'eng-free':  '4 free categories · Full access $9.99/year',
+    'eng-free':  '4 free categories · Full access $19.99 every 3 months',
   },
   es: {
     'nav-back':  'Volver',
     'hub-label': '🇺🇸 Inglés',
     'hub-h1':    'Inglés como <span>la gente lo habla de verdad</span>',
-    'hub-sub':   'Para hispanohablantes que quieren sonar naturales, no perfectos.',
+    'hub-sub':   'Para hispanohablantes que quieren sonar naturales.',
     'eng-desc':  'Phrasal verbs, falsos amigos, slang americano y pronunciación · organizados por situaciones reales, no por capítulos de gramática.',
     'eng-tag1':  '31 categorías',
     'eng-tag2':  'Phrasal verbs',
     'eng-tag3':  'Pronunciación',
     'eng-tag4':  'Falsos amigos',
     'eng-cta':   'Abrir BeEnglish →',
-    'eng-free':  '4 categorías gratis · Acceso completo $9.99/año',
+    'eng-free':  '4 categorías gratis · Acceso completo $19.99 cada 3 meses',
   }
 };
 

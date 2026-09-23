@@ -19,25 +19,28 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="BeEnglish – Aprende inglés real para hispanohablantes" />
 <meta name="twitter:description" content="Phrasal verbs, falsos amigos, slang americano y pronunciación. Inglés como se habla de verdad." />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="nav.css" />
 <style>
 :root{
-  --red:       #E8635A;
-  --red-light: #FEF0EF;
-  --red-mid:   #F4A9A5;
-  --bg:        #FAFAF9;
+  --red:       #fc520e;
+  --red-light: #FFEADF;
+  --red-mid:   #FDB08F;
+  --bg:        #fc520e;
   --white:     #ffffff;
   --text:      #1a1a1a;
   --soft:      #6b6b6b;
   --softer:    #9ca3af;
   --border:    rgba(0,0,0,.07);
-  --shadow:    0 8px 40px rgba(232,99,90,.12);
+  --shadow:    0 12px 40px rgba(0,0,0,.14);
   --radius:    24px;
 }
 *{ box-sizing:border-box; margin:0; padding:0; }
 body{
-  font-family:'Nunito', sans-serif;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
@@ -103,7 +106,7 @@ body{
   padding:11px 20px; font-size:14px; font-weight:700;
   color:var(--text); text-decoration:none;
   cursor:pointer; background:none; border:none;
-  width:100%; text-align:left; font-family:'Nunito',sans-serif;
+  width:100%; text-align:left; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   transition:background .12s;
 }
 .menu-item:hover{ background:var(--red-light); color:var(--red); }
@@ -138,7 +141,7 @@ select{
   border:1px solid var(--border);
   border-radius:16px;
   background:var(--white);
-  font-family:'Nunito', sans-serif;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif;
   font-size:15px; font-weight:800; color:var(--text);
   cursor:pointer; outline:none;
   box-shadow:0 2px 12px rgba(0,0,0,.06);
@@ -164,16 +167,18 @@ select:focus{ border-color:var(--red); }
   margin-bottom:18px; letter-spacing:.2px;
 }
 .word{
-  font-size:clamp(34px, 10vw, 52px);
+  font-size:clamp(30px, 9vw, 42px);
   font-weight:900; color:var(--red);
   letter-spacing:-1px; line-height:1.1;
   text-align:center; margin-bottom:14px;
+  max-width:100%; overflow-wrap:break-word;
 }
+.word-long{ font-size:clamp(24px, 7vw, 32px); }
 .speak-btn{
   background:none; border:2px solid var(--red-mid); color:var(--red);
   font-size:15px; padding:8px 22px; border-radius:999px;
   cursor:pointer; margin-bottom:14px;
-  font-family:'Nunito',sans-serif; font-weight:800;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-weight:800;
   transition:background .15s;
 }
 .speak-btn:hover{ background:var(--red-light); }
@@ -197,7 +202,7 @@ select:focus{ border-color:var(--red); }
 }
 .btn{
   padding:12px 22px; border:none; border-radius:14px;
-  font-family:'Nunito',sans-serif; font-size:14px; font-weight:800;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-size:14px; font-weight:800;
   cursor:pointer; letter-spacing:.2px;
   transition:transform .12s, opacity .15s;
 }
@@ -237,7 +242,7 @@ select:focus{ border-color:var(--red); }
 .unlock-btn{
   display:block; width:100%; padding:14px 20px; margin-top:16px;
   background:var(--red); color:#fff; border:none; border-radius:14px;
-  font-family:'Nunito',sans-serif; font-size:15px; font-weight:900;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-size:15px; font-weight:900;
   cursor:pointer; transition:opacity .15s;
 }
 .unlock-btn:hover{ opacity:.88; }
@@ -263,7 +268,7 @@ select:focus{ border-color:var(--red); }
 .auth-form{ display:flex; flex-direction:column; gap:11px; margin-top:16px; }
 .auth-form input{ padding:11px 14px; border:1px solid var(--border); border-radius:10px; font-size:15px; width:100%; font-family:inherit; }
 .auth-form input:focus{ outline:none; border-color:var(--red); }
-.auth-form button[type=submit]{ width:100%; padding:12px; font-size:15px; background:var(--red); color:#fff; border:none; border-radius:12px; font-family:'Nunito',sans-serif; font-weight:900; cursor:pointer; }
+.auth-form button[type=submit]{ width:100%; padding:12px; font-size:15px; background:var(--red); color:#fff; border:none; border-radius:12px; font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-weight:900; cursor:pointer; }
 .auth-tabs{ display:flex; border-bottom:2px solid var(--border); margin-bottom:4px; }
 .auth-tab{ flex:1; background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-2px; padding:10px; font-size:14px; font-weight:700; color:var(--soft); cursor:pointer; font-family:inherit; }
 .auth-tab.active{ color:var(--red); border-bottom-color:var(--red); }
@@ -278,7 +283,7 @@ select:focus{ border-color:var(--red); }
   transform:translateX(-50%) translateY(12px);
   background:var(--text); color:#fff;
   padding:12px 22px; border-radius:12px;
-  font-family:'Nunito',sans-serif; font-size:14px; font-weight:800;
+  font-family:'Poppins', 'Helvetica Neue', Arial, sans-serif; font-size:14px; font-weight:800;
   opacity:0; pointer-events:none;
   transition:opacity .28s, transform .28s;
   z-index:10000; max-width:88vw; text-align:center;
@@ -379,7 +384,7 @@ select:focus{ border-color:var(--red); }
 </main>
 
 <script>
-const STRIPE_LINK = "https://buy.stripe.com/9B66oH2g078aclZbX9dUY02"; // bebob PRO bundle
+const STRIPE_LINK = "https://buy.stripe.com/eVq8wPg6QboqclZd1ddUY0l"; // bebob PRO bundle · quarterly $19.99
 
 /** ===================== SUPABASE ===================== */
 const SUPABASE_URL = "https://fqintwwhxpgdvefjyxnk.supabase.co";
@@ -1333,19 +1338,28 @@ function showToast(msg, durationMs = 3500){
 }
 
 /** ===================== PAYMENT RETURN ===================== */
+// Stripe sends buyers back with ?paid=1. The URL alone doesn't unlock anything:
+// PRO is only granted once the webhook has marked the account in Supabase
+// (see waitForProFromAccount).
 (function handlePaymentReturn(){
   const url  = new URL(window.location.href);
-  const paid = url.searchParams.get("paid");
-  if (paid === "1") {
+  if (url.searchParams.get("paid") === "1") {
     paidJustNow = true;
-    proUnlocked = true;
-    localStorage.setItem("bebob_pro", "true");
-    localStorage.setItem(LS.proUnlocked, "true");
     url.searchParams.delete("paid");
     window.history.replaceState({}, "", url.toString());
-    setTimeout(() => showToast("🎉 PRO activado! BeVocab + BeConjugations + BeEnglish desbloqueados."), 600);
   }
 })();
+
+async function waitForProFromAccount(user){
+  showToast("⏳ Confirmando tu pago…", 25000);
+  for (let i = 0; i < 10 && !proUnlocked; i++){
+    await new Promise(r => setTimeout(r, 2000));
+    await syncProfileToSupabase(user);
+  }
+  showToast(proUnlocked
+    ? "🎉 ¡PRO activado! BeVocab + BeConjugations + BeEnglish desbloqueados."
+    : "Aún no pudimos confirmar tu pago. Recarga en un minuto o escríbenos por WhatsApp.", 6000);
+}
 
 /** ===================== HELPERS ===================== */
 function slugify(s){
@@ -1461,14 +1475,28 @@ async function syncProfileToSupabase(user){
     }
 
     // Restore from any pro column — bundle means all or none
-    if (!proUnlocked && (existing.pro_english || existing.pro_unlocked || existing.pro_conjugations)) {
+    const accountPro = existing.pro_english || existing.pro_unlocked || existing.pro_conjugations;
+    if (!proUnlocked && accountPro) {
       proUnlocked = true;
       localStorage.setItem("bebob_pro", "true");
       localStorage.setItem(LS.proUnlocked, "true");
+      localStorage.setItem("bebob_pro_src", "db");
       saveState?.();
       refreshDropdown?.();
       render();
       showToast("✅ Acceso PRO restaurado desde tu cuenta.");
+    }
+
+    // PRO that came from the account follows the account: a cancelled
+    // subscription (webhook set the flags to false) locks again.
+    if (proUnlocked && !accountPro && localStorage.getItem("bebob_pro_src") === "db") {
+      proUnlocked = false;
+      localStorage.removeItem("bebob_pro");
+      localStorage.removeItem("bebob_pro_src");
+      saveState?.();
+      refreshDropdown?.();
+      render();
+      return;
     }
 
     // Write all 3 columns when pro (bundle)
@@ -1565,8 +1593,10 @@ async function initSupabaseAuth() {
   const { data: { user } } = await supabaseClient.auth.getUser();
   renderAuthUI(user || null);
   if (user) await syncProfileToSupabase(user);
+  if (user && paidJustNow && !proUnlocked) waitForProFromAccount(user);
   if (!user && paidJustNow) {
-    setTimeout(() => showToast("Sign in to save your PRO access across devices."), 1200);
+    openSignIn();
+    showAuthMsg("Inicia sesión con el correo con el que pagaste para activar PRO.", "success");
   }
 
   // Listen for auth state changes
@@ -1688,9 +1718,9 @@ function renderPaywall(){
   content.innerHTML = `
     <div class="lock-box">
       <h2>🔒 Contenido PRO</h2>
-      <p>Desbloquea <b>BeVocab + BeConjugations + BeEnglish</b> por <b>$9.99/año</b>.</p>
+      <p>Desbloquea <b>BeVocab + BeConjugations + BeEnglish</b> por <b>$19.99 cada 3 meses</b>.</p>
       ${getProSummaryHTML()}
-      <button class="unlock-btn" id="unlockBtn" type="button">Desbloquear todo – $9.99/año</button>
+      <button class="unlock-btn" id="unlockBtn" type="button">Desbloquear todo – $19.99 / 3 meses</button>
       <div class="note">Un pago. Las tres apps. Se activa automáticamente.</div>
     </div>
   `;
@@ -1716,7 +1746,7 @@ function renderFavorites(){
   content.innerHTML = `
     <div class="card">
       <div class="cat-chip">${item.__catLabel}</div>
-      <div class="word">${item.en}</div>
+      <div class="word${Math.max(...item.en.split(" ").map(w => w.length)) > 10 ? " word-long" : ""}">${item.en}</div>
       <button class="speak-btn" id="speakBtn" type="button">🔊 Escuchar</button>
       <div class="emoji">${item.emoji}</div>
       <div class="translation">${item.es}</div>
@@ -1745,7 +1775,7 @@ function render(){
 
   content.innerHTML = `
     <div class="card">
-      <div class="word">${item.en}</div>
+      <div class="word${Math.max(...item.en.split(" ").map(w => w.length)) > 10 ? " word-long" : ""}">${item.en}</div>
       <button class="speak-btn" id="speakBtn" type="button">🔊 Escuchar</button>
       <div class="emoji">${item.emoji}</div>
       <div class="translation">${item.es}</div>
